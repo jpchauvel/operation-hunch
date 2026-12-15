@@ -5,7 +5,6 @@ models_consulted."""
 from __future__ import annotations
 
 import json
-import os
 import time
 from datetime import timedelta
 from pathlib import Path
@@ -45,12 +44,12 @@ def test_plan_end_to_end_under_a_minute(store: Store) -> None:
 def test_same_seed_byte_identical(store: Store) -> None:
     from hunch.strategy.bankroll import StrategyConfiguration
 
-    kwargs = dict(
-        store=store,
-        draw_date=_next_draw_date(store),
-        config=StrategyConfiguration(weekly_budget=30.0),
-        seed=42,
-    )
+    kwargs = {
+        "store": store,
+        "draw_date": _next_draw_date(store),
+        "config": StrategyConfiguration(weekly_budget=30.0),
+        "seed": 42,
+    }
     first = json.dumps(compose_plan(**kwargs), sort_keys=True)
     second = json.dumps(compose_plan(**kwargs), sort_keys=True)
     assert first == second  # SC-006
@@ -85,7 +84,7 @@ def test_traceability_resolves_all_numeric_claims(store: Store) -> None:
     plan = compose_plan(store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42)
     for rec in plan["recommendations"]:
         assert rec["rationale"] == "llm_unavailable"  # degradation without API key
-        for claim, entry in rec["traceability"].items():
+        for entry in rec["traceability"].values():
             assert "computed_value" in entry
             assert isinstance(entry["computed_value"], (int, float, str))
 

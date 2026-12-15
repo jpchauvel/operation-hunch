@@ -11,11 +11,11 @@ from hunch.gate.engine import run_walk_forward
 from hunch.gate.verdict import evaluate
 from hunch.models import registry
 from hunch.models.base import HunchModel
-from hunch.store.store import POOL_SIZE, Store
+from hunch.store.store import Store
 
 
 def theoretical_ev_reference(store: Store, stake: float = 3.0) -> dict:
-    """Theoretical EV reference line: uniform probabilities × historical mean prizes."""
+    """Theoretical EV reference line: uniform probabilities times historical mean prizes."""
     from hunch.plan.compose import mean_tier_prizes
 
     mean_prizes = mean_tier_prizes(store.list_draws())
@@ -55,7 +55,6 @@ def run_gate(
     )
     evaluation = evaluate(store, resolved_id, result.model_returns, result.baseline_returns, seed=result.seed)
 
-    draws = store.list_draws()
     outcomes = _percentiles(result.model_returns)
     return {
         "subject": result.subject,

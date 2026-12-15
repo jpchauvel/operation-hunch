@@ -37,7 +37,7 @@ class PlayLogStore:
             raise HunchError(f"invalid play source: {source!r} (must be 'plan' or 'human')")
         if len(numbers) != 6 or len(set(numbers)) != 6:
             raise HunchError("a Play is exactly 6 distinct pool numbers")
-        if not (1 <= min(numbers) and max(numbers) <= 53):
+        if not (min(numbers) >= 1 and max(numbers) <= 53):
             raise HunchError("play numbers must be within the Pool")
         if stake <= 0:
             raise HunchError("stake must be positive")

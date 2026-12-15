@@ -10,7 +10,6 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 from hunch.gate.engine import run_walk_forward
 from hunch.gate.verdict import NOISE_DISCLAIMER, bootstrap_significance, evaluate

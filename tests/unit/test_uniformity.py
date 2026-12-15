@@ -47,7 +47,7 @@ class TestUniformityTest:
         assert result["statistic"] > result["critical_value_0.05"]
 
     def test_verdict_enum_only(self) -> None:
-        for data, seed in ((_uniform_frequencies(300, seed=3), 0),):
+        for _data, _seed in ((_uniform_frequencies(300, seed=3), 0),):
             pass  # both verdicts covered above; guard against typos
         assert uniformity_test(_uniform_frequencies(300, seed=3))["verdict"] in {
             "no_significant_deviation",

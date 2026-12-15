@@ -3,7 +3,12 @@
 
 from __future__ import annotations
 
-from hunch.strategy.ev import POZO_UNAVAILABLE_ANNOTATION, ev_assess, lower_tier_expected_return, match_probability
+from hunch.strategy.ev import (
+    POZO_UNAVAILABLE_ANNOTATION,
+    ev_assess,
+    lower_tier_expected_return,
+    match_probability,
+)
 
 MEAN_PRIZES = {6: 1_000_000.0, 5: 20_000.0, 4: 800.0, 3: 40.0}
 STAKE = 3.0

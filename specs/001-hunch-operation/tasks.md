@@ -171,12 +171,12 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Tests for User Story 6 (write FIRST, ensure they FAIL)
 
-- [ ] T050 [P] [US6] Unit tests in `tests/unit/test_multiplay.py`: 7–15 number Multi-Plays vs simple plays honoring `data-model.md` `Play.kind` (`multi`) and the ≤ 15 bound on `Play.numbers`
+- [X] T050 [P] [US6] Unit tests in `tests/unit/test_multiplay.py`: 7–15 number Multi-Plays vs simple plays honoring `data-model.md` `Play.kind` (`multi`) and the ≤ 15 bound on `Play.numbers`
 
 ### Implementation for User Story 6
 
-- [ ] T051 [US6] Implement Multi-Play analysis in `src/hunch/metrics/multiplay.py`: report-only, asserted non-interference with plan outputs (FR-017)
-- [ ] T052 [US6] Add Multi-Play section to report renderer in `src/hunch/reports/render.py` and prove plan non-interference via system test `tests/system/test_plan_stability.py`
+- [X] T051 [US6] Implement Multi-Play analysis in `src/hunch/metrics/multiplay.py`: report-only, asserted non-interference with plan outputs (FR-017)
+- [X] T052 [US6] Add Multi-Play section to report renderer in `src/hunch/reports/render.py` and prove plan non-interference via system test `tests/system/test_plan_stability.py`
 
 **Checkpoint**: All six stories independently functional.
 

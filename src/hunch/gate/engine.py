@@ -10,11 +10,10 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any
 
 import numpy as np
 
-from hunch.models.base import HunchModel, RandomModel
+from hunch.models.base import HunchModel
 from hunch.rng import make_rng, sample_numbers
 from hunch.store.store import Draw, Store
 

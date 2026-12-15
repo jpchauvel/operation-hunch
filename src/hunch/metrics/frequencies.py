@@ -6,7 +6,7 @@ from collections import Counter
 from collections.abc import Sequence
 from typing import Any
 
-from hunch.store.store import Draw, POOL_SIZE
+from hunch.store.store import POOL_SIZE, Draw
 
 DEFAULT_WINDOWS: tuple[int, ...] = (30, 90)
 

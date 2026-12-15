@@ -9,6 +9,8 @@ mandatory noise disclaimer.
 
 from __future__ import annotations
 
+from datetime import UTC
+
 import numpy as np
 
 from hunch.rng import make_rng
@@ -72,7 +74,7 @@ def evaluate(
 
     This module is the only writer of Gate status (Principle II).
     """
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     mean_model = float(np.mean(model_returns)) if model_returns else 0.0
     mean_baseline = float(np.mean(baseline_returns)) if baseline_returns else 0.0
@@ -81,7 +83,7 @@ def evaluate(
     verdict = "passed" if margin > 0 and significance["verdict"] == "significant" else "failed"
     evaluation = {
         "model_id": model_id,
-        "evaluated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "evaluated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "mean_model_return": round(mean_model, 6),
         "mean_baseline_return": round(mean_baseline, 6),
         "margin": margin,

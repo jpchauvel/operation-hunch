@@ -240,7 +240,6 @@ def cmd_backtest(args: argparse.Namespace) -> int:
 
     from hunch.gate import run_gate
     from hunch.models import registry
-    from hunch.models.rf import RandomForestModel
 
     store = _open_store()
     if args.model:
@@ -281,6 +280,8 @@ def cmd_backtest(args: argparse.Namespace) -> int:
 
 
 def cmd_log_add(args: argparse.Namespace) -> int:
+    from datetime import date as _date
+
     from hunch.playlog.store import PlayLogStore
 
     store = _open_store()

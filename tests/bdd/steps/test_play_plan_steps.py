@@ -54,13 +54,13 @@ def _configuration(plan_context: dict) -> StrategyConfiguration:
 
 
 def _plan_kwargs(plan_context: dict) -> dict:
-    return dict(
-        store=plan_context["store"],
-        draw_date=plan_context["latest_date"] + _NEXT_DRAW_OFFSET,
-        config=_configuration(plan_context),
-        seed=plan_context.get("seed", 7),
-        explicit_plays=plan_context.get("plays"),
-    )
+    return {
+        "store": plan_context["store"],
+        "draw_date": plan_context["latest_date"] + _NEXT_DRAW_OFFSET,
+        "config": _configuration(plan_context),
+        "seed": plan_context.get("seed", 7),
+        "explicit_plays": plan_context.get("plays"),
+    }
 
 
 @when("the Play Plan is composed")

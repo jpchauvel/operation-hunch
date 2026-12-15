@@ -35,6 +35,7 @@ build-backend = "uv_build"
 line-length = 100
 target-version = "py313"
 src = ["src", "tests"]
+extend-exclude = [".specify"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]

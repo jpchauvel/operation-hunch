@@ -10,7 +10,7 @@ import numpy as np
 
 from hunch.models.base import HunchModel
 from hunch.models.features import draw_features, training_matrix
-from hunch.store.store import Draw, POOL_SIZE
+from hunch.store.store import POOL_SIZE, Draw
 
 
 class RandomForestModel(HunchModel):

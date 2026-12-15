@@ -7,7 +7,7 @@ impact (the number of prize-bearing draws it appeared in).
 
 from __future__ import annotations
 
-from hunch.store.store import Draw, POOL_SIZE
+from hunch.store.store import POOL_SIZE, Draw
 
 FEATURE_NAMES = ["frequency_30", "frequency_all", "recency", "weekday", "month", "prize_draws"]
 

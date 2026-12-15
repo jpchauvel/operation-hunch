@@ -9,8 +9,8 @@ appears.
 
 from __future__ import annotations
 
-from hunch.strategy import patterns
 from hunch.store.store import POOL_SIZE
+from hunch.strategy import patterns
 
 HEURISTIC_LABEL = "split-risk heuristic"
 LOW_NUMBER_BOUND = 31

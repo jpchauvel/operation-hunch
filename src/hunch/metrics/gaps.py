@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from hunch.store.store import Draw, POOL_SIZE
+from hunch.store.store import POOL_SIZE, Draw
 
 
 def last_seen_gaps(draws: list[Draw]) -> dict[str, Any]:

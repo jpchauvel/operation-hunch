@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from hunch.store.store import Draw, POOL_SIZE, PrizeTier, validate_numbers
+from hunch.store.store import POOL_SIZE, Draw, PrizeTier, validate_numbers
 
 ABSENT_MARKERS = {"", "—", "-"}
 

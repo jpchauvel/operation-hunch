@@ -10,6 +10,7 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
 DEFAULT_SOURCE_URL = "https://www.tinka.pe/resultados-historicos"
 _USER_AGENT = "OperationHunch/0.1 (advisory harness; read-only public results)"
 

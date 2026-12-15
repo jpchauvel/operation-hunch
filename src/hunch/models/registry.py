@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from hunch.models.base import HunchModel, RandomModel
-from hunch.store.store import POOL_SIZE
 
 _REGISTRY: dict[str, type[HunchModel]] = {
     RandomModel.model_id: RandomModel,

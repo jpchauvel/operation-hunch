@@ -6,11 +6,11 @@ import pytest
 
 from hunch.strategy.bankroll import (
     CHEAPEST_SIMPLE_PLAY,
+    StrategyConfiguration,
     recommendation_count,
     resolve_stake,
     stake_above_default_allowed,
     stop_loss_reached,
-    StrategyConfiguration,
 )
 from hunch.strategy.patterns import (
     FAMOUS_PATTERNS,

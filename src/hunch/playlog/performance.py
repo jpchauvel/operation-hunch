@@ -47,7 +47,6 @@ def variance_vs_theoretical_ev(
     """Actual net per play vs the theoretical EV reference (FR-014)."""
     totals = cumulative_totals(entries)
     settled = [e for e in entries if e["realized"] is not None]
-    settled_staked = sum(e["stake"] for e in settled)
     realized = sum((e["realized"] or {}).get("prize", 0.0) or 0.0 for e in settled)
     actual_net_per_play = (realized - sum(e["stake"] for e in settled)) / len(settled) if settled else 0.0
     return {

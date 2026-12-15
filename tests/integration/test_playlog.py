@@ -39,7 +39,6 @@ def store(tmp_path: Path) -> Store:
 
 
 def test_add_and_list_play(store: Store) -> None:
-    from hunch.playlog.store import PlayLogStore
 
     log = PlayLogStore(store)
     entry_id = log.add(
@@ -60,7 +59,6 @@ def test_add_and_list_play(store: Store) -> None:
 
 
 def test_list_filter_by_draw(store: Store) -> None:
-    from hunch.playlog.store import PlayLogStore
 
     log = PlayLogStore(store)
     log.add(5000, (1, 2, 3, 4, 5, 6), 3.0, date(2024, 1, 2))
@@ -70,7 +68,6 @@ def test_list_filter_by_draw(store: Store) -> None:
 
 
 def test_settle_requires_ingested_result(store: Store) -> None:
-    from hunch.playlog.store import PlayLogStore
 
     log = PlayLogStore(store)
     log.add(5099, (1, 2, 3, 4, 5, 6), 3.0, date(2024, 1, 2))
@@ -79,7 +76,6 @@ def test_settle_requires_ingested_result(store: Store) -> None:
 
 
 def test_settle_populates_realized(store: Store) -> None:
-    from hunch.playlog.store import PlayLogStore
 
     log = PlayLogStore(store)
     log.add(5000, (1, 2, 3, 14, 25, 36), 3.0, date(2024, 1, 2))  # 3 matches → Tres
@@ -97,7 +93,6 @@ def test_settle_populates_realized(store: Store) -> None:
 
 
 def test_performance_summary(store: Store) -> None:
-    from hunch.playlog.store import PlayLogStore
 
     log = PlayLogStore(store)
     log.add(5000, (1, 2, 3, 14, 25, 36), 3.0, date(2024, 1, 2))

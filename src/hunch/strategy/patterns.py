@@ -6,6 +6,8 @@ list is versioned so changes to it are reviewable.
 
 from __future__ import annotations
 
+import itertools
+
 PATTERN_LIST_VERSION = "1.0"
 
 # Documented famous sequences (normalized ascending).
@@ -24,7 +26,7 @@ PROGRESSION_STEPS = range(2, 11)  # with step 2-10 (step 1 is the consecutive ru
 def has_consecutive_run(numbers: tuple[int, ...], length: int = CONSECUTIVE_RUN) -> bool:
     ordered = sorted(numbers)
     run = 1
-    for prev, cur in zip(ordered, ordered[1:]):
+    for prev, cur in itertools.pairwise(ordered):
         run = run + 1 if cur == prev + 1 else 1
         if run >= length:
             return True
