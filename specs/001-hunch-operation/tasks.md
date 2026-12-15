@@ -22,11 +22,11 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Initialize uv-managed Python 3.15 project: create `pyproject.toml` (deps per plan.md: pandas, numpy, scipy, scikit-learn, requests, beautifulsoup4, openai; dev: pytest, pytest-bdd, mypy, ruff) and `.python-version` pinned to 3.15
-- [ ] T002 Configure ruff, mypy, pytest in `pyproject.toml`; create `.gitignore` per constitution (data/, reports, caches, .env — test fixtures remain tracked) and `.env.example` with `KILO_API_KEY`/`KILO_BASE_URL`/`KILO_MODEL` placeholders
-- [ ] T003 [P] Configure pre-commit in `.pre-commit-config.yaml`: ruff, mypy, gitleaks, hygiene hooks (trailing whitespace, EOF newline, YAML/TOML validity, large-file guard), docs-link check; unit suite on pre-push
-- [ ] T004 [P] Create CI workflow `.github/workflows/ci.yml`: lint, type check, secret scan, full test suite on every push; red build blocks merge
-- [ ] T005 [P] Create `src/hunch/` package skeleton with empty modules per plan.md structure (ingest, store, metrics, stats, strategy, models, gate, plan, playlog, reports, llm, cli.py)
+- [X] T001 Initialize uv-managed Python 3.15 project: create `pyproject.toml` (deps per plan.md: pandas, numpy, scipy, scikit-learn, requests, beautifulsoup4, openai; dev: pytest, pytest-bdd, mypy, ruff) and `.python-version` pinned to 3.15
+- [X] T002 Configure ruff, mypy, pytest in `pyproject.toml`; create `.gitignore` per constitution (data/, reports, caches, .env — test fixtures remain tracked) and `.env.example` with `KILO_API_KEY`/`KILO_BASE_URL`/`KILO_MODEL` placeholders
+- [X] T003 [P] Configure pre-commit in `.pre-commit-config.yaml`: ruff, mypy, gitleaks, hygiene hooks (trailing whitespace, EOF newline, YAML/TOML validity, large-file guard), docs-link check; unit suite on pre-push
+- [X] T004 [P] Create CI workflow `.github/workflows/ci.yml`: lint, type check, secret scan, full test suite on every push; red build blocks merge
+- [X] T005 [P] Create `src/hunch/` package skeleton with empty modules per plan.md structure (ingest, store, metrics, stats, strategy, models, gate, plan, playlog, reports, llm, cli.py)
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
@@ -34,11 +34,11 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Implement SQLite canonical store schema and access layer in `src/hunch/store/` (`schema.sql`, `store.py`): `draws` table with unique `draw_number`, nullable `boliyapa`/`si_o_si`/`pozo_amount`, prize-tier child rows, and `regimes` table — canonical definitions in `specs/001-hunch-operation/data-model.md` (`Draw.*`, `Regime.*`)
-- [ ] T007 [P] Implement seeded RNG utility in `src/hunch/rng.py`: numpy PCG64, explicit seed argument, seed value returned for recording in outputs (constitution Principle VI)
-- [ ] T008 [P] Implement CLI skeleton in `src/hunch/cli.py`: argparse subparsers `ingest|report|plan|backtest|log|metrics`, `--json` flag, exit codes 0/1/2/3, stdout/stderr split per `specs/001-hunch-operation/contracts/cli.md`
-- [ ] T009 [P] Commit fixture snapshots in `tests/fixtures/`: pinned draw-history dataset and recorded official-results HTML page (deterministic, version-controlled)
-- [ ] T010 Integration test: store round trip in `tests/integration/test_store.py` — write/read Draw with absent optional fields preserved as explicitly absent; regime rows persisted; unique draw_number enforced
+- [X] T006 Implement SQLite canonical store schema and access layer in `src/hunch/store/` (`schema.sql`, `store.py`): `draws` table with unique `draw_number`, nullable `boliyapa`/`si_o_si`/`pozo_amount`, prize-tier child rows, and `regimes` table — canonical definitions in `specs/001-hunch-operation/data-model.md` (`Draw.*`, `Regime.*`)
+- [X] T007 [P] Implement seeded RNG utility in `src/hunch/rng.py`: numpy PCG64, explicit seed argument, seed value returned for recording in outputs (constitution Principle VI)
+- [X] T008 [P] Implement CLI skeleton in `src/hunch/cli.py`: argparse subparsers `ingest|report|plan|backtest|log|metrics`, `--json` flag, exit codes 0/1/2/3, stdout/stderr split per `specs/001-hunch-operation/contracts/cli.md`
+- [X] T009 [P] Commit fixture snapshots in `tests/fixtures/`: pinned draw-history dataset and recorded official-results HTML page (deterministic, version-controlled)
+- [X] T010 Integration test: store round trip in `tests/integration/test_store.py` — write/read Draw with absent optional fields preserved as explicitly absent; regime rows persisted; unique draw_number enforced
 
 **Checkpoint**: Foundation ready — user story implementation can begin.
 
@@ -52,17 +52,17 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Tests for User Story 1 (write FIRST, ensure they FAIL)
 
-- [ ] T011 [P] [US1] Unit tests in `tests/unit/test_ingest.py`: normalization enforces 6 distinct numbers within 1–53 (`data-model.md` `Draw.numbers`); unpublished fields stored explicitly absent (`data-model.md` `Draw.boliyapa`, `Draw.si_o_si`, `Draw.pozo_amount`); prize tiers nullable (`data-model.md` `Draw.prize_tiers`)
-- [ ] T012 [P] [US1] Integration test in `tests/integration/test_ingest_roundtrip.py`: fixture HTML → store counts, idempotent re-run, gap recording with reason, partial-draw rejection
+- [X] T011 [P] [US1] Unit tests in `tests/unit/test_ingest.py`: normalization enforces 6 distinct numbers within 1–53 (`data-model.md` `Draw.numbers`); unpublished fields stored explicitly absent (`data-model.md` `Draw.boliyapa`, `Draw.si_o_si`, `Draw.pozo_amount`); prize tiers nullable (`data-model.md` `Draw.prize_tiers`)
+- [X] T012 [P] [US1] Integration test in `tests/integration/test_ingest_roundtrip.py`: fixture HTML → store counts, idempotent re-run, gap recording with reason, partial-draw rejection
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Implement fetcher/parser in `src/hunch/ingest/scraper.py` (requests + beautifulsoup4, read-only public results pages — Principle III)
-- [ ] T014 [US1] Implement normalizer in `src/hunch/ingest/normalize.py`: raw page → Draw records honoring `Draw.numbers` and explicit-absence semantics (FR-002)
-- [ ] T015 [US1] Implement regime detection in `src/hunch/ingest/regimes.py`: pool-size/draw-count discontinuity opens a new regime per `data-model.md` `Regime.pool_size` and `Regime.draws_per_week` (discontinuity bounds form the effective date range)
-- [ ] T016 [US1] Implement idempotent incremental writer in `src/hunch/ingest/writer.py`: unique `draw_number`, gaps with reason, never store a partially scraped draw; each draw committed in a single transaction so concurrent runs serialize and the final store state is ordering-independent (spec race edge case)
-- [ ] T017 [US1] Implement validation spot-check in `src/hunch/ingest/validate.py`: configurable sample, 100% match, exit code 3 on mismatch (FR-004)
-- [ ] T018 [US1] Wire `hunch ingest` subcommand in `src/hunch/cli.py` (`--from-scratch`, `--source-url`, `--json`) per `specs/001-hunch-operation/contracts/cli.md`
+- [X] T013 [P] [US1] Implement fetcher/parser in `src/hunch/ingest/scraper.py` (requests + beautifulsoup4, read-only public results pages — Principle III)
+- [X] T014 [US1] Implement normalizer in `src/hunch/ingest/normalize.py`: raw page → Draw records honoring `Draw.numbers` and explicit-absence semantics (FR-002)
+- [X] T015 [US1] Implement regime detection in `src/hunch/ingest/regimes.py`: pool-size/draw-count discontinuity opens a new regime per `data-model.md` `Regime.pool_size` and `Regime.draws_per_week` (discontinuity bounds form the effective date range)
+- [X] T016 [US1] Implement idempotent incremental writer in `src/hunch/ingest/writer.py`: unique `draw_number`, gaps with reason, never store a partially scraped draw; each draw committed in a single transaction so concurrent runs serialize and the final store state is ordering-independent (spec race edge case)
+- [X] T017 [US1] Implement validation spot-check in `src/hunch/ingest/validate.py`: configurable sample, 100% match, exit code 3 on mismatch (FR-004)
+- [X] T018 [US1] Wire `hunch ingest` subcommand in `src/hunch/cli.py` (`--from-scratch`, `--source-url`, `--json`) per `specs/001-hunch-operation/contracts/cli.md`
 
 **Checkpoint**: quickstart.md Scenario 1 passes — history trustworthy.
 

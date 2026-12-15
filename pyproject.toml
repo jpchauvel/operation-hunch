@@ -1,0 +1,62 @@
+[project]
+name = "hunch"
+version = "0.1.0"
+description = "Operation Hunch: advisory harness for La Tinka draw analysis and play planning"
+readme = "README.md"
+requires-python = ">=3.15"
+license = { file = "LICENSE" }
+dependencies = [
+    "beautifulsoup4>=4.13",
+    "numpy>=2.3",
+    "openai>=2.0",
+    "pandas>=2.3",
+    "requests>=2.32",
+    "scikit-learn>=1.7",
+    "scipy>=1.16",
+]
+
+[project.scripts]
+hunch = "hunch.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pre-commit>=4.3",
+    "pytest>=8.4",
+    "pytest-bdd>=8.0",
+    "ruff>=0.13",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<1.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = [
+    "E501", # long lines in docstrings/CLI help are acceptable
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["bs4.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "system: end-to-end tests against the pinned snapshot",
+]

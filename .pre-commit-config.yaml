@@ -1,0 +1,52 @@
+# Pre-commit suite per the Operation Hunch constitution:
+# lint + format (ruff), types (mypy), secrets (gitleaks), hygiene, docs links.
+# Fast unit tests run on pre-push; the full suite runs in CI.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^tests/fixtures/
+      - id: end-of-file-fixer
+        exclude: ^tests/fixtures/
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=512"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.13.3
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: docs-link-check
+        name: docs-link-check
+        entry: uv run python scripts/check_docs_links.py
+        language: system
+        files: \.md$
+
+  # Fast unit suite on pre-push (constitution: unit tests are NOT on pre-commit)
+  - repo: local
+    hooks:
+      - id: unit-tests
+        name: unit tests (pre-push)
+        entry: uv run pytest tests/unit -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

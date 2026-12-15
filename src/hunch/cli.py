@@ -1,0 +1,186 @@
+"""CLI entry point (constitution Principle IV): one subcommand per capability,
+results on stdout, errors on stderr, `--json` for structured output.
+
+Exit codes: 0 success; 1 runtime error; 2 usage error; 3 unmet precondition.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections.abc import Sequence
+
+from hunch.ingest import ingest_source
+from hunch.store.store import Store
+
+EXIT_OK = 0
+EXIT_RUNTIME = 1
+EXIT_PRECONDITION = 3
+
+
+class HunchError(RuntimeError):
+    """Base class for errors reported to the user (exit 1)."""
+
+
+class PreconditionError(HunchError):
+    """Unmet precondition, e.g. store not initialized (exit 3)."""
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="hunch", description="Operation Hunch: La Tinka advisory harness")
+    sub = parser.add_subparsers(dest="command", metavar="COMMAND")
+
+    p_ingest = sub.add_parser("ingest", help="Update the canonical store from the official results source")
+    p_ingest.add_argument("--from-scratch", action="store_true", help="re-ingest from the beginning")
+    p_ingest.add_argument("--source-url", default=None, help="override the official results source URL")
+    p_ingest.add_argument("--json", action="store_true", help="structured JSON output on stdout")
+    p_ingest.set_defaults(func=cmd_ingest)
+
+    p_report = sub.add_parser("report", help="Generate the statistical report")
+    p_report.add_argument("--from", dest="from_date", default=None, metavar="DATE")
+    p_report.add_argument("--to", dest="to_date", default=None, metavar="DATE")
+    p_report.add_argument("--regime", type=int, default=None, metavar="ID")
+    p_report.add_argument("--format", choices=["md", "json"], default="md")
+    p_report.add_argument("--json", action="store_true", help="shorthand for --format json")
+    p_report.set_defaults(func=cmd_report)
+
+    p_plan = sub.add_parser("plan", help="Generate the Play Plan for a target draw")
+    p_plan.add_argument("--draw", required=True, metavar="YYYY-MM-DD")
+    p_plan.add_argument("--budget", type=float, default=None, metavar="MONEY")
+    p_plan.add_argument("--stake", type=float, default=None, metavar="MONEY")
+    p_plan.add_argument("--plays", type=int, default=None, metavar="N")
+    p_plan.add_argument("--seed", type=int, default=None, metavar="INT")
+    p_plan.add_argument("--allow-retrospective", action="store_true")
+    p_plan.add_argument("--json", action="store_true")
+    p_plan.set_defaults(func=cmd_plan)
+
+    p_backtest = sub.add_parser("backtest", help="Run the walk-forward Backtest + Gate evaluation")
+    group = p_backtest.add_mutually_exclusive_group(required=True)
+    group.add_argument("--model", default=None, metavar="ID")
+    group.add_argument("--strategy", default=None, metavar="ID")
+    p_backtest.add_argument("--from", dest="from_date", default=None, metavar="DATE")
+    p_backtest.add_argument("--seed", type=int, default=None, metavar="INT")
+    p_backtest.add_argument("--json", action="store_true")
+    p_backtest.set_defaults(func=cmd_backtest)
+
+    p_log = sub.add_parser("log", help="Record and query the Play Log")
+    log_sub = p_log.add_subparsers(dest="log_command", metavar="ACTION", required=True)
+
+    p_add = log_sub.add_parser("add", help="Record a play the human already purchased")
+    p_add.add_argument("--draw", required=True, metavar="YYYY-MM-DD")
+    p_add.add_argument("--numbers", required=True, metavar="N,N,N,N,N,N")
+    p_add.add_argument("--stake", type=float, default=None, metavar="MONEY")
+    p_add.add_argument("--plan-id", default=None, metavar="ID")
+    p_add.add_argument("--purchased-at", default=None, metavar="DATE")
+    p_add.set_defaults(func=cmd_log_add)
+
+    p_list = log_sub.add_parser("list", help="List Play Log entries")
+    p_list.add_argument("--draw", default=None, metavar="YYYY-MM-DD")
+    p_list.add_argument("--json", action="store_true")
+    p_list.set_defaults(func=cmd_log_list)
+
+    p_settle = log_sub.add_parser("settle", help="Settle entries against the ingested official result")
+    p_settle.add_argument("--draw", required=True, metavar="YYYY-MM-DD")
+    p_settle.add_argument("--json", action="store_true")
+    p_settle.set_defaults(func=cmd_log_settle)
+
+    p_perf = log_sub.add_parser("performance", help="Cumulative performance vs plan and theoretical EV")
+    p_perf.add_argument("--json", action="store_true")
+    p_perf.set_defaults(func=cmd_log_performance)
+
+    p_metrics = sub.add_parser("metrics", help="Emit must-have computed metrics (machine-friendly)")
+    p_metrics.add_argument("--kind", required=True, choices=["frequency", "gaps", "spreads", "rollover", "payout"])
+    p_metrics.add_argument("--window", type=int, default=None, metavar="N")
+    p_metrics.add_argument("--json", action="store_true", default=True)
+    p_metrics.set_defaults(func=cmd_metrics)
+
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)  # usage errors exit with code 2
+    if getattr(args, "func", None) is None:
+        parser.print_usage(sys.stderr)
+        return 2
+    try:
+        return int(args.func(args))
+    except PreconditionError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_PRECONDITION
+    except HunchError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_RUNTIME
+
+
+# -- Subcommand handlers --------------------------------------------------------
+
+
+def _open_store() -> Store:
+    return Store(os.environ.get("HUNCH_DB", "data/hunch.sqlite3"))
+
+
+def cmd_ingest(args: argparse.Namespace) -> int:
+    store = _open_store()
+    result = ingest_source(store, source=args.source_url, from_scratch=args.from_scratch)
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        for gap in result["gaps"]:
+            print(f"gap: draw {gap['draw_number']} — {gap['reason']}")
+        for change in result["regime_changes"]:
+            print(
+                f"regime: {change['name']} (pool {change['pool_size']}, "
+                f"{change['draws_per_week']}/week from {change['effective_from']})"
+            )
+        print(
+            f"Ingested {result['draws_ingested']} new draws, "
+            f"{len(result['gaps'])} gaps recorded, "
+            f"{result['validation']['matched']}/{result['validation']['sampled']} draws validated (spot-check)"
+        )
+    if result["validation"]["sampled"] > 0 and result["validation"]["matched"] < result["validation"]["sampled"]:
+        print(
+            f"error: validation spot-check matched {result['validation']['matched']}"
+            f"/{result['validation']['sampled']} — 100% match required (FR-004)",
+            file=sys.stderr,
+        )
+        return EXIT_PRECONDITION
+    return EXIT_OK
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    raise HunchError("report is not implemented yet")
+
+
+def cmd_plan(args: argparse.Namespace) -> int:
+    raise HunchError("plan is not implemented yet")
+
+
+def cmd_backtest(args: argparse.Namespace) -> int:
+    raise HunchError("backtest is not implemented yet")
+
+
+def cmd_log_add(args: argparse.Namespace) -> int:
+    raise HunchError("log add is not implemented yet")
+
+
+def cmd_log_list(args: argparse.Namespace) -> int:
+    raise HunchError("log list is not implemented yet")
+
+
+def cmd_log_settle(args: argparse.Namespace) -> int:
+    raise HunchError("log settle is not implemented yet")
+
+
+def cmd_log_performance(args: argparse.Namespace) -> int:
+    raise HunchError("log performance is not implemented yet")
+
+
+def cmd_metrics(args: argparse.Namespace) -> int:
+    raise HunchError("metrics is not implemented yet")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

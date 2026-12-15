@@ -1,0 +1,2140 @@
+{
+  "regimes": [
+    {
+      "name": "classic",
+      "pool_size": 53,
+      "draws_per_week": 1,
+      "effective_from": "2024-01-03",
+      "effective_to": "2024-02-21"
+    },
+    {
+      "name": "expanded",
+      "pool_size": 53,
+      "draws_per_week": 2,
+      "effective_from": "2024-02-28",
+      "effective_to": null
+    }
+  ],
+  "draws": [
+    {
+      "draw_number": 1001,
+      "draw_date": "2024-01-03",
+      "numbers": [
+        2,
+        9,
+        20,
+        25,
+        33,
+        41
+      ],
+      "boliyapa": 49,
+      "si_o_si": 33,
+      "pozo_amount": 13624585.63,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 436971.06
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 18423.62
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 85,
+          "prize": 776.87
+        },
+        {
+          "tier": "Tres",
+          "winners": 2319,
+          "prize": 41.79
+        }
+      ]
+    },
+    {
+      "draw_number": 1002,
+      "draw_date": "2024-01-10",
+      "numbers": [
+        6,
+        26,
+        33,
+        35,
+        37,
+        43
+      ],
+      "boliyapa": 9,
+      "si_o_si": 11,
+      "pozo_amount": 3781829.32,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 918732.92
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 34843.13
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 103,
+          "prize": 413.39
+        },
+        {
+          "tier": "Tres",
+          "winners": 532,
+          "prize": 28.26
+        }
+      ]
+    },
+    {
+      "draw_number": 1003,
+      "draw_date": "2024-01-17",
+      "numbers": [
+        16,
+        17,
+        23,
+        30,
+        35,
+        51
+      ],
+      "boliyapa": 23,
+      "si_o_si": 1,
+      "pozo_amount": null,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1252748.39
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 47606.89
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 54,
+          "prize": 494.36
+        },
+        {
+          "tier": "Tres",
+          "winners": 1987,
+          "prize": 55.02
+        }
+      ]
+    },
+    {
+      "draw_number": 1004,
+      "draw_date": "2024-01-24",
+      "numbers": [
+        5,
+        16,
+        17,
+        21,
+        22,
+        35
+      ],
+      "boliyapa": 20,
+      "si_o_si": 23,
+      "pozo_amount": 7650099.68,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 458922.09
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 37905.83
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 117,
+          "prize": 535.05
+        },
+        {
+          "tier": "Tres",
+          "winners": 1871,
+          "prize": 28.61
+        }
+      ]
+    },
+    {
+      "draw_number": 1005,
+      "draw_date": "2024-01-31",
+      "numbers": [
+        2,
+        24,
+        25,
+        36,
+        43,
+        53
+      ],
+      "boliyapa": null,
+      "si_o_si": 48,
+      "pozo_amount": 12013450.38,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1086830.02
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 27497.98
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 52,
+          "prize": 165.41
+        },
+        {
+          "tier": "Tres",
+          "winners": 936,
+          "prize": 59.49
+        }
+      ]
+    },
+    {
+      "draw_number": 1006,
+      "draw_date": "2024-02-07",
+      "numbers": [
+        3,
+        13,
+        17,
+        19,
+        37,
+        39
+      ],
+      "boliyapa": 51,
+      "si_o_si": 2,
+      "pozo_amount": 11726076.29,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1921082.36
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 32942.1
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 108,
+          "prize": 212.19
+        },
+        {
+          "tier": "Tres",
+          "winners": 763,
+          "prize": 11.18
+        }
+      ]
+    },
+    {
+      "draw_number": 1007,
+      "draw_date": "2024-02-14",
+      "numbers": [
+        4,
+        6,
+        15,
+        35,
+        48,
+        50
+      ],
+      "boliyapa": 14,
+      "si_o_si": 50,
+      "pozo_amount": 9262578.33,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1242626.03
+        },
+        {
+          "tier": "Cinco",
+          "winners": 3,
+          "prize": 30381.07
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 77,
+          "prize": 742.88
+        },
+        {
+          "tier": "Tres",
+          "winners": 2726,
+          "prize": 19.41
+        }
+      ]
+    },
+    {
+      "draw_number": 1008,
+      "draw_date": "2024-02-28",
+      "numbers": [
+        5,
+        12,
+        30,
+        33,
+        35,
+        39
+      ],
+      "boliyapa": 41,
+      "si_o_si": 16,
+      "pozo_amount": 9190081.89,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1647061.82
+        },
+        {
+          "tier": "Cinco",
+          "winners": 3,
+          "prize": 32697.87
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 33,
+          "prize": 381.98
+        },
+        {
+          "tier": "Tres",
+          "winners": 862,
+          "prize": 13.39
+        }
+      ]
+    },
+    {
+      "draw_number": 1009,
+      "draw_date": "2024-03-03",
+      "numbers": [
+        19,
+        29,
+        30,
+        33,
+        43,
+        51
+      ],
+      "boliyapa": 50,
+      "si_o_si": null,
+      "pozo_amount": 10194595.43,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 631984.31
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 6472.33
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 62,
+          "prize": 488.34
+        },
+        {
+          "tier": "Tres",
+          "winners": 709,
+          "prize": 21.58
+        }
+      ]
+    },
+    {
+      "draw_number": 1010,
+      "draw_date": "2024-03-06",
+      "numbers": [
+        25,
+        33,
+        40,
+        46,
+        49,
+        51
+      ],
+      "boliyapa": 29,
+      "si_o_si": 40,
+      "pozo_amount": 2208819.85,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1657343.7
+        },
+        {
+          "tier": "Cinco",
+          "winners": 5,
+          "prize": 26285.22
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 53,
+          "prize": 770.94
+        },
+        {
+          "tier": "Tres",
+          "winners": 1895,
+          "prize": 44.95
+        }
+      ]
+    },
+    {
+      "draw_number": 1011,
+      "draw_date": "2024-03-10",
+      "numbers": [
+        4,
+        12,
+        23,
+        24,
+        35,
+        44
+      ],
+      "boliyapa": 52,
+      "si_o_si": 3,
+      "pozo_amount": 10487523.23,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1248361.15
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 9575.86
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 60,
+          "prize": 347.13
+        },
+        {
+          "tier": "Tres",
+          "winners": 1430,
+          "prize": 20.83
+        }
+      ]
+    },
+    {
+      "draw_number": 1012,
+      "draw_date": "2024-03-13",
+      "numbers": [
+        6,
+        19,
+        32,
+        33,
+        41,
+        52
+      ],
+      "boliyapa": 15,
+      "si_o_si": 13,
+      "pozo_amount": 8995397.96,
+      "prize_tiers": null
+    },
+    {
+      "draw_number": 1013,
+      "draw_date": "2024-03-17",
+      "numbers": [
+        7,
+        8,
+        13,
+        33,
+        42,
+        49
+      ],
+      "boliyapa": 3,
+      "si_o_si": 31,
+      "pozo_amount": 8537096.82,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 932475.52
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 40161.47
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 44,
+          "prize": 355.7
+        },
+        {
+          "tier": "Tres",
+          "winners": 594,
+          "prize": 58.27
+        }
+      ]
+    },
+    {
+      "draw_number": 1014,
+      "draw_date": "2024-03-20",
+      "numbers": [
+        2,
+        7,
+        20,
+        25,
+        29,
+        36
+      ],
+      "boliyapa": 26,
+      "si_o_si": 39,
+      "pozo_amount": 14388708.31,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 240402.35
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 43399.11
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 48,
+          "prize": 668.0
+        },
+        {
+          "tier": "Tres",
+          "winners": 919,
+          "prize": 24.82
+        }
+      ]
+    },
+    {
+      "draw_number": 1015,
+      "draw_date": "2024-03-24",
+      "numbers": [
+        7,
+        9,
+        12,
+        36,
+        44,
+        52
+      ],
+      "boliyapa": 25,
+      "si_o_si": 28,
+      "pozo_amount": 1654625.39,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1359626.54
+        },
+        {
+          "tier": "Cinco",
+          "winners": 3,
+          "prize": 12266.11
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 52,
+          "prize": 484.63
+        },
+        {
+          "tier": "Tres",
+          "winners": 517,
+          "prize": 38.85
+        }
+      ]
+    },
+    {
+      "draw_number": 1016,
+      "draw_date": "2024-03-27",
+      "numbers": [
+        2,
+        21,
+        25,
+        31,
+        48,
+        53
+      ],
+      "boliyapa": 22,
+      "si_o_si": 12,
+      "pozo_amount": 11728539.29,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 492203.09
+        },
+        {
+          "tier": "Cinco",
+          "winners": 5,
+          "prize": 38499.89
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 66,
+          "prize": 639.17
+        },
+        {
+          "tier": "Tres",
+          "winners": 2428,
+          "prize": 13.92
+        }
+      ]
+    },
+    {
+      "draw_number": 1017,
+      "draw_date": "2024-03-31",
+      "numbers": [
+        11,
+        18,
+        42,
+        44,
+        45,
+        53
+      ],
+      "boliyapa": 32,
+      "si_o_si": 8,
+      "pozo_amount": null,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 139795.2
+        },
+        {
+          "tier": "Cinco",
+          "winners": 0,
+          "prize": 17180.64
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 48,
+          "prize": 743.39
+        },
+        {
+          "tier": "Tres",
+          "winners": 1650,
+          "prize": 18.88
+        }
+      ]
+    },
+    {
+      "draw_number": 1018,
+      "draw_date": "2024-04-03",
+      "numbers": [
+        7,
+        21,
+        25,
+        31,
+        34,
+        49
+      ],
+      "boliyapa": 30,
+      "si_o_si": 31,
+      "pozo_amount": 8837492.88,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1150675.23
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 44915.55
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 84,
+          "prize": 242.17
+        },
+        {
+          "tier": "Tres",
+          "winners": 538,
+          "prize": 53.24
+        }
+      ]
+    },
+    {
+      "draw_number": 1019,
+      "draw_date": "2024-04-07",
+      "numbers": [
+        16,
+        19,
+        24,
+        26,
+        32,
+        52
+      ],
+      "boliyapa": 2,
+      "si_o_si": 17,
+      "pozo_amount": 11764300.17,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1897747.65
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 26821.19
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 119,
+          "prize": 196.72
+        },
+        {
+          "tier": "Tres",
+          "winners": 1393,
+          "prize": 34.73
+        }
+      ]
+    },
+    {
+      "draw_number": 1020,
+      "draw_date": "2024-04-10",
+      "numbers": [
+        4,
+        6,
+        12,
+        13,
+        28,
+        41
+      ],
+      "boliyapa": 4,
+      "si_o_si": 53,
+      "pozo_amount": 13780894.73,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1505811.33
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 20963.01
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 25,
+          "prize": 783.27
+        },
+        {
+          "tier": "Tres",
+          "winners": 2834,
+          "prize": 37.92
+        }
+      ]
+    },
+    {
+      "draw_number": 1021,
+      "draw_date": "2024-04-14",
+      "numbers": [
+        12,
+        23,
+        25,
+        42,
+        52,
+        53
+      ],
+      "boliyapa": 53,
+      "si_o_si": 6,
+      "pozo_amount": 738662.16,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1763753.72
+        },
+        {
+          "tier": "Cinco",
+          "winners": 0,
+          "prize": 7078.42
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 74,
+          "prize": 756.43
+        },
+        {
+          "tier": "Tres",
+          "winners": 1767,
+          "prize": 46.87
+        }
+      ]
+    },
+    {
+      "draw_number": 1022,
+      "draw_date": "2024-04-17",
+      "numbers": [
+        1,
+        8,
+        21,
+        28,
+        30,
+        33
+      ],
+      "boliyapa": 15,
+      "si_o_si": 53,
+      "pozo_amount": 11461258.07,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 320599.0
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 36385.88
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 34,
+          "prize": 715.77
+        },
+        {
+          "tier": "Tres",
+          "winners": 2720,
+          "prize": 47.1
+        }
+      ]
+    },
+    {
+      "draw_number": 1023,
+      "draw_date": "2024-04-21",
+      "numbers": [
+        15,
+        17,
+        23,
+        26,
+        36,
+        40
+      ],
+      "boliyapa": 38,
+      "si_o_si": 26,
+      "pozo_amount": 11323830.04,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1044342.97
+        },
+        {
+          "tier": "Cinco",
+          "winners": 0,
+          "prize": 10709.42
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 31,
+          "prize": 457.09
+        },
+        {
+          "tier": "Tres",
+          "winners": 1960,
+          "prize": 47.12
+        }
+      ]
+    },
+    {
+      "draw_number": 1024,
+      "draw_date": "2024-04-24",
+      "numbers": [
+        1,
+        17,
+        27,
+        28,
+        38,
+        43
+      ],
+      "boliyapa": 34,
+      "si_o_si": 46,
+      "pozo_amount": 6181578.1,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 195872.0
+        },
+        {
+          "tier": "Cinco",
+          "winners": 3,
+          "prize": 13235.69
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 106,
+          "prize": 458.32
+        },
+        {
+          "tier": "Tres",
+          "winners": 2604,
+          "prize": 54.26
+        }
+      ]
+    },
+    {
+      "draw_number": 1025,
+      "draw_date": "2024-04-28",
+      "numbers": [
+        3,
+        10,
+        21,
+        28,
+        41,
+        49
+      ],
+      "boliyapa": 17,
+      "si_o_si": 9,
+      "pozo_amount": 12487347.49,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 828249.79
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 28306.99
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 90,
+          "prize": 623.36
+        },
+        {
+          "tier": "Tres",
+          "winners": 1424,
+          "prize": 33.7
+        }
+      ]
+    },
+    {
+      "draw_number": 1026,
+      "draw_date": "2024-05-01",
+      "numbers": [
+        17,
+        20,
+        21,
+        41,
+        43,
+        53
+      ],
+      "boliyapa": 24,
+      "si_o_si": 49,
+      "pozo_amount": 10816902.99,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1671478.23
+        },
+        {
+          "tier": "Cinco",
+          "winners": 3,
+          "prize": 25940.83
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 104,
+          "prize": 755.69
+        },
+        {
+          "tier": "Tres",
+          "winners": 2901,
+          "prize": 55.01
+        }
+      ]
+    },
+    {
+      "draw_number": 1027,
+      "draw_date": "2024-05-05",
+      "numbers": [
+        7,
+        8,
+        13,
+        34,
+        39,
+        40
+      ],
+      "boliyapa": 22,
+      "si_o_si": 13,
+      "pozo_amount": 2831404.32,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1587955.23
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 37768.86
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 34,
+          "prize": 153.95
+        },
+        {
+          "tier": "Tres",
+          "winners": 2127,
+          "prize": 11.2
+        }
+      ]
+    },
+    {
+      "draw_number": 1028,
+      "draw_date": "2024-05-08",
+      "numbers": [
+        15,
+        18,
+        19,
+        25,
+        32,
+        49
+      ],
+      "boliyapa": 17,
+      "si_o_si": 53,
+      "pozo_amount": 2920243.7,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1586779.2
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 47397.45
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 77,
+          "prize": 711.19
+        },
+        {
+          "tier": "Tres",
+          "winners": 1451,
+          "prize": 14.68
+        }
+      ]
+    },
+    {
+      "draw_number": 1029,
+      "draw_date": "2024-05-12",
+      "numbers": [
+        5,
+        11,
+        17,
+        20,
+        23,
+        45
+      ],
+      "boliyapa": 2,
+      "si_o_si": 51,
+      "pozo_amount": 2596927.72,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1794461.35
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 15633.08
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 55,
+          "prize": 559.99
+        },
+        {
+          "tier": "Tres",
+          "winners": 964,
+          "prize": 36.27
+        }
+      ]
+    },
+    {
+      "draw_number": 1030,
+      "draw_date": "2024-05-15",
+      "numbers": [
+        3,
+        7,
+        10,
+        23,
+        24,
+        52
+      ],
+      "boliyapa": 17,
+      "si_o_si": 37,
+      "pozo_amount": 9175304.25,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1538550.09
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 21630.5
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 47,
+          "prize": 365.95
+        },
+        {
+          "tier": "Tres",
+          "winners": 1997,
+          "prize": 41.93
+        }
+      ]
+    },
+    {
+      "draw_number": 1031,
+      "draw_date": "2024-05-19",
+      "numbers": [
+        7,
+        14,
+        20,
+        29,
+        33,
+        43
+      ],
+      "boliyapa": null,
+      "si_o_si": 39,
+      "pozo_amount": 6232967.26,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 164358.13
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 34820.69
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 25,
+          "prize": 321.53
+        },
+        {
+          "tier": "Tres",
+          "winners": 2189,
+          "prize": 13.74
+        }
+      ]
+    },
+    {
+      "draw_number": 1032,
+      "draw_date": "2024-05-22",
+      "numbers": [
+        11,
+        17,
+        21,
+        37,
+        44,
+        47
+      ],
+      "boliyapa": 1,
+      "si_o_si": 44,
+      "pozo_amount": 871894.51,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1546115.03
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 8703.11
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 76,
+          "prize": 499.52
+        },
+        {
+          "tier": "Tres",
+          "winners": 1700,
+          "prize": 32.57
+        }
+      ]
+    },
+    {
+      "draw_number": 1033,
+      "draw_date": "2024-05-26",
+      "numbers": [
+        15,
+        16,
+        30,
+        41,
+        46,
+        49
+      ],
+      "boliyapa": 17,
+      "si_o_si": 8,
+      "pozo_amount": 14006742.27,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1244058.72
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 8356.43
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 25,
+          "prize": 752.46
+        },
+        {
+          "tier": "Tres",
+          "winners": 709,
+          "prize": 16.25
+        }
+      ]
+    },
+    {
+      "draw_number": 1034,
+      "draw_date": "2024-05-29",
+      "numbers": [
+        1,
+        16,
+        22,
+        35,
+        39,
+        44
+      ],
+      "boliyapa": 12,
+      "si_o_si": 2,
+      "pozo_amount": 12276972.72,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1042284.37
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 13755.96
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 49,
+          "prize": 628.51
+        },
+        {
+          "tier": "Tres",
+          "winners": 2409,
+          "prize": 40.45
+        }
+      ]
+    },
+    {
+      "draw_number": 1035,
+      "draw_date": "2024-06-02",
+      "numbers": [
+        5,
+        15,
+        18,
+        29,
+        47,
+        49
+      ],
+      "boliyapa": 44,
+      "si_o_si": 50,
+      "pozo_amount": 2364451.64,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1489805.15
+        },
+        {
+          "tier": "Cinco",
+          "winners": 7,
+          "prize": 15014.85
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 107,
+          "prize": 689.69
+        },
+        {
+          "tier": "Tres",
+          "winners": 738,
+          "prize": 38.5
+        }
+      ]
+    },
+    {
+      "draw_number": 1036,
+      "draw_date": "2024-06-05",
+      "numbers": [
+        2,
+        8,
+        12,
+        21,
+        26,
+        45
+      ],
+      "boliyapa": 18,
+      "si_o_si": 9,
+      "pozo_amount": 6232601.18,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 867274.06
+        },
+        {
+          "tier": "Cinco",
+          "winners": 3,
+          "prize": 13773.29
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 87,
+          "prize": 713.25
+        },
+        {
+          "tier": "Tres",
+          "winners": 2723,
+          "prize": 51.34
+        }
+      ]
+    },
+    {
+      "draw_number": 1037,
+      "draw_date": "2024-06-09",
+      "numbers": [
+        14,
+        27,
+        40,
+        45,
+        46,
+        51
+      ],
+      "boliyapa": 53,
+      "si_o_si": 26,
+      "pozo_amount": 3076405.26,
+      "prize_tiers": null
+    },
+    {
+      "draw_number": 1038,
+      "draw_date": "2024-06-12",
+      "numbers": [
+        1,
+        3,
+        4,
+        40,
+        49,
+        50
+      ],
+      "boliyapa": 43,
+      "si_o_si": 11,
+      "pozo_amount": 9157976.51,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1109056.81
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 36436.76
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 95,
+          "prize": 677.51
+        },
+        {
+          "tier": "Tres",
+          "winners": 709,
+          "prize": 39.14
+        }
+      ]
+    },
+    {
+      "draw_number": 1039,
+      "draw_date": "2024-06-16",
+      "numbers": [
+        6,
+        9,
+        17,
+        18,
+        25,
+        51
+      ],
+      "boliyapa": 12,
+      "si_o_si": 22,
+      "pozo_amount": 4938251.97,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 650995.22
+        },
+        {
+          "tier": "Cinco",
+          "winners": 0,
+          "prize": 22309.28
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 29,
+          "prize": 400.83
+        },
+        {
+          "tier": "Tres",
+          "winners": 759,
+          "prize": 49.9
+        }
+      ]
+    },
+    {
+      "draw_number": 1041,
+      "draw_date": "2024-06-23",
+      "numbers": [
+        7,
+        12,
+        16,
+        25,
+        51,
+        52
+      ],
+      "boliyapa": 50,
+      "si_o_si": 14,
+      "pozo_amount": 9075579.95,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1138742.19
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 37226.1
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 31,
+          "prize": 738.45
+        },
+        {
+          "tier": "Tres",
+          "winners": 2124,
+          "prize": 39.33
+        }
+      ]
+    },
+    {
+      "draw_number": 1042,
+      "draw_date": "2024-06-26",
+      "numbers": [
+        17,
+        22,
+        23,
+        34,
+        47,
+        50
+      ],
+      "boliyapa": 42,
+      "si_o_si": 6,
+      "pozo_amount": 11089191.82,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 418213.92
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 48931.1
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 34,
+          "prize": 216.56
+        },
+        {
+          "tier": "Tres",
+          "winners": 2383,
+          "prize": 37.01
+        }
+      ]
+    },
+    {
+      "draw_number": 1043,
+      "draw_date": "2024-06-30",
+      "numbers": [
+        2,
+        17,
+        23,
+        31,
+        36,
+        53
+      ],
+      "boliyapa": 46,
+      "si_o_si": 2,
+      "pozo_amount": 11551016.75,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1128784.77
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 20623.07
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 38,
+          "prize": 456.44
+        },
+        {
+          "tier": "Tres",
+          "winners": 1547,
+          "prize": 54.1
+        }
+      ]
+    },
+    {
+      "draw_number": 1044,
+      "draw_date": "2024-07-03",
+      "numbers": [
+        2,
+        4,
+        5,
+        23,
+        44,
+        50
+      ],
+      "boliyapa": 44,
+      "si_o_si": 23,
+      "pozo_amount": 3734020.34,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1078794.2
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 45233.51
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 79,
+          "prize": 264.49
+        },
+        {
+          "tier": "Tres",
+          "winners": 1389,
+          "prize": 47.44
+        }
+      ]
+    },
+    {
+      "draw_number": 1045,
+      "draw_date": "2024-07-07",
+      "numbers": [
+        4,
+        24,
+        35,
+        36,
+        46,
+        50
+      ],
+      "boliyapa": 29,
+      "si_o_si": 53,
+      "pozo_amount": 14344199.45,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1303275.71
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 17790.19
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 78,
+          "prize": 261.56
+        },
+        {
+          "tier": "Tres",
+          "winners": 1187,
+          "prize": 12.95
+        }
+      ]
+    },
+    {
+      "draw_number": 1046,
+      "draw_date": "2024-07-10",
+      "numbers": [
+        9,
+        14,
+        27,
+        28,
+        36,
+        52
+      ],
+      "boliyapa": 49,
+      "si_o_si": 32,
+      "pozo_amount": 6410985.2,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 344533.2
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 43811.86
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 41,
+          "prize": 362.08
+        },
+        {
+          "tier": "Tres",
+          "winners": 1147,
+          "prize": 32.47
+        }
+      ]
+    },
+    {
+      "draw_number": 1047,
+      "draw_date": "2024-07-14",
+      "numbers": [
+        5,
+        9,
+        11,
+        16,
+        49,
+        52
+      ],
+      "boliyapa": 22,
+      "si_o_si": 11,
+      "pozo_amount": 13941017.26,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 226462.73
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 39075.64
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 73,
+          "prize": 454.96
+        },
+        {
+          "tier": "Tres",
+          "winners": 2619,
+          "prize": 50.58
+        }
+      ]
+    },
+    {
+      "draw_number": 1048,
+      "draw_date": "2024-07-17",
+      "numbers": [
+        2,
+        13,
+        21,
+        22,
+        25,
+        46
+      ],
+      "boliyapa": 19,
+      "si_o_si": 16,
+      "pozo_amount": 1852206.44,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1398630.5
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 43727.42
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 78,
+          "prize": 417.64
+        },
+        {
+          "tier": "Tres",
+          "winners": 2022,
+          "prize": 49.82
+        }
+      ]
+    },
+    {
+      "draw_number": 1049,
+      "draw_date": "2024-07-21",
+      "numbers": [
+        3,
+        11,
+        35,
+        36,
+        39,
+        44
+      ],
+      "boliyapa": 19,
+      "si_o_si": 7,
+      "pozo_amount": null,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1455921.01
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 39449.26
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 48,
+          "prize": 774.93
+        },
+        {
+          "tier": "Tres",
+          "winners": 2474,
+          "prize": 23.67
+        }
+      ]
+    },
+    {
+      "draw_number": 1050,
+      "draw_date": "2024-07-24",
+      "numbers": [
+        4,
+        5,
+        29,
+        32,
+        44,
+        50
+      ],
+      "boliyapa": 28,
+      "si_o_si": 12,
+      "pozo_amount": 10749960.97,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 747993.94
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 41456.56
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 87,
+          "prize": 259.64
+        },
+        {
+          "tier": "Tres",
+          "winners": 1501,
+          "prize": 13.16
+        }
+      ]
+    },
+    {
+      "draw_number": 1051,
+      "draw_date": "2024-07-28",
+      "numbers": [
+        4,
+        14,
+        21,
+        29,
+        37,
+        48
+      ],
+      "boliyapa": 49,
+      "si_o_si": 2,
+      "pozo_amount": 13949228.74,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1054865.15
+        },
+        {
+          "tier": "Cinco",
+          "winners": 6,
+          "prize": 45864.93
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 65,
+          "prize": 259.47
+        },
+        {
+          "tier": "Tres",
+          "winners": 2823,
+          "prize": 55.88
+        }
+      ]
+    },
+    {
+      "draw_number": 1052,
+      "draw_date": "2024-07-31",
+      "numbers": [
+        8,
+        25,
+        28,
+        36,
+        45,
+        46
+      ],
+      "boliyapa": 35,
+      "si_o_si": 44,
+      "pozo_amount": 14864274.22,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 577902.87
+        },
+        {
+          "tier": "Cinco",
+          "winners": 0,
+          "prize": 46789.04
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 78,
+          "prize": 295.17
+        },
+        {
+          "tier": "Tres",
+          "winners": 2880,
+          "prize": 59.99
+        }
+      ]
+    },
+    {
+      "draw_number": 1053,
+      "draw_date": "2024-08-04",
+      "numbers": [
+        9,
+        20,
+        21,
+        30,
+        39,
+        52
+      ],
+      "boliyapa": 32,
+      "si_o_si": null,
+      "pozo_amount": 1681573.78,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 260558.02
+        },
+        {
+          "tier": "Cinco",
+          "winners": 2,
+          "prize": 27245.89
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 46,
+          "prize": 641.88
+        },
+        {
+          "tier": "Tres",
+          "winners": 2119,
+          "prize": 37.05
+        }
+      ]
+    },
+    {
+      "draw_number": 1054,
+      "draw_date": "2024-08-07",
+      "numbers": [
+        2,
+        23,
+        24,
+        38,
+        40,
+        44
+      ],
+      "boliyapa": 41,
+      "si_o_si": 51,
+      "pozo_amount": 9329145.16,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 1575373.91
+        },
+        {
+          "tier": "Cinco",
+          "winners": 5,
+          "prize": 38747.37
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 62,
+          "prize": 688.03
+        },
+        {
+          "tier": "Tres",
+          "winners": 1011,
+          "prize": 36.84
+        }
+      ]
+    },
+    {
+      "draw_number": 1055,
+      "draw_date": "2024-08-11",
+      "numbers": [
+        15,
+        20,
+        35,
+        36,
+        46,
+        47
+      ],
+      "boliyapa": 52,
+      "si_o_si": 52,
+      "pozo_amount": 4828351.14,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 859037.53
+        },
+        {
+          "tier": "Cinco",
+          "winners": 2,
+          "prize": 31004.61
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 118,
+          "prize": 367.54
+        },
+        {
+          "tier": "Tres",
+          "winners": 1794,
+          "prize": 13.89
+        }
+      ]
+    },
+    {
+      "draw_number": 1056,
+      "draw_date": "2024-08-14",
+      "numbers": [
+        1,
+        2,
+        5,
+        24,
+        44,
+        47
+      ],
+      "boliyapa": 53,
+      "si_o_si": 40,
+      "pozo_amount": 10733264.53,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 285235.22
+        },
+        {
+          "tier": "Cinco",
+          "winners": 5,
+          "prize": 34242.17
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 106,
+          "prize": 759.23
+        },
+        {
+          "tier": "Tres",
+          "winners": 1393,
+          "prize": 47.73
+        }
+      ]
+    },
+    {
+      "draw_number": 1057,
+      "draw_date": "2024-08-18",
+      "numbers": [
+        5,
+        14,
+        21,
+        38,
+        39,
+        49
+      ],
+      "boliyapa": 21,
+      "si_o_si": 53,
+      "pozo_amount": 9779317.31,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 0,
+          "prize": 102687.37
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 11716.53
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 89,
+          "prize": 301.31
+        },
+        {
+          "tier": "Tres",
+          "winners": 1541,
+          "prize": 43.73
+        }
+      ]
+    },
+    {
+      "draw_number": 1058,
+      "draw_date": "2024-08-21",
+      "numbers": [
+        8,
+        14,
+        17,
+        20,
+        33,
+        42
+      ],
+      "boliyapa": 34,
+      "si_o_si": 14,
+      "pozo_amount": 8048304.73,
+      "prize_tiers": null
+    },
+    {
+      "draw_number": 1059,
+      "draw_date": "2024-08-25",
+      "numbers": [
+        6,
+        16,
+        23,
+        28,
+        40,
+        49
+      ],
+      "boliyapa": 20,
+      "si_o_si": 40,
+      "pozo_amount": 12873746.96,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 240030.19
+        },
+        {
+          "tier": "Cinco",
+          "winners": 1,
+          "prize": 8819.7
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 99,
+          "prize": 688.25
+        },
+        {
+          "tier": "Tres",
+          "winners": 2460,
+          "prize": 54.03
+        }
+      ]
+    },
+    {
+      "draw_number": 1060,
+      "draw_date": "2024-08-28",
+      "numbers": [
+        6,
+        8,
+        16,
+        29,
+        44,
+        48
+      ],
+      "boliyapa": 40,
+      "si_o_si": 31,
+      "pozo_amount": 3990812.58,
+      "prize_tiers": [
+        {
+          "tier": "Sena",
+          "winners": 1,
+          "prize": 1883374.48
+        },
+        {
+          "tier": "Cinco",
+          "winners": 4,
+          "prize": 31250.59
+        },
+        {
+          "tier": "Cuatro",
+          "winners": 25,
+          "prize": 750.62
+        },
+        {
+          "tier": "Tres",
+          "winners": 1010,
+          "prize": 40.27
+        }
+      ]
+    }
+  ]
+}
