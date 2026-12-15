@@ -219,8 +219,8 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ## Phase 13: Convergence
 
-- [ ] T068 Fix the unanchored `reports/` rule in `.gitignore` (intended for the repo-root local output dir) so it no longer excludes `src/hunch/reports/` — anchor it as `/reports/` — then commit the US2 report engine (`src/hunch/reports/__init__.py`, `src/hunch/reports/render.py`: `build_report`, `render_markdown` imported by `src/hunch/cli.py` and `tests/integration/test_report.py`) and verify `git ls-files` tracks all 43 `src/**/*.py` modules, restoring `hunch report` on fresh checkouts and clearing CI's ruff I001 failures (contradicts)
-- [ ] T069 Add a source-tracking guard so a gitignored module can never silently vanish from checkouts again: extend `scripts/` with a check that fails when any `*.py` under `src/` or `tests/` matches a gitignore rule, and invoke it in the `.github/workflows/ci.yml` quality job before lint (partial)
+- [X] T068 Fix the unanchored `reports/` rule in `.gitignore` (intended for the repo-root local output dir) so it no longer excludes `src/hunch/reports/` — anchor it as `/reports/` — then commit the US2 report engine (`src/hunch/reports/__init__.py`, `src/hunch/reports/render.py`: `build_report`, `render_markdown` imported by `src/hunch/cli.py` and `tests/integration/test_report.py`) and verify `git ls-files` tracks all 43 `src/**/*.py` modules, restoring `hunch report` on fresh checkouts and clearing CI's ruff I001 failures (contradicts)
+- [X] T069 Add a source-tracking guard so a gitignored module can never silently vanish from checkouts again: extend `scripts/` with a check that fails when any `*.py` under `src/` or `tests/` matches a gitignore rule, and invoke it in the `.github/workflows/ci.yml` quality job before lint (partial)
 
 ---
 
