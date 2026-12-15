@@ -206,6 +206,67 @@ class TestStrategiesModelsSeed:
         assert code == 0
         assert payload["gate_verdict"] is None
 
+    def test_markdown_records_seed(self, monkeypatch, tmp_path, store, capsys) -> None:
+        """FR-002/FR-007: the human form carries the seed the JSON records (T018)."""
+        monkeypatch.setenv("HUNCH_DB", str(tmp_path / "hunch.sqlite3"))
+        code = cli.main(["multiplay", "--strategy", "random", "--seed", "42"])
+        out = capsys.readouterr().out
+        assert code == 0
+        assert "seed 42" in out
+
+    def test_markdown_records_model_seed(self, monkeypatch, tmp_path, store, capsys) -> None:
+        monkeypatch.setenv("HUNCH_DB", str(tmp_path / "hunch.sqlite3"))
+        code = cli.main(["multiplay", "--model", "random", "--seed", "7"])
+        out = capsys.readouterr().out
+        assert code == 0
+        assert "seed 7" in out
+
+    def test_invalid_from_date_exit_2(self, monkeypatch, tmp_path, store, capsys) -> None:
+        """FR-011: a malformed window date is a usage error, not a crash (T019)."""
+        monkeypatch.setenv("HUNCH_DB", str(tmp_path / "hunch.sqlite3"))
+        code = cli.main(["multiplay", "--numbers", "2,17,21,23,25,44,49", "--from", "nonsense"])
+        captured = capsys.readouterr()
+        assert code == 2
+        assert "invalid --from date" in captured.err
+        assert "nonsense" in captured.err
+        assert captured.out == ""  # nothing produced
+
+    def test_invalid_to_date_exit_2(self, monkeypatch, tmp_path, store, capsys) -> None:
+        monkeypatch.setenv("HUNCH_DB", str(tmp_path / "hunch.sqlite3"))
+        code = cli.main(["multiplay", "--numbers", "2,17,21,23,25,44,49", "--to", "20241399"])
+        captured = capsys.readouterr()
+        assert code == 2
+        assert "invalid --to date" in captured.err
+
+    def test_model_never_evaluated_markdown_states_it(
+        self, monkeypatch, tmp_path, store, capsys
+    ) -> None:
+        """US2/AC3: an unverified model's pick must be labelled as such (T020)."""
+        monkeypatch.setenv("HUNCH_DB", str(tmp_path / "hunch.sqlite3"))
+        code = cli.main(["multiplay", "--model", "random_forest", "--seed", "7"])
+        out = capsys.readouterr().out
+        assert code == 0
+        assert "never evaluated" in out
+        assert "historical noise" in out
+
+    def test_fifteen_numbers_full_history_within_five_seconds(
+        self, monkeypatch, tmp_path, store, capsys
+    ) -> None:
+        """SC-003: the largest selection (5,005 six-number subsets) stays in the
+        same performance envelope as the statistical report (T022)."""
+        import time
+
+        monkeypatch.setenv("HUNCH_DB", str(tmp_path / "hunch.sqlite3"))
+        numbers = ",".join(str(n) for n in range(1, 16))
+        start = time.perf_counter()
+        code = cli.main(["multiplay", "--numbers", numbers, "--json"])
+        elapsed = time.perf_counter() - start
+        payload = json.loads(capsys.readouterr().out)
+        assert code == 0
+        assert payload["size"] == 15
+        assert payload["cost"] == 5005 * 3.0
+        assert elapsed < 5.0
+
     def test_plan_output_unchanged_by_multiplay(self, monkeypatch, tmp_path, store, capsys) -> None:
         # FR-009 advisory boundary: multiplay leaves no trace in plan output
         from hunch.reports.render import build_report, render_markdown

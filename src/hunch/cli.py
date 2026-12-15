@@ -154,12 +154,15 @@ ADVISORY_NOTICE = "This analysis never alters Play Plan recommendations."
 
 
 def _multiplay_window(args: argparse.Namespace) -> tuple[date | None, date | None]:
-    from datetime import date as _date
+    def _parse(flag: str, raw: str | None) -> date | None:
+        if not raw:
+            return None
+        try:
+            return date.fromisoformat(raw)
+        except ValueError as exc:
+            raise UsageError(f"invalid {flag} date '{raw}' (expected YYYY-MM-DD)") from exc
 
-    return (
-        _date.fromisoformat(args.from_date) if args.from_date else None,
-        _date.fromisoformat(args.to_date) if args.to_date else None,
-    )
+    return _parse("--from", args.from_date), _parse("--to", args.to_date)
 
 
 def _windowed_draws(store: Store, args: argparse.Namespace) -> list:
@@ -179,6 +182,8 @@ def _render_multiplay_markdown(payload: dict) -> str:
         origin = f"source: strategy '{sel['strategy_id']}'"
     else:
         origin = f"source: model '{sel['model_id']}'"
+    if sel["seed"] is not None:  # FR-002/FR-007: the human form records the seed too
+        origin += f", seed {sel['seed']}"
     lines = [
         "# Multi-Play Analysis",
         "",
@@ -192,8 +197,9 @@ def _render_multiplay_markdown(payload: dict) -> str:
         f"- Comparison vs simple play: S/ {payload['comparison_vs_simple']:+.2f}",
         "",
     ]
-    if payload.get("gate_verdict") is not None:
-        lines.append(f"Model '{sel['model_id']}' — latest Gate verdict: {payload['gate_verdict']}.")
+    if source == "model":  # FR-008: the verdict (or its absence) is always shown
+        verdict = payload.get("gate_verdict") or "never evaluated"
+        lines.append(f"Model '{sel['model_id']}' — latest Gate verdict: {verdict}.")
         lines.append(payload["noise_disclaimer"])
         lines.append("")
     lines.append(f"{ADVISORY_NOTICE}")

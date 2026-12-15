@@ -66,9 +66,11 @@ def analyze_multiplay(
     draws = sorted(
         store.list_draws(from_date=from_date, to_date=to_date), key=lambda d: d.draw_number
     )
+    draws_analyzed = 0
     for draw in draws:
         if not draw.prize_tiers:
-            continue
+            continue  # unscoreable draw: skipped in the math and in the count (T021)
+        draws_analyzed += 1
         drawn = set(draw.numbers)
         # Multi-Play: every 6-subset is a simple play; sum realized prizes.
         for combo in combinations(sorted(selection), 6):
@@ -90,5 +92,5 @@ def analyze_multiplay(
         "simple_play_return_best": round(simple_return, 2),
         "simple_play_cost": round(simple_cost, 2),
         "comparison_vs_simple": round(multi_return - simple_return - (cost - simple_cost), 2),
-        "draws_analyzed": len(draws),
+        "draws_analyzed": draws_analyzed,
     }

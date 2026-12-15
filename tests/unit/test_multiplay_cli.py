@@ -67,3 +67,32 @@ class TestAnalysisWiring:
             - (expected["cost"] - expected["simple_play_cost"]),
             2,
         )
+
+
+class TestDrawsAnalyzedCountsScoredDraws:
+    """US1/AC1: 'draws analyzed' must count only draws actually scored (T021)."""
+
+    def test_tierless_draws_excluded_from_count(self, store: Store) -> None:
+        from datetime import date
+
+        from hunch.store.store import Draw
+
+        selection = (2, 17, 21, 23, 25, 44, 49)
+        baseline = analyze_multiplay(store, selection)["draws_analyzed"]
+        assert baseline == 56  # fixture has 59 draws, 3 without prize tiers
+
+        # add one more draw without prize tiers (same regime as the fixture history)
+        existing = store.list_draws()
+        latest = max(d.draw_number for d in existing)
+        store.insert_draw(
+            Draw(
+                draw_number=latest + 1,
+                draw_date=date(2024, 9, 4),
+                numbers=(1, 2, 3, 4, 5, 6),
+                pozo_amount=1_000_000.0,
+                prize_tiers=(),
+                regime_id=existing[0].regime_id,
+            )
+        )
+        result = analyze_multiplay(store, selection)
+        assert result["draws_analyzed"] == baseline  # tier-less draw excluded

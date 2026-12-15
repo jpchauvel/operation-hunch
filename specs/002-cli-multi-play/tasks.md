@@ -195,3 +195,29 @@ discoverable, Gate verdicts displayed.
   combinations).
 - **Validation loops**: every story ends with its integration test green and the
   constitution's four gate layers (ruff, format, mypy, pytest) clean before commit.
+
+## Phase 5: Convergence
+
+- [X] T018 Record the seed in the markdown rendering of `hunch multiplay` in
+  `src/hunch/cli.py` (`_render_multiplay_markdown`): when `selection.seed` is
+  non-null, show it alongside the selection/source line so the human form carries
+  every figure the JSON carries (FR-002), keeping FR-007's "seed recorded in the
+  output" true on the default path; extend the byte-identical integration test to
+  assert the seed appears in markdown (partial)
+- [X] T019 Map an invalid `--from`/`--to` date in `hunch multiplay` to the usage
+  path: catch the `ValueError` from `_date.fromisoformat` in `_multiplay_window`
+  (`src/hunch/cli.py`) and raise `UsageError` with a clear message (exit 2, errors
+  to stderr, no traceback) instead of the current unhandled crash (exit 1) per
+  FR-011 and the harness exit-code convention; test with `--from nonsense` (partial)
+- [X] T020 Render an explicit Gate line for a never-evaluated model in
+  `_render_multiplay_markdown` (`src/hunch/cli.py`): when `gate_verdict` is null on
+  a model-source payload, show e.g. `Model 'random_forest' — latest Gate verdict:
+  never evaluated.` plus the noise disclaimer, so an unverified model's pick is never
+  mistaken for a vetted one (US2/AC3, FR-008) (partial)
+- [X] T021 Make `draws_analyzed` in `src/hunch/metrics/multiplay.py` count only
+  draws actually scored (those carrying prize tiers), matching US1/AC1's "number of
+  draws analyzed"; add a unit/integration test whose window mixes tiered and
+  tier-less draws and asserts the count excludes the tier-less ones (partial)
+- [X] T022 Add an automated SC-003 check: an integration test running a 15-number
+  selection over the full fixture history asserts the analysis completes well under
+  the five-second envelope (SC-003) (partial)
