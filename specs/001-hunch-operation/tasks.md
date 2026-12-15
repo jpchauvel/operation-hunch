@@ -203,6 +203,12 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ---
 
+## Phase 11: Convergence
+
+- [X] T064 Render the variance-vs-plan comparison in the human-readable `hunch log performance` output in `src/hunch/cli.py` (plan-expected prize, realized prize on plan-linked plays, variance) so both output modes report performance versus the Play Plan per FR-014 and `specs/001-hunch-operation/contracts/cli.md` (partial)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

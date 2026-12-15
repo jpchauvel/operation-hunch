@@ -128,3 +128,36 @@ def test_performance_reports_variance_vs_plan(store: Store) -> None:
     # realized 0.00 -> variance vs plan = 0 - 10 = -10
     assert summary["variance_vs_plan"] == -10.0
     assert summary["plays_with_plan"] == 1
+
+
+def test_cli_performance_human_output_includes_plan_comparison(
+    store: Store, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """T064 (FR-014): the human-readable `log performance` output also reports
+    the comparison versus the Play Plan, not only versus theoretical EV."""
+    store.save_play_plan(
+        {
+            "plan_id": "PP-2024-01-06-42",
+            "draw_number": 5001,
+            "created_at": "2024-01-05T00:00:00+00:00",
+            "ev_flag": "play",
+            "ev_assessment": {"expected_value": 10.0},
+            "seed": 42,
+            "recommendations": [{"numbers": [50, 51, 52, 53, 1, 2], "stake": 3.0}],
+            "models_consulted": [],
+            "retrospective": False,
+        }
+    )
+    log = PlayLogStore(store)
+    log.add(5001, (50, 51, 52, 53, 1, 2), 3.0, date(2024, 1, 5), plan_ref="PP-2024-01-06-42")
+    log.settle(draw_number=5001)
+
+    monkeypatch.setenv("HUNCH_DB", str(tmp_path / "log.sqlite3"))
+    from hunch.cli import main
+
+    assert main(["log", "performance"]) == 0
+    out = capsys.readouterr().out
+    assert "plays with plan:" in out
+    assert "plan-expected prize:" in out
+    assert "variance vs plan:    S/ -10.00" in out
+    assert "variance vs theory:" in out

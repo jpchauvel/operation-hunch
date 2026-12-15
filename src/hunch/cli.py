@@ -348,6 +348,9 @@ def cmd_log_performance(args: argparse.Namespace) -> int:
         print(f"actual net per play: S/ {summary['actual_net_per_play']:+.4f}")
         print(f"theoretical EV/play: S/ {summary['theoretical_ev_per_play']:+.4f}")
         print(f"variance vs theory:  S/ {summary['variance_vs_theoretical_ev']:+.4f}")
+        print(f"plays with plan:     {summary['plays_with_plan']}")
+        print(f"plan-expected prize: S/ {summary['plan_expected_prize']:.2f}")
+        print(f"variance vs plan:    S/ {summary['variance_vs_plan']:+.2f}")
         print(f"pending entries:     {summary['pending_entries']}")
     return EXIT_OK
 
