@@ -281,19 +281,102 @@ def cmd_backtest(args: argparse.Namespace) -> int:
 
 
 def cmd_log_add(args: argparse.Namespace) -> int:
-    raise HunchError("log add is not implemented yet")
+    from hunch.playlog.store import PlayLogStore
+
+    store = _open_store()
+    numbers = tuple(int(n) for n in args.numbers.split(","))
+    purchased_at = _date.fromisoformat(args.purchased_at) if args.purchased_at else None
+    entry_id = PlayLogStore(store).add(
+        draw_number=resolve_draw_number(store, args.draw),
+        numbers=numbers,
+        stake=args.stake if args.stake is not None else 3.0,
+        purchased_at=purchased_at,
+        plan_ref=args.plan_id,
+        source="plan" if args.plan_id else "human",
+    )
+    print(f"recorded play {entry_id} for draw {args.draw}")
+    return EXIT_OK
 
 
 def cmd_log_list(args: argparse.Namespace) -> int:
-    raise HunchError("log list is not implemented yet")
+    from hunch.playlog.store import PlayLogStore
+
+    store = _open_store()
+    log = PlayLogStore(store)
+    draw_number = _draw_number_for_date(store, args.draw) if args.draw else None
+    entries = log.list_entries(draw_number=draw_number)
+    if args.json:
+        print(json.dumps(entries, indent=2, sort_keys=True))
+    else:
+        if not entries:
+            print("no plays recorded")
+        for e in entries:
+            realized = e["realized"]
+            suffix = (
+                f" → {realized['matches']} matches, S/ {realized['prize']}"
+                if realized
+                else " (not settled)"
+            )
+            print(
+                f"{e['entry_id']} draw {e['draw_number']} "
+                f"{' '.join(str(n) for n in e['numbers'])} "
+                f"S/ {e['stake']:.2f} [{e['source']}, {e['status']}]{suffix}"
+            )
+    return EXIT_OK
 
 
 def cmd_log_settle(args: argparse.Namespace) -> int:
-    raise HunchError("log settle is not implemented yet")
+    from hunch.playlog.store import PlayLogStore
+
+    store = _open_store()
+    settled = PlayLogStore(store).settle(_draw_number_for_date(store, args.draw))
+    print(f"settled {settled} play(s) for draw {args.draw}")
+    return EXIT_OK
 
 
 def cmd_log_performance(args: argparse.Namespace) -> int:
-    raise HunchError("log performance is not implemented yet")
+    from hunch.playlog.performance import performance_summary
+
+    summary = performance_summary(_open_store())
+    if args.json:
+        print(json.dumps(summary, indent=2, sort_keys=True))
+    else:
+        print(f"cumulative staked:   S/ {summary['cumulative_staked']:.2f}")
+        print(f"realized return:     S/ {summary['realized_return']:.2f}")
+        print(f"net:                 S/ {summary['net']:+.2f}")
+        print(f"actual net per play: S/ {summary['actual_net_per_play']:+.4f}")
+        print(f"theoretical EV/play: S/ {summary['theoretical_ev_per_play']:+.4f}")
+        print(f"variance vs theory:  S/ {summary['variance_vs_theoretical_ev']:+.4f}")
+        print(f"pending entries:     {summary['pending_entries']}")
+    return EXIT_OK
+
+
+def _draw_number_for_date(store, draw_date: str) -> int:
+    """Resolve a draw date to its stored draw number (exit 3 when absent)."""
+    from datetime import date as _date
+
+    from hunch.errors import PreconditionError
+
+    target = _date.fromisoformat(draw_date)
+    for draw in store.list_draws():
+        if draw.draw_date == target:
+            return draw.draw_number
+    raise PreconditionError(
+        f"official result for draw {draw_date} is not in the store — run `hunch ingest` first"
+    )
+
+
+def resolve_draw_number(store, draw_date: str) -> int:
+    """Resolve a draw date to its stored draw number; next-number fallback for
+    a draw whose official result is not ingested yet (log add precedes settle)."""
+    from datetime import date as _date
+
+    target = _date.fromisoformat(draw_date)
+    draws = store.list_draws()
+    for draw in draws:
+        if draw.draw_date == target:
+            return draw.draw_number
+    return max(d.draw_number for d in draws) + 1
 
 
 if __name__ == "__main__":

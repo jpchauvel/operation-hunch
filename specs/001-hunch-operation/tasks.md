@@ -150,14 +150,14 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Tests for User Story 5 (write FIRST, ensure they FAIL)
 
-- [ ] T045 [P] [US5] Integration test in `tests/integration/test_playlog.py`: add/list/settle/performance; settlement requires ingested official result (exit 3); lifecycle `recorded → settled` with `data-model.md` `PlayLogEntry.realized` null until settled
-- [ ] T046 [P] [US5] Unit tests in `tests/unit/test_settlement.py`: prize-tier matching arithmetic (matches count → prize mapping per `data-model.md` `PlayLogEntry.realized`), cumulative staked/returned totals, and variance-vs-theoretical-EV calculation (pure logic extracted from `src/hunch/playlog/performance.py`)
+- [X] T045 [P] [US5] Integration test in `tests/integration/test_playlog.py`: add/list/settle/performance; settlement requires ingested official result (exit 3); lifecycle `recorded → settled` with `data-model.md` `PlayLogEntry.realized` null until settled
+- [X] T046 [P] [US5] Unit tests in `tests/unit/test_settlement.py`: prize-tier matching arithmetic (matches count → prize mapping per `data-model.md` `PlayLogEntry.realized`), cumulative staked/returned totals, and variance-vs-theoretical-EV calculation (pure logic extracted from `src/hunch/playlog/performance.py`)
 
 ### Implementation for User Story 5
 
-- [ ] T047 [P] [US5] Implement Play Log storage in `src/hunch/playlog/store.py`: entries linked to Draws and Play Plans (`data-model.md` `PlayLogEntry.plan_ref`, nullable) with origin recorded per `data-model.md` `Play.source` (`plan` | `human`); no operator contact ever (Principle III)
-- [ ] T048 [US5] Implement settlement + performance in `src/hunch/playlog/performance.py`: matches/prize on settle; cumulative staked, realized returns, variance vs plan and theoretical EV (FR-014)
-- [ ] T049 [US5] Wire `hunch log add|list|settle|performance` subcommands in `src/hunch/cli.py` per `specs/001-hunch-operation/contracts/cli.md`
+- [X] T047 [P] [US5] Implement Play Log storage in `src/hunch/playlog/store.py`: entries linked to Draws and Play Plans (`data-model.md` `PlayLogEntry.plan_ref`, nullable) with origin recorded per `data-model.md` `Play.source` (`plan` | `human`); no operator contact ever (Principle III)
+- [X] T048 [US5] Implement settlement + performance in `src/hunch/playlog/performance.py`: matches/prize on settle; cumulative staked, realized returns, variance vs plan and theoretical EV (FR-014)
+- [X] T049 [US5] Wire `hunch log add|list|settle|performance` subcommands in `src/hunch/cli.py` per `specs/001-hunch-operation/contracts/cli.md`
 
 **Checkpoint**: quickstart.md Scenario 5 passes — real performance measurable.
 
