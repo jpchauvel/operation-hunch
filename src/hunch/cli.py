@@ -192,7 +192,47 @@ def cmd_metrics(args: argparse.Namespace) -> int:
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
-    raise HunchError("plan is not implemented yet")
+    from datetime import date as _date
+
+    from hunch.plan.compose import compose_plan
+    from hunch.strategy.bankroll import CHEAPEST_SIMPLE_PLAY, StrategyConfiguration
+
+    store = _open_store()
+    config = StrategyConfiguration(
+        weekly_budget=args.budget if args.budget is not None else 10 * CHEAPEST_SIMPLE_PLAY,
+        per_draw_stake=args.stake,
+    )
+    plan = compose_plan(
+        store,
+        _date.fromisoformat(args.draw),
+        config,
+        seed=args.seed,
+        explicit_plays=args.plays,
+        allow_retrospective=args.allow_retrospective,
+    )
+    if args.json:
+        print(json.dumps(plan, indent=2, sort_keys=True))
+    else:
+        print(f"Play Plan {plan['plan_id']} for draw {plan['draw_date']} (seed {plan['seed']})")
+        if plan["retrospective"]:
+            print("RETROSPECTIVE PLAN — computed only from data preceding the draw")
+        print(f"EV-Timing: {plan['ev_flag']}")
+        ev = plan["ev_assessment"]
+        if ev.get("annotation"):
+            print(f"  note: {ev['annotation']}")
+        else:
+            print(f"  expected value: S/ {ev['expected_value']} at stake S/ {ev['stake']}")
+            print(
+                f"  break-even pozo: S/ {ev['break_even_pozo']:.2f}; "
+                f"distance: S/ {ev['pozo_distance_to_break_even']:+.2f}"
+            )
+        consulted = ", ".join(plan["models_consulted"]) or "none"
+        print(f"models consulted: {consulted}")
+        for i, rec in enumerate(plan["recommendations"], start=1):
+            print(f"{i}. {' '.join(str(n) for n in rec['numbers'])} — stake S/ {rec['stake']:.2f}")
+            print(f"   rationale: {rec['rationale']}")
+            print(f"   {rec['split_risk_note']}")
+    return EXIT_OK
 
 
 def cmd_backtest(args: argparse.Namespace) -> int:

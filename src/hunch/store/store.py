@@ -293,6 +293,19 @@ class Store:
             "low_confidence": bool(row["low_confidence"]),
         }
 
+    def list_model_ids(self) -> list[str]:
+        """All models that have at least one Gate evaluation."""
+        rows = self._conn.execute("SELECT DISTINCT model_id FROM gate_evaluations").fetchall()
+        return sorted(str(r["model_id"]) for r in rows)
+
+    def passed_model_ids(self) -> list[str]:
+        """Models whose latest Gate evaluation verdict is `passed`."""
+        return [
+            model_id
+            for model_id in self.list_model_ids()
+            if (self.latest_gate_evaluation(model_id) or {}).get("verdict") == "passed"
+        ]
+
     # -- play plans ----------------------------------------------------------
 
     def save_play_plan(self, plan: dict[str, Any]) -> None:
