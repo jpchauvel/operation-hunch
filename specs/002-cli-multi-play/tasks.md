@@ -183,7 +183,7 @@ discoverable, Gate verdicts displayed.
   T007 (cli.py) is the single implementation touchpoint → sequential after tests
 - Phase 4: T012 (`strategy/selection.py`) and T011 (`models/base.py`) are disjoint
   files → parallelizable; T014 (cli.py flags) depends on both
-- [ ] T015 (README) parallelizable with any story phase after contracts exist
+- T015 (README) parallelizable with any story phase after contracts exist
 
 ## Implementation Strategy
 
