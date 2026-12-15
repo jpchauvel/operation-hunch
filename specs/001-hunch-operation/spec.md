@@ -8,6 +8,14 @@
 
 **Input**: User description: "Create a specification for the Hunch Operation based on docs/specs/, docs/adr/ and GLOSSARY.md (Use README.md as reference)"
 
+## Clarifications
+
+### Session 2026-12-15
+
+- Q: What exactly must a Hunch Model achieve over the random baseline for the Gate to count it as passing? → A: Beat the baseline's average realized return AND the difference must be statistically significant at the 95% level (bootstrap over the walk-forward results).
+- Q: How should the EV-Timing play/skip flag behave when the current Pozo Millonario amount is missing from the data? → A: Flag as skip, annotated "Pozo Millonario data unavailable", and still deliver the rest of the plan.
+- Q: What measurable time targets should the statistical report and the full-history Backtest each be held to? → A: Report under 1 minute; Backtest under 5 minutes.
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -126,6 +134,7 @@ The system computes and reports when a Multi-Play (more than 6 numbers, up to 15
 - What happens when the user requests a Play Plan for a past draw? The system generates a retrospective plan clearly labelled as retrospective, computed only from data preceding that draw.
 - What happens when a Hunch Model passes the Gate on a shortened or gap-ridden history? The Gate result is reported with a low-confidence warning tied to the data volume it was evaluated on.
 - What happens when prize details for a draw are missing? Statistics that depend on payout data exclude those draws and disclose the exclusion count; number-frequency statistics are unaffected.
+- What happens when the Pozo Millonario amount is missing at plan time (e.g. not yet published by the official source)? The EV-Timing flag defaults to skip with an explicit "data unavailable" annotation; the remainder of the Play Plan is still produced.
 - What happens when two ingestion runs race? Ingestion is idempotent, so the final store state is identical regardless of ordering.
 
 ## Requirements *(mandatory)*
@@ -139,9 +148,9 @@ The system computes and reports when a Multi-Play (more than 6 numbers, up to 15
 - **FR-005**: System MUST make ingestion idempotent and incremental: re-running against unchanged data changes nothing; new data adds only new Draws.
 - **FR-006**: System MUST generate, in a single user request, a statistical report containing: per-number frequencies (full history and trailing windows), last-seen gaps, sum/odd-even/low-high spread distributions, rollover and Pozo Millonario growth history, and implied payout ratio per draw.
 - **FR-007**: System MUST include formal uniformity tests of number frequencies in the statistical report, presenting statistical evidence either way and treating "no significant deviation found" as a first-class result.
-- **FR-008**: System MUST permit a Hunch Model's number recommendations to influence a Play Plan only if the model has passed the **Gate**: beating the uniform-random baseline in a walk-forward Backtest over the full history on realized prize money, with training data strictly preceding each simulated draw.
+- **FR-008**: System MUST permit a Hunch Model's number recommendations to influence a Play Plan only if the model has passed the **Gate**: beating the uniform-random baseline in a walk-forward Backtest over the full history on realized prize money — both in average realized return and with that difference statistically significant at the 95% level (bootstrap over the walk-forward results) — with training data strictly preceding each simulated draw.
 - **FR-009**: System MUST report Gate pass/fail and margins on every evaluation, and MUST include in the report the statement that passing on historical noise guarantees no future edge.
-- **FR-010**: System MUST compute an EV-Timing assessment for each requested Draw from the current Pozo Millonario size and rollover state, and MUST express it as a play/skip flag in the Play Plan.
+- **FR-010**: System MUST compute an EV-Timing assessment for each requested Draw from the current Pozo Millonario size and rollover state, and MUST express it as a play/skip flag in the Play Plan. When the current Pozo Millonario amount is unavailable, the flag MUST default to skip, annotated "Pozo Millonario data unavailable", while the rest of the plan is still delivered.
 - **FR-011**: System MUST derive the number of recommended Plays in a Play Plan from the user's configured budget, defaulting the per-draw stake to the cheapest simple Play, with a larger stake permitted only when the Pozo Millonario state justifies it.
 - **FR-012**: System MUST apply the documented split-risk heuristic to all recommended Plays: spread across the full Pool, no Play entirely within 1–31, no arithmetic or famous-pattern sequences; and MUST label the heuristic as a heuristic wherever it appears.
 - **FR-013**: System MUST make every quantitative claim in a Play Plan rationale traceable to a computed value from the system's own outputs.
@@ -167,8 +176,8 @@ The system computes and reports when a Multi-Play (more than 6 numbers, up to 15
 
 - **SC-001**: 100% of spot-checked Draws in a validation run match the officially published results.
 - **SC-002**: A Play Plan for any specified Draw is produced in under one minute from a populated store.
-- **SC-003**: The statistical report is produced in a single request with zero manual data-gathering steps.
-- **SC-004**: A Backtest over the full history is produced with pass/fail, margins, and the distribution of outcomes shown with the theoretical expected value as a reference line.
+- **SC-003**: The statistical report is produced in a single request with zero manual data-gathering steps, in under one minute.
+- **SC-004**: A Backtest over the full history is produced in under five minutes, with pass/fail (including the 95%-significance verdict of the margin over the random baseline), margins, and the distribution of outcomes shown with the theoretical expected value as a reference line.
 - **SC-005**: 100% of quantitative claims in Play Plan rationales are traceable to computed values.
 - **SC-006**: Re-running any analysis or Play Plan on identical inputs and configuration yields identical outputs.
 
