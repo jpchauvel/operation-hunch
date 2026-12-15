@@ -64,6 +64,7 @@ pyproject.toml            # uv-managed project; deps, tool config (ruff, mypy, p
 .python-version           # 3.15 (uv-managed)
 src/hunch/
 ├── cli.py                # argparse entry: ingest|report|plan|backtest|log|metrics
+├── rng.py                # seeded RNG (numpy PCG64) shared by plan, gate, and models
 ├── ingest/               # scraper + normalization into the canonical store
 ├── store/                # SQLite canonical store access + schema migrations
 ├── metrics/              # frequency, gaps, spreads, rollover, payout ratio

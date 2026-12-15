@@ -151,14 +151,14 @@ The system computes and reports when a Multi-Play (more than 6 numbers, up to 15
 - **FR-008**: System MUST permit a Hunch Model's number recommendations to influence a Play Plan only if the model has passed the **Gate**: beating the uniform-random baseline in a walk-forward Backtest over the full history on realized prize money — both in average realized return and with that difference statistically significant at the 95% level (bootstrap over the walk-forward results) — with training data strictly preceding each simulated draw.
 - **FR-009**: System MUST report Gate pass/fail and margins on every evaluation, and MUST include in the report the statement that passing on historical noise guarantees no future edge.
 - **FR-010**: System MUST compute an EV-Timing assessment for each requested Draw from the current Pozo Millonario size and rollover state, and MUST express it as a play/skip flag in the Play Plan. When the current Pozo Millonario amount is unavailable, the flag MUST default to skip, annotated "Pozo Millonario data unavailable", while the rest of the plan is still delivered.
-- **FR-011**: System MUST derive the number of recommended Plays in a Play Plan from the user's configured budget, defaulting the per-draw stake to the cheapest simple Play, with a larger stake permitted only when the Pozo Millonario state justifies it.
+- **FR-011**: System MUST derive the number of recommended Plays in a Play Plan from the user's configured budget at the configured per-draw stake (knobs owned by FR-018). A stake larger than the default MUST be applied only when the current Pozo Millonario amount exceeds the computed break-even pozo level — the pozo at which the draw's expected value equals the stake — and the Play Plan MUST state that break-even level and the current pozo's distance to it.
 - **FR-012**: System MUST apply the documented split-risk heuristic to all recommended Plays: spread across the full Pool, no Play entirely within 1–31, no arithmetic or famous-pattern sequences; and MUST label the heuristic as a heuristic wherever it appears.
 - **FR-013**: System MUST make every quantitative claim in a Play Plan rationale traceable to a computed value from the system's own outputs.
 - **FR-014**: System MUST let the user record purchased Plays in the Play Log and MUST report realized outcomes and cumulative performance versus both the Play Plan and the theoretical expectation.
 - **FR-015**: System MUST NOT include any capability to purchase plays, hold operator credentials, or automate operator account interaction.
 - **FR-016**: System MUST produce identical outputs from identical inputs and configuration, including seeded number generation with the seed recorded in outputs.
 - **FR-017**: System MUST compute and report Multi-Play (up to 15 numbers) historical analysis, and MUST NOT let it alter Play Plan recommendations in this version.
-- **FR-018**: System MUST support bankroll knobs: weekly budget, per-draw stake, stop-loss, and EV-driven skip flags, with the minimum stake as default.
+- **FR-018**: System MUST support bankroll knobs: weekly budget, per-draw stake, stop-loss, and EV-driven skip flags; the default per-draw stake is the cheapest simple Play (single home of the stake default; FR-011 derives the recommendation count from it).
 
 ### Key Entities *(include if feature involves data)*
 

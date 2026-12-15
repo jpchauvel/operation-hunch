@@ -39,6 +39,8 @@ Produces the Play Plan for a target Draw. Target: < 1 minute (SC-002).
 hunch plan --draw YYYY-MM-DD [--budget MONEY] [--stake MONEY] [--plays N] [--seed INT] [--json]
 ```
 
+- `--plays N` is an explicit override of the budget-derived recommendation count (FR-011 default derivation); when given, the plan output records `recommendation_count_source: "explicit"`.
+
 - Output: `ev_flag` (`play` | `skip`), `ev_assessment` (components + pozo/rollover state), `recommendations: [{numbers, stake, rationale, split_risk_note, traceability: {claim → computed_value}}]`, `models_consulted` (Gate-passed only), `seed`.
 - When the current pozo is unavailable: `ev_flag = "skip"`, `ev_assessment.annotation = "Pozo Millonario data unavailable"`; the rest of the plan is still produced (FR-010).
 - Rationales are produced by the LLM layer from the plan's computed JSON only; the traceability validator runs before output — any numeric claim not present in the computed values aborts with exit `1` after one regeneration attempt (FR-013, Principle I).

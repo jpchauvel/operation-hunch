@@ -53,7 +53,7 @@ Per-Draw advisory deliverable.
 | seed | int | recorded RNG seed (Principle VI) |
 | model_contributions | list<model_id> | Hunch Models whose numbers influenced recommendations — only Gate-passed models may appear (FR-008) |
 
-**Recommendation**: numbers, rationale text, split-risk notes, per-claim traceability map (claim → computed value id). Every rationale numeric token must resolve via this map — enforced by the traceability validator.
+**Recommendation**: `numbers` (6 distinct Pool values), `rationale` (text; every numeric token must resolve via the map below), `split_risk_note` (heuristic-labelled), `traceability` (claim → computed value id). The traceability map is enforced by the traceability validator.
 
 **State transitions**: none (immutable once produced; re-generation with same inputs + seed yields identical plan, SC-006).
 

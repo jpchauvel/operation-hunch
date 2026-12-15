@@ -59,7 +59,7 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 - [ ] T013 [P] [US1] Implement fetcher/parser in `src/hunch/ingest/scraper.py` (requests + beautifulsoup4, read-only public results pages — Principle III)
 - [ ] T014 [US1] Implement normalizer in `src/hunch/ingest/normalize.py`: raw page → Draw records honoring `Draw.numbers` and explicit-absence semantics (FR-002)
-- [ ] T015 [US1] Implement regime detection in `src/hunch/ingest/regimes.py`: pool-size/draw-count discontinuity opens a new regime per `data-model.md` `Regime.pool_size`
+- [ ] T015 [US1] Implement regime detection in `src/hunch/ingest/regimes.py`: pool-size/draw-count discontinuity opens a new regime per `data-model.md` `Regime.pool_size` and `Regime.draws_per_week` (discontinuity bounds form the effective date range)
 - [ ] T016 [US1] Implement idempotent incremental writer in `src/hunch/ingest/writer.py`: unique `draw_number`, gaps with reason, never store a partially scraped draw
 - [ ] T017 [US1] Implement validation spot-check in `src/hunch/ingest/validate.py`: configurable sample, 100% match, exit code 3 on mismatch (FR-004)
 - [ ] T018 [US1] Wire `hunch ingest` subcommand in `src/hunch/cli.py` (`--from-scratch`, `--source-url`, `--json`) per `specs/001-hunch-operation/contracts/cli.md`
@@ -109,10 +109,10 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 - [ ] T031 [P] [US3] Implement EV-Timing in `src/hunch/strategy/ev.py`: per-draw EV from pozo + rollover state; skip-with-annotation default when pozo absent (FR-010)
 - [ ] T032 [P] [US3] Implement split-risk heuristic in `src/hunch/strategy/split_risk.py`: Pool-wide spread, no all-1–31 plays, no arithmetic/famous patterns, labelled heuristic (FR-012)
-- [ ] T033 [US3] Implement bankroll policy in `src/hunch/strategy/bankroll.py`: weekly budget, per-draw stake default = cheapest simple Play, stop-loss, EV-driven skips; larger stake only when pozo justifies (FR-011, FR-018)
-- [ ] T034 [US3] Implement Play Plan composition in `src/hunch/plan/compose.py`: recommendations + `claim → computed_value` traceability map per `data-model.md` `Recommendation`; consult only Gate-passed models (`PlayPlan.model_contributions`) (FR-013)
+- [ ] T033 [US3] Implement bankroll policy in `src/hunch/strategy/bankroll.py`: weekly budget, per-draw stake default = cheapest simple Play, stop-loss, EV-driven skips honoring `data-model.md` `StrategyConfiguration.skip_on_low_ev`; larger stake only above the break-even pozo level per FR-011 (FR-011, FR-018)
+- [ ] T034 [US3] Implement Play Plan composition in `src/hunch/plan/compose.py`: recommendations honoring `data-model.md` `Recommendation.numbers`, `Recommendation.rationale`, `Recommendation.split_risk_note`, `Recommendation.traceability` (claim → computed_value map); consult only Gate-passed models (`PlayPlan.model_contributions`) (FR-013)
 - [ ] T035 [US3] Implement LLM rationale layer in `src/hunch/llm/client.py`: `openai` SDK with `KILO_BASE_URL` (default `https://api.clients.globant.com/chat/completions`), model `KILO_MODEL` (default `globant_dgx/GLM-5.3-Flash`), key from `KILO_API_KEY` env only, `temperature=0`; numeric-claims validator — ungrounded claim → one regeneration then exit 1; unset key → `rationale: "llm_unavailable"` degradation (FR-013, Principle I)
-- [ ] T036 [US3] Wire `hunch plan` subcommand in `src/hunch/cli.py`: `--draw`, `--budget`, `--stake`, `--plays`, `--seed`, `--json`, `--allow-retrospective`, retrospective labelling per `specs/001-hunch-operation/contracts/cli.md`
+- [ ] T036 [US3] Wire `hunch plan` subcommand in `src/hunch/cli.py`: `--draw`, `--budget`, `--stake`, `--plays` (explicit count override recorded as `recommendation_count_source: "explicit"` per FR-011), `--seed` recorded in `data-model.md` `PlayPlan.seed`, `--json`, `--allow-retrospective`, retrospective labelling per `specs/001-hunch-operation/contracts/cli.md`
 
 **Checkpoint**: MVP complete — quickstart.md Scenario 3 passes; SC-001–SC-003, SC-005, SC-006 verifiable.
 
@@ -133,8 +133,8 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 ### Implementation for User Story 4
 
 - [ ] T040 [P] [US4] Implement Hunch Model interface + Random Forest candidate in `src/hunch/models/`: `base.py` (interface), `rf.py` (scikit-learn), `features.py` (date parts, frequency, recency, prize impact per research.md R-7)
-- [ ] T041 [US4] Implement walk-forward Backtest engine in `src/hunch/gate/engine.py`: training strictly precedes each simulated draw, regime boundaries never crossed, baseline pairing per `data-model.md` `BacktestRun.baseline_run` (uniform random 6-of-53, same stake, recorded seed)
-- [ ] T042 [US4] Implement Gate verdict writer in `src/hunch/gate/verdict.py`: mean returns, margin, bootstrap significance, verdict per `data-model.md` `GateEvaluation.verdict`, low-confidence flag, mandatory noise disclaimer (FR-009); sole writer of Gate status
+- [ ] T041 [US4] Implement walk-forward Backtest engine in `src/hunch/gate/engine.py`: training strictly precedes each simulated draw, regime boundaries never crossed, baseline pairing per `data-model.md` `BacktestRun.baseline_run` and outcome distribution per `BacktestRun.outcomes` (uniform random 6-of-53, same stake, recorded seed)
+- [ ] T042 [US4] Implement Gate verdict writer in `src/hunch/gate/verdict.py`: mean returns and margin per `data-model.md` `GateEvaluation.mean_model_return`, `GateEvaluation.mean_baseline_return`, `GateEvaluation.margin`, bootstrap significance, verdict per `data-model.md` `GateEvaluation.verdict`, low-confidence flag, mandatory noise disclaimer (FR-009); sole writer of Gate status
 - [ ] T043 [US4] Wire `hunch backtest` subcommand in `src/hunch/cli.py`: `--model ID | --strategy default`, `--from`, `--seed`, `--json` per `specs/001-hunch-operation/contracts/cli.md`
 - [ ] T044 [US4] Integrate exclusion in `src/hunch/plan/compose.py`: failed/never-passed models never contribute to Play Plans (completes FR-008 loop opened by T034)
 
@@ -154,7 +154,7 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Implementation for User Story 5
 
-- [ ] T046 [P] [US5] Implement Play Log storage in `src/hunch/playlog/store.py`: entries linked to Draws and Play Plans (`data-model.md` `PlayLogEntry.plan_ref`, nullable); no operator contact ever (Principle III)
+- [ ] T046 [P] [US5] Implement Play Log storage in `src/hunch/playlog/store.py`: entries linked to Draws and Play Plans (`data-model.md` `PlayLogEntry.plan_ref`, nullable) with origin recorded per `data-model.md` `Play.source` (`plan` | `human`); no operator contact ever (Principle III)
 - [ ] T047 [US5] Implement settlement + performance in `src/hunch/playlog/performance.py`: matches/prize on settle; cumulative staked, realized returns, variance vs plan and theoretical EV (FR-014)
 - [ ] T048 [US5] Wire `hunch log add|list|settle|performance` subcommands in `src/hunch/cli.py` per `specs/001-hunch-operation/contracts/cli.md`
 
