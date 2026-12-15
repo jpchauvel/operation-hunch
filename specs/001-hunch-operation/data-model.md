@@ -98,6 +98,8 @@ Record of a Play actually purchased.
 
 ### BacktestRun
 
+The spec's "Backtest" entity, persisted as a `BacktestRun` row (terminology note: "Backtest" is the capability; `BacktestRun` is the stored record).
+
 | Field | Type | Rules |
 |-------|------|-------|
 | run_id | id | |

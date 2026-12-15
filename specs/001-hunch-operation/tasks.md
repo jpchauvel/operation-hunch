@@ -60,7 +60,7 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 - [ ] T013 [P] [US1] Implement fetcher/parser in `src/hunch/ingest/scraper.py` (requests + beautifulsoup4, read-only public results pages — Principle III)
 - [ ] T014 [US1] Implement normalizer in `src/hunch/ingest/normalize.py`: raw page → Draw records honoring `Draw.numbers` and explicit-absence semantics (FR-002)
 - [ ] T015 [US1] Implement regime detection in `src/hunch/ingest/regimes.py`: pool-size/draw-count discontinuity opens a new regime per `data-model.md` `Regime.pool_size` and `Regime.draws_per_week` (discontinuity bounds form the effective date range)
-- [ ] T016 [US1] Implement idempotent incremental writer in `src/hunch/ingest/writer.py`: unique `draw_number`, gaps with reason, never store a partially scraped draw
+- [ ] T016 [US1] Implement idempotent incremental writer in `src/hunch/ingest/writer.py`: unique `draw_number`, gaps with reason, never store a partially scraped draw; each draw committed in a single transaction so concurrent runs serialize and the final store state is ordering-independent (spec race edge case)
 - [ ] T017 [US1] Implement validation spot-check in `src/hunch/ingest/validate.py`: configurable sample, 100% match, exit code 3 on mismatch (FR-004)
 - [ ] T018 [US1] Wire `hunch ingest` subcommand in `src/hunch/cli.py` (`--from-scratch`, `--source-url`, `--json`) per `specs/001-hunch-operation/contracts/cli.md`
 
@@ -78,11 +78,11 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 - [ ] T019 [P] [US2] Unit tests in `tests/unit/test_metrics.py`: frequency (full + trailing windows), last-seen gaps, sum/odd-even/low-high spreads, rollover/pozo growth, implied payout ratio per draw
 - [ ] T020 [P] [US2] Unit tests in `tests/unit/test_uniformity.py`: chi-square verdict `no_significant_deviation` on uniform synthetic data; `deviation_found` with statistical evidence on synthetic biased data (FR-007)
-- [ ] T021 [P] [US2] Integration test in `tests/integration/test_report.py`: full report from store in < 1 minute (SC-003), both md and json formats
+- [ ] T021 [P] [US2] Integration test in `tests/integration/test_report.py`: full report from store in < 1 minute (SC-003), both md and json formats; re-running on identical inputs yields byte-identical output (SC-006)
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Implement metric modules in `src/hunch/metrics/`: `frequency.py`, `gaps.py`, `spreads.py`, `rollover.py`, `payout.py` (trailing windows; regime-aware)
+- [ ] T022 [P] [US2] Implement metric modules in `src/hunch/metrics/`: `frequency.py`, `gaps.py`, `spreads.py`, `rollover.py`, `payout.py` (trailing windows; regime-aware); payout metrics exclude draws with missing prize data and expose the exclusion count for disclosure (spec edge case, rendered by T024)
 - [ ] T023 [US2] Implement uniformity tests in `src/hunch/stats/uniformity.py`: scipy chi-square per research.md R-5; verdict enum with `no_significant_deviation` as a first-class result
 - [ ] T024 [US2] Implement report renderer in `src/hunch/reports/render.py`: Markdown + JSON outputs, uniformity verdict always present (FR-006/FR-007)
 - [ ] T025 [US2] Wire `hunch report` and `hunch metrics` subcommands in `src/hunch/cli.py` (`--from/--to/--regime`, `--format`, `--json`, `--kind`, `--window`) per `specs/001-hunch-operation/contracts/cli.md`
@@ -108,7 +108,7 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 ### Implementation for User Story 3
 
 - [ ] T031 [P] [US3] Implement EV-Timing in `src/hunch/strategy/ev.py`: per-draw EV from pozo + rollover state; skip-with-annotation default when pozo absent (FR-010)
-- [ ] T032 [P] [US3] Implement split-risk heuristic in `src/hunch/strategy/split_risk.py`: Pool-wide spread, no all-1–31 plays, no arithmetic/famous patterns, labelled heuristic (FR-012)
+- [ ] T032 [P] [US3] Implement split-risk heuristic in `src/hunch/strategy/split_risk.py`: Pool-wide spread, no all-1–31 plays, no forbidden patterns from an explicit versioned list in `src/hunch/strategy/patterns.py` — (1) ≥ 3 consecutive numbers, (2) arithmetic progressions of ≥ 4 numbers with step 2–10, (3) documented famous sequences: 1-2-3-4-5-6, 7-14-21-28-35-42, 5-10-15-20-25-30, 1-2-4-8-16-32 — heuristic labelled as such (FR-012)
 - [ ] T033 [US3] Implement bankroll policy in `src/hunch/strategy/bankroll.py`: weekly budget, per-draw stake default = cheapest simple Play, stop-loss, EV-driven skips honoring `data-model.md` `StrategyConfiguration.skip_on_low_ev`; larger stake only above the break-even pozo level per FR-011 (FR-011, FR-018)
 - [ ] T034 [US3] Implement Play Plan composition in `src/hunch/plan/compose.py`: recommendations honoring `data-model.md` `Recommendation.numbers`, `Recommendation.rationale`, `Recommendation.split_risk_note`, `Recommendation.traceability` (claim → computed_value map); consult only Gate-passed models (`PlayPlan.model_contributions`) (FR-013)
 - [ ] T035 [US3] Implement LLM rationale layer in `src/hunch/llm/client.py`: `openai` SDK with `KILO_BASE_URL` (default `https://api.clients.globant.com/chat/completions`), model `KILO_MODEL` (default `globant_dgx/GLM-5.3-Flash`), key from `KILO_API_KEY` env only, `temperature=0`; numeric-claims validator — ungrounded claim → one regeneration then exit 1; unset key → `rationale: "llm_unavailable"` degradation (FR-013, Principle I)
@@ -151,12 +151,13 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 ### Tests for User Story 5 (write FIRST, ensure they FAIL)
 
 - [ ] T045 [P] [US5] Integration test in `tests/integration/test_playlog.py`: add/list/settle/performance; settlement requires ingested official result (exit 3); lifecycle `recorded → settled` with `data-model.md` `PlayLogEntry.realized` null until settled
+- [ ] T046 [P] [US5] Unit tests in `tests/unit/test_settlement.py`: prize-tier matching arithmetic (matches count → prize mapping per `data-model.md` `PlayLogEntry.realized`), cumulative staked/returned totals, and variance-vs-theoretical-EV calculation (pure logic extracted from `src/hunch/playlog/performance.py`)
 
 ### Implementation for User Story 5
 
-- [ ] T046 [P] [US5] Implement Play Log storage in `src/hunch/playlog/store.py`: entries linked to Draws and Play Plans (`data-model.md` `PlayLogEntry.plan_ref`, nullable) with origin recorded per `data-model.md` `Play.source` (`plan` | `human`); no operator contact ever (Principle III)
-- [ ] T047 [US5] Implement settlement + performance in `src/hunch/playlog/performance.py`: matches/prize on settle; cumulative staked, realized returns, variance vs plan and theoretical EV (FR-014)
-- [ ] T048 [US5] Wire `hunch log add|list|settle|performance` subcommands in `src/hunch/cli.py` per `specs/001-hunch-operation/contracts/cli.md`
+- [ ] T047 [P] [US5] Implement Play Log storage in `src/hunch/playlog/store.py`: entries linked to Draws and Play Plans (`data-model.md` `PlayLogEntry.plan_ref`, nullable) with origin recorded per `data-model.md` `Play.source` (`plan` | `human`); no operator contact ever (Principle III)
+- [ ] T048 [US5] Implement settlement + performance in `src/hunch/playlog/performance.py`: matches/prize on settle; cumulative staked, realized returns, variance vs plan and theoretical EV (FR-014)
+- [ ] T049 [US5] Wire `hunch log add|list|settle|performance` subcommands in `src/hunch/cli.py` per `specs/001-hunch-operation/contracts/cli.md`
 
 **Checkpoint**: quickstart.md Scenario 5 passes — real performance measurable.
 
@@ -170,12 +171,12 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Tests for User Story 6 (write FIRST, ensure they FAIL)
 
-- [ ] T049 [P] [US6] Unit tests in `tests/unit/test_multiplay.py`: 7–15 number Multi-Plays vs simple plays honoring `data-model.md` `Play.kind` (`multi`) and the ≤ 15 bound on `Play.numbers`
+- [ ] T050 [P] [US6] Unit tests in `tests/unit/test_multiplay.py`: 7–15 number Multi-Plays vs simple plays honoring `data-model.md` `Play.kind` (`multi`) and the ≤ 15 bound on `Play.numbers`
 
 ### Implementation for User Story 6
 
-- [ ] T050 [US6] Implement Multi-Play analysis in `src/hunch/metrics/multiplay.py`: report-only, asserted non-interference with plan outputs (FR-017)
-- [ ] T051 [US6] Add Multi-Play section to report renderer in `src/hunch/reports/render.py` and prove plan non-interference via system test `tests/system/test_plan_stability.py`
+- [ ] T051 [US6] Implement Multi-Play analysis in `src/hunch/metrics/multiplay.py`: report-only, asserted non-interference with plan outputs (FR-017)
+- [ ] T052 [US6] Add Multi-Play section to report renderer in `src/hunch/reports/render.py` and prove plan non-interference via system test `tests/system/test_plan_stability.py`
 
 **Checkpoint**: All six stories independently functional.
 
@@ -183,11 +184,11 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T052 [P] Update `README.md` usage section (six commands, LLM env vars, constitution pointer); verify docs-link check passes
-- [ ] T053 [P] Run full `specs/001-hunch-operation/quickstart.md` validation (all scenarios + four suites) and record results in the feature directory
-- [ ] T054 Security pass: `gitleaks` clean, no operator credentials or purchase code paths anywhere in `src/` (audit against Principle III), `KILO_API_KEY` only via environment
-- [ ] T055 Performance verification: report < 1 min, plan < 1 min, full-history backtest < 5 min (SC-002/SC-003/SC-004)
-- [ ] T056 Cross-cutting cleanup: ruff/mypy zero findings; seed recorded in all outputs audit (Principle VI); commit history organized per story checkpoints
+- [ ] T053 [P] Update `README.md` usage section (six commands, LLM env vars, constitution pointer); verify docs-link check passes
+- [ ] T054 [P] Run full `specs/001-hunch-operation/quickstart.md` validation (all scenarios + four suites) and record results in the feature directory
+- [ ] T055 Security pass: `gitleaks` clean, no operator credentials or purchase code paths anywhere in `src/` (audit against Principle III), `KILO_API_KEY` only via environment
+- [ ] T056 Performance verification: report < 1 min, plan < 1 min, full-history backtest < 5 min (SC-002/SC-003/SC-004)
+- [ ] T057 Cross-cutting cleanup: ruff/mypy zero findings; seed recorded in all outputs audit (Principle VI); commit history organized per story checkpoints
 
 ---
 
@@ -213,7 +214,7 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 ### Parallel Opportunities
 
 - Setup: T002–T005 in parallel
-- US1: T011–T013 parallel; US2: T019–T022 parallel; US3: T026–T029 and T031–T032 parallel; US4: T037–T040 parallel; US5: T045–T046 parallel
+- US1: T011–T013 parallel; US2: T019–T022 parallel; US3: T026–T029 and T031–T032 parallel; US4: T037–T040 parallel; US5: T045–T047 parallel
 - Stories US4/US5/US6 can proceed in parallel once US3's checkpoint is reached (single developer: sequential in priority order)
 
 ---
