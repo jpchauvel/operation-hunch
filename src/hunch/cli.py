@@ -141,6 +141,8 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     else:
         for gap in result["gaps"]:
             print(f"gap: draw {gap['draw_number']} — {gap['reason']}")
+        for warning in result.get("warnings", []):
+            print(f"warning: {warning}")
         for change in result["regime_changes"]:
             print(
                 f"regime: {change['name']} (pool {change['pool_size']}, "

@@ -209,6 +209,14 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ---
 
+## Phase 12: Convergence
+
+- [X] T065 Re-point ingestion at a reachable source: the pinned `DEFAULT_SOURCE_URL` (`https://www.tinka.pe/resultados-historicos`) now 301-redirects to a JS-rendered Angular SPA whose static HTML contains zero `<table>` elements, so live `hunch ingest` silently ingests nothing (verified in-browser); adopt the verified structured per-draw archive at `https://www.tinkaresultados.com/sorteos-historicos` (index page enumerates `jugada-<n>-del-<d-m-yyyy>` detail pages carrying draw number, date, winning numbers, Boliyapa, Sí o Sí, pozo and prize tiers), update `DEFAULT_SOURCE_URL`, and record browser-rendered live HTML fixtures (index + at least one detail page) under `tests/fixtures/live/` per FR-001 and the plan's scraper decision (contradicts)
+- [X] T066 Add a per-draw-page source adapter in `src/hunch/ingest/scraper.py`: `parse_draw_index()` returning detail-page URLs and `parse_draw_page()` producing a raw row (`draw_number` from URL/H1, Spanish-format date converted to ISO, 6 winning numbers, `boliyapa`, `si_o_si`, `pozo_amount` from the "6 aciertos" prize row, `prizes` with canonical Sena/Cinco/Cuatro/Tres names plus separately named "+ boliyapa" variants — never merged or guessed, FR-002) that feeds `normalize_draw` unchanged; extend `ingest_source` to detect an index page (zero table rows + draw links present) and fetch each detail page, preserving the existing single-table parser and idempotence (FR-003, US1) (missing)
+- [X] T067 Make `hunch ingest` disclose loudly when a reachable source yields zero parseable rows (today a silent `draws_ingested: 0, sampled: 0` indistinguishable from up-to-date): add an explicit "source produced no parseable rows — structure may have changed" gap/warning in both human and `--json` output per `specs/001-hunch-operation/contracts/cli.md` (FR-003) (partial)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
