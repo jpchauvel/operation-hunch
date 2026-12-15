@@ -1,8 +1,9 @@
 # Operation Hunch ignore policy (constitution: Tooling & Workflow Constraints)
 
 # Live/local data stores and scraped datasets — NOT test fixtures
+# (anchored to the repo root so a source package named `reports/` is NOT excluded)
 data/
-reports/
+/reports/
 
 # Environment / secrets
 .env

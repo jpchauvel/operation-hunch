@@ -18,6 +18,8 @@ jobs:
           python-version: "3.15"
       - name: Install dependencies
         run: uv sync --group dev
+      - name: Source tracking guard (no gitignored modules)
+        run: uv run python scripts/check_source_tracking.py
       - name: Lint (ruff)
         run: |
           uv run ruff check .
