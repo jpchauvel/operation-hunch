@@ -58,7 +58,7 @@ class TestAnalysisWiring:
         selection = (2, 17, 21, 23, 25, 44, 49)
         expected = analyze_multiplay(store, selection)
         # the CLI must present the same math, not a reimplementation
-        assert expected["cost"] == 21.0  # C(7,6)=7 plays x S/ 3.00
+        assert expected["cost"] == 35.0  # C(7,6)=7 plays x S/ 5.00
         assert expected["size"] == 7
         assert expected["draws_analyzed"] > 0
         assert expected["comparison_vs_simple"] == round(

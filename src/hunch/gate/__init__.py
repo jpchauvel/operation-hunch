@@ -13,9 +13,10 @@ from hunch.gate.verdict import evaluate
 from hunch.models import registry
 from hunch.models.base import HunchModel
 from hunch.store.store import Store
+from hunch.strategy.bankroll import CHEAPEST_SIMPLE_PLAY
 
 
-def theoretical_ev_reference(store: Store, stake: float = 3.0) -> dict:
+def theoretical_ev_reference(store: Store, stake: float = CHEAPEST_SIMPLE_PLAY) -> dict:
     """Theoretical EV reference line: uniform probabilities times historical mean prizes."""
     from hunch.plan.compose import mean_tier_prizes
 
@@ -36,7 +37,7 @@ def run_gate(
     model_id: str | None = None,
     from_date: date | None = None,
     seed: int | None = None,
-    stake: float = 3.0,
+    stake: float = CHEAPEST_SIMPLE_PLAY,
     subject_id: str | None = None,
 ) -> dict[str, Any]:
     """Run the walk-forward Backtest for a model (or default strategy) and

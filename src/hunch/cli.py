@@ -215,6 +215,7 @@ def cmd_multiplay(args: argparse.Namespace) -> int:
     from hunch.metrics.multiplay import analyze_multiplay
     from hunch.rng import make_rng
     from hunch.strategy import selection as sel_mod
+    from hunch.strategy.bankroll import CHEAPEST_SIMPLE_PLAY
     from hunch.strategy.selection import MultiPlaySelection
 
     store = _open_store()
@@ -262,7 +263,7 @@ def cmd_multiplay(args: argparse.Namespace) -> int:
     analysis = analyze_multiplay(
         store,
         tuple(selection.numbers),
-        stake=args.stake if args.stake is not None else 3.0,
+        stake=args.stake if args.stake is not None else CHEAPEST_SIMPLE_PLAY,
         from_date=from_date,
         to_date=to_date,
     )

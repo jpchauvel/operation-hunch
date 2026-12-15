@@ -37,7 +37,7 @@ class TestUserSelection:
         assert code == 0
         assert "# Multi-Play Analysis" in out
         assert "Selection [2, 17, 21, 23, 25, 44, 49] (source: user)" in out
-        assert "Cost: S/ 21.00" in out
+        assert "Cost: S/ 35.00" in out
         assert "Realized return" in out
         assert "Best simple-play return" in out
         assert "Comparison vs simple play" in out
@@ -60,7 +60,7 @@ class TestUserSelection:
             assert key in payload, key
         assert payload["selection"]["source"] == "user"
         assert payload["selection"]["numbers"] == [2, 17, 21, 23, 25, 44, 49]
-        assert payload["cost"] == 21.0
+        assert payload["cost"] == 35.0
         assert payload["advisory_notice"] == "This analysis never alters Play Plan recommendations."
 
     def test_window_restricts_draws_analyzed(self, monkeypatch, tmp_path, store, capsys) -> None:
@@ -264,7 +264,7 @@ class TestStrategiesModelsSeed:
         payload = json.loads(capsys.readouterr().out)
         assert code == 0
         assert payload["size"] == 15
-        assert payload["cost"] == 5005 * 3.0
+        assert payload["cost"] == 5005 * 5.0  # C(15,6)=5005 plays x S/ 5.00
         assert elapsed < 5.0
 
     def test_plan_output_unchanged_by_multiplay(self, monkeypatch, tmp_path, store, capsys) -> None:

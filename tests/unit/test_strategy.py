@@ -92,7 +92,7 @@ class TestBankrollKnobs:
     def test_recommendation_count_from_budget(self) -> None:
         config = StrategyConfiguration(weekly_budget=30.0)
         count, source = recommendation_count(config)
-        assert count == 10
+        assert count == 6  # S/ 30 weekly budget at S/ 5 per draw
         assert source == "budget"
 
     def test_explicit_play_count_override(self) -> None:

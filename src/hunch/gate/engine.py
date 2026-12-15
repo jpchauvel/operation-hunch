@@ -17,6 +17,7 @@ from hunch.errors import HunchError
 from hunch.models.base import HunchModel
 from hunch.rng import make_rng, sample_numbers
 from hunch.store.store import Draw, Store
+from hunch.strategy.bankroll import CHEAPEST_SIMPLE_PLAY
 
 TIER_MATCHES = {"Sena": 6, "Cinco": 5, "Cuatro": 4, "Tres": 3}
 MIN_TRAINING_DRAWS = 10
@@ -66,7 +67,7 @@ def run_walk_forward(
     *,
     from_date: date | None = None,
     to_date: date | None = None,
-    stake: float = 3.0,
+    stake: float = CHEAPEST_SIMPLE_PLAY,
     seed: int | None = None,
     subject: str = "hunch_model",
     subject_id: str | None = None,

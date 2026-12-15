@@ -56,15 +56,15 @@ class TestStopLossSemantics:
         config = StrategyConfiguration(weekly_budget=30.0, stop_loss=30.0, skip_on_low_ev=False)
         plan = compose_plan(store, target, config, seed=7)
         # staked this period is 0 before the plan: stop-loss must not fire early
-        assert len(plan["recommendations"]) == 10
+        assert len(plan["recommendations"]) == 6  # S/ 30 budget at S/ 5 per draw
 
     def test_stop_loss_at_or_below_cumulative_staking_stops(self, store: Store) -> None:
         """stop_loss caps total staking at the ceiling (FR-018): 15 already
-        staked against a 30 stop-loss leaves room for exactly 5 plays of S/ 3."""
+        staked against a 30 stop-loss leaves room for exactly 3 plays of S/ 5."""
         target = _next_draw_date(store)
         config = StrategyConfiguration(weekly_budget=30.0, stop_loss=30.0, skip_on_low_ev=False)
         plan = compose_plan(store, target, config, seed=7, cumulative_staked=15.0)
-        assert len(plan["recommendations"]) == 5
+        assert len(plan["recommendations"]) == 3
         assert sum(r["stake"] for r in plan["recommendations"]) == 15.0
 
 
@@ -102,4 +102,4 @@ class TestSkipOnLowEv:
         config = StrategyConfiguration(weekly_budget=30.0, skip_on_low_ev=False)
         plan = compose_plan(store, target, config, seed=7)
         assert plan["ev_flag"] == "skip"
-        assert len(plan["recommendations"]) == 10
+        assert len(plan["recommendations"]) == 6  # knob disabled: budget-derived count kept

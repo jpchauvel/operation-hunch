@@ -24,11 +24,11 @@ TIERS = (
 
 class TestBounds:
     def test_multi_play_size_bounds(self) -> None:
-        assert multi_play_cost(7) == 21.0  # C(7,6)=7 simple plays at S/ 3
-        assert multi_play_cost(15) == 5005 * 3.0  # C(15,6)=5005 plays
+        assert multi_play_cost(7) == 35.0  # C(7,6)=7 simple plays at S/ 5
+        assert multi_play_cost(15) == 5005 * 5.0  # C(15,6)=5005 plays
 
     def test_simple_play_is_exactly_six(self) -> None:
-        assert simple_play_cost() == 3.0
+        assert simple_play_cost() == 5.0
 
     def test_out_of_bounds_rejected(self) -> None:
         with pytest.raises(ValueError):

@@ -13,16 +13,17 @@ from itertools import combinations
 from math import comb
 
 from hunch.store.store import POOL_SIZE, PrizeTier, Store
+from hunch.strategy.bankroll import CHEAPEST_SIMPLE_PLAY
 
 MIN_MULTI_NUMBERS = 7
 MAX_MULTI_NUMBERS = 15
 
 
-def simple_play_cost(stake: float = 3.0) -> float:
+def simple_play_cost(stake: float = CHEAPEST_SIMPLE_PLAY) -> float:
     return stake
 
 
-def multi_play_cost(size: int, stake: float = 3.0) -> float:
+def multi_play_cost(size: int, stake: float = CHEAPEST_SIMPLE_PLAY) -> float:
     """A Multi-Play of `size` numbers costs C(size, 6) simple plays."""
     if not MIN_MULTI_NUMBERS <= size <= MAX_MULTI_NUMBERS:
         raise ValueError(
@@ -42,7 +43,7 @@ def _realized(matches: int, prize_tiers: tuple[PrizeTier, ...] | None) -> float:
 def analyze_multiplay(
     store: Store,
     selection: tuple[int, ...],
-    stake: float = 3.0,
+    stake: float = CHEAPEST_SIMPLE_PLAY,
     from_date: date | None = None,
     to_date: date | None = None,
 ) -> dict:

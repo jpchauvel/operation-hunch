@@ -76,7 +76,7 @@ def test_recommendations_obey_split_risk(store: Store) -> None:
     plan = compose_plan(
         store, _next_draw_date(store), StrategyConfiguration(weekly_budget=60.0), seed=3
     )
-    assert len(plan["recommendations"]) == 20
+    assert len(plan["recommendations"]) == 12  # S/ 60 budget at S/ 5 per draw
     for rec in plan["recommendations"]:
         assert violations(rec["numbers"]) == []
         assert not all(n <= 31 for n in rec["numbers"])

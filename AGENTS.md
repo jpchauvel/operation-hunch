@@ -64,9 +64,10 @@ Suggested order: format → lint → mypy → test.
   errors.
 - **Strategy semantics** (Phase 10/11 convergence): stop-loss is evaluated against actual
   `cumulative_staked` (a `compose_plan` parameter), never `weekly_budget`; a stake above
-  S/ 3.00 is applied only when the pozo exceeds `break_even_pozo`; `skip_on_low_ev`
-  suppresses recommendations only on a *genuine* low-EV verdict — a missing-pozo skip
-  (FR-010) still delivers the rest of the plan.
+  the cheapest simple play (S/ 5.00, `CHEAPEST_SIMPLE_PLAY` in
+  `src/hunch/strategy/bankroll.py`) is applied only when the pozo exceeds
+  `break_even_pozo`; `skip_on_low_ev` suppresses recommendations only on a *genuine*
+  low-EV verdict — a missing-pozo skip (FR-010) still delivers the rest of the plan.
 - **CLI contracts** are pinned in `specs/001-hunch-operation/contracts/cli.md` and
   `specs/002-cli-multi-play/contracts/cli.md`; e.g. `backtest --strategy` accepts only
   `default` (exit 2 otherwise). Model ids: `random`, `random_forest` (auto-registered).

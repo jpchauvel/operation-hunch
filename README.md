@@ -58,13 +58,23 @@ uv run hunch multiplay --strategy random --seed 42            # reproducible ran
 uv run hunch multiplay --model random --seed 7 --json         # a Hunch Model proposes (Gate verdict shown)
 ```
 
-Each run reports the cost (an n-number Multi-Play is priced as C(n, 6) simple plays),
-the realized return over the stored history, the best simple-play return, and the net
-comparison versus simple play — in markdown or `--json`. `--from/--to` restrict the
-window. A seed is only valid for stochastic strategies/models; identical inputs and
-seed reproduce byte-identical output, and the seed is recorded. The analysis is
-advisory-only: it never alters Play Plan recommendations. (The zero-configuration view
-remains in `hunch report`'s "Multi-Play (report-only)" section.)
+Each run reports the cost (an n-number Multi-Play is priced as C(n, 6) simple plays at the
+single-play ticket price, currently **S/ 5.00** — 7 numbers cost 7 × S/ 5.00 = S/ 35.00,
+15 numbers cost 5,005 plays = S/ 25,025), the realized return over the stored history,
+the best simple-play return, and the net comparison versus simple play — in markdown or
+`--json`. `--from/--to` restrict the window. A seed is only valid for stochastic
+strategies/models; identical inputs and seed reproduce byte-identical output, and the
+seed is recorded. The analysis is advisory-only: it never alters Play Plan
+recommendations. (The zero-configuration view remains in `hunch report`'s
+"Multi-Play (report-only)" section.)
+
+Multi-Play cost progression at the S/ 5.00 ticket price (each extra number adds all
+its new 6-number combinations):
+
+| Numbers | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|
+| Plays (C(n,6)) | 7 | 28 | 84 | 210 | 462 | 924 | 1,716 | 3,003 | 5,005 |
+| Cost | S/ 35 | S/ 140 | S/ 420 | S/ 1,050 | S/ 2,310 | S/ 4,620 | S/ 8,580 | S/ 15,015 | S/ 25,025 |
 
 ### LLM rationale layer (optional)
 

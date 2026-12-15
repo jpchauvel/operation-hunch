@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-CHEAPEST_SIMPLE_PLAY = 3.0  # S/ 3.00 — cheapest simple Tinka Play
+CHEAPEST_SIMPLE_PLAY = 5.0  # S/ 5.00 — cheapest simple Tinka Play (official price)
 
 
 @dataclass(frozen=True)

@@ -16,9 +16,13 @@ TIER_NAMES = {6: "Sena", 5: "Cinco", 4: "Cuatro", 3: "Tres"}
 
 
 def make_synthetic_store(
-    tmp_path: Path, n_draws: int = 30, pozo: float | None = 60_000_000.0
+    tmp_path: Path, n_draws: int = 30, pozo: float | None = 100_000_000.0
 ) -> Store:
-    """Deterministic synthetic history: uniform numbers, fixed tier prizes."""
+    """Deterministic synthetic history: uniform numbers, fixed tier prizes.
+
+    Default pozo sits comfortably above the break-even level at the cheapest
+    simple play (S/ 5.00 → break-even ≈ S/ 83.2M), so default scenarios get a
+    "play" verdict."""
     rng = np.random.Generator(np.random.PCG64(99))
     store = Store(tmp_path / "synthetic.sqlite3")
     store.upsert_regime("classic", 53, 2, date(2024, 1, 3))

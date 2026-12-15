@@ -46,12 +46,12 @@ strategy* applies only when `--strategy` is requested as `frequency`. This keeps
 ```markdown
 # Multi-Play Analysis
 
-Selection [2, 17, 21, 23, 25, 44, 49] (source: user) over 59 draws.
+Selection [2, 17, 21, 23, 25, 44, 49] (source: user) over 56 draws.
 
-- Cost: S/ 21.00 (7 numbers = 7 six-number plays × S/ 3.00)
+- Cost: S/ 35.00 (7 numbers = 7 six-number plays × S/ 5.00)
 - Realized return: S/ 1151.72
-- Best simple-play return: S/ 287.93 (simple-play cost S/ 177.00)
-- Comparison vs simple play: S/ +1010.79
+- Best simple-play return: S/ 287.93 (simple-play cost S/ 280.00)
+- Comparison vs simple play: S/ +1108.79
 
 This analysis never alters Play Plan recommendations (FR-017 of the harness
 constitution: advisory-only).
@@ -82,12 +82,12 @@ Single object:
     "seed": null
   },
   "size": 7,
-  "cost": 21.0,
+  "cost": 35.0,
   "multi_play_return": 1151.72,
   "simple_play_return_best": 287.93,
-  "simple_play_cost": 177.0,
-  "comparison_vs_simple": 1010.79,
-  "draws_analyzed": 59,
+  "simple_play_cost": 280.0,
+  "comparison_vs_simple": 1108.79,
+  "draws_analyzed": 56,
   "window": {"from": null, "to": null},
   "gate_verdict": null,
   "noise_disclaimer": null,
