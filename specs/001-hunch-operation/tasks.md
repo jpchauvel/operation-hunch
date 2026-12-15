@@ -192,6 +192,17 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ---
 
+## Phase 10: Convergence
+
+- [X] T058 Fix stop-loss semantics in `src/hunch/plan/compose.py`: evaluate `stop_loss_reached` against actual cumulative staking (staked so far this budget period), never against `weekly_budget` — currently any `stop_loss <= weekly_budget` unconditionally zeroes recommendations (FR-018) (contradicts)
+- [X] T059 Enforce larger-than-default stake rule in `src/hunch/plan/compose.py`: apply `--stake` above `CHEAPEST_SIMPLE_PLAY` only when the current pozo exceeds `break_even_pozo` (via `stake_above_default_allowed`), falling back to the default stake otherwise and recording the applied stake in the plan output (FR-011) (partial)
+- [X] T060 Compute mean tier prizes only from draws preceding the target draw date in `src/hunch/plan/compose.py` so retrospective plans use no post-draw data (spec Edge Case: retrospective plans computed only from data preceding that draw) (partial)
+- [X] T061 Add variance-vs-plan to Play Log performance in `src/hunch/playlog/performance.py`: compare realized outcomes (and stakes) against the referenced Play Plan's expectation via `plan_ref`, reported alongside the theoretical-EV variance (FR-014, US5/AC1) (partial)
+- [X] T062 Honor `StrategyConfiguration.skip_on_low_ev` in `src/hunch/plan/compose.py`: when the EV-Timing flag is `skip` and the knob is enabled, suppress recommendations while still delivering the assessment (FR-018) (partial)
+- [X] T063 Restrict `hunch backtest --strategy` to the value `default` per `specs/001-hunch-operation/contracts/cli.md`, exiting 2 on any other value (partial)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

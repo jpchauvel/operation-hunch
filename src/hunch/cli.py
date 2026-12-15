@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_backtest = sub.add_parser("backtest", help="Run the walk-forward Backtest + Gate evaluation")
     group = p_backtest.add_mutually_exclusive_group(required=True)
     group.add_argument("--model", default=None, metavar="ID")
-    group.add_argument("--strategy", default=None, metavar="ID")
+    group.add_argument("--strategy", default=None, choices=["default"])
     p_backtest.add_argument("--from", dest="from_date", default=None, metavar="DATE")
     p_backtest.add_argument("--seed", type=int, default=None, metavar="INT")
     p_backtest.add_argument("--json", action="store_true")

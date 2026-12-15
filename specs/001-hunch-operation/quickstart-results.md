@@ -18,6 +18,10 @@ All five scenarios **PASS**; all four test suites **PASS** (131 tests).
 ## Scenario 3 — Play Plan with EV-Timing and traceable rationale (SC-002/SC-005/006) — PASS
 
 - `ev_flag: skip` computed from the fixture pozo state; exit 0.
+- EV-driven skip (FR-018, `skip_on_low_ev` default): a genuine low-EV verdict
+  suppresses recommendations while the full assessment (break-even pozo,
+  distance) is still delivered; the missing-pozo skip (FR-010) still delivers
+  the rest of the plan, including recommendations.
 - No recommendation consists entirely of 1–31; split-risk notes label the heuristic.
 - `KILO_API_KEY` unset → `rationale: "llm_unavailable"`; plan still succeeds (FR-013).
 - Two runs with `--seed 42` → **byte-identical** JSON (SC-006).

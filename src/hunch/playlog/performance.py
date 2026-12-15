@@ -60,6 +60,33 @@ def variance_vs_theoretical_ev(
     }
 
 
+def variance_vs_plan(store: Store, entries: list[dict]) -> dict:
+    """Realized outcomes for plan-linked plays vs the Play Plan's expectation
+    (FR-014, US5/AC1): the plan's expected prize for a play is the per-play
+    `expected_value` recorded in its ev_assessment (0 when absent)."""
+    linked = [e for e in entries if e["plan_ref"]]
+    realized = sum(
+        (e["realized"] or {}).get("prize", 0.0) or 0.0 for e in linked if e["realized"] is not None
+    )
+    plan_expected = 0.0
+    plans: dict[str, dict | None] = {}
+    for entry in linked:
+        plan_id = entry["plan_ref"]
+        if plan_id not in plans:
+            plans[plan_id] = store.get_play_plan(plan_id)
+        stored = plans[plan_id]
+        if stored is None:
+            continue  # plan not in store — cannot compare
+        assessment = stored.get("ev_assessment") or {}
+        plan_expected += float(assessment.get("expected_value") or 0.0)
+    return {
+        "plays_with_plan": len(linked),
+        "plan_expected_prize": round(plan_expected, 2),
+        "realized_prize_plan": round(realized, 2),
+        "variance_vs_plan": round(realized - plan_expected, 2),
+    }
+
+
 def performance_summary(store: Store, theoretical_ev: float | None = None) -> dict:
     """Cumulative staked, realized returns, variance vs plan and theoretical EV."""
     from hunch.playlog.store import PlayLogStore
@@ -71,4 +98,5 @@ def performance_summary(store: Store, theoretical_ev: float | None = None) -> di
 
         theoretical_ev = theoretical_ev_reference(store)["net_expected_value"]
     summary.update(variance_vs_theoretical_ev(entries, theoretical_ev))
+    summary.update(variance_vs_plan(store, entries))
     return summary

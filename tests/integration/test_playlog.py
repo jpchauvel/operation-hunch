@@ -103,3 +103,28 @@ def test_performance_summary(store: Store) -> None:
     assert summary["realized_return"] == 40.0  # only the settled Tres win
     assert summary["pending_entries"] == 1
     assert "variance_vs_theoretical_ev" in summary
+
+
+def test_performance_reports_variance_vs_plan(store: Store) -> None:
+    """FR-014 / US5-AC1: performance is measured versus the Play Plan too."""
+    store.save_play_plan(
+        {
+            "plan_id": "PP-2024-01-06-42",
+            "draw_number": 5001,
+            "created_at": "2024-01-05T00:00:00+00:00",
+            "ev_flag": "play",
+            "ev_assessment": {"expected_value": 10.0},
+            "seed": 42,
+            "recommendations": [{"numbers": [50, 51, 52, 53, 1, 2], "stake": 3.0}],
+            "models_consulted": [],
+            "retrospective": False,
+        }
+    )
+    log = PlayLogStore(store)
+    log.add(5001, (50, 51, 52, 53, 1, 2), 3.0, date(2024, 1, 5), plan_ref="PP-2024-01-06-42")
+    log.settle(draw_number=5001)  # play matches 7-12 draw by 2 → no prize
+    summary = performance_summary(store, theoretical_ev=-2.4)
+    # plan expected a prize of 10.00 per play (ev_assessment.expected_value);
+    # realized 0.00 -> variance vs plan = 0 - 10 = -10
+    assert summary["variance_vs_plan"] == -10.0
+    assert summary["plays_with_plan"] == 1

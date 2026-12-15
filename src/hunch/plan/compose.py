@@ -18,9 +18,11 @@ from hunch.metrics.rollover import rollover_history
 from hunch.rng import make_rng
 from hunch.store.store import POOL_SIZE, Draw, Store, utcnow
 from hunch.strategy.bankroll import (
+    CHEAPEST_SIMPLE_PLAY,
     StrategyConfiguration,
     recommendation_count,
     resolve_stake,
+    stake_above_default_allowed,
     stop_loss_reached,
 )
 from hunch.strategy.ev import ev_assess
@@ -97,6 +99,7 @@ def compose_plan(
     seed: int | None = None,
     explicit_plays: int | None = None,
     allow_retrospective: bool = False,
+    cumulative_staked: float = 0.0,
 ) -> dict[str, Any]:
     """Compose the Play Plan for the target draw date.
 
@@ -104,6 +107,8 @@ def compose_plan(
     `allow_retrospective` and are labelled `retrospective: true`. When
     `KILO_API_KEY` is unset the rationale degrades to "llm_unavailable"
     (FR-013, Principle I) — advisory output never depends on the LLM.
+    `cumulative_staked` is the amount already staked this budget period; the
+    stop-loss knob (FR-018) stops recommending once it reaches the ceiling.
     """
     ordered = sorted(store.list_draws(), key=lambda d: d.draw_number)
     if not ordered:
@@ -118,14 +123,30 @@ def compose_plan(
         )
     target_draw = next((d for d in ordered if d.draw_date == draw_date), None)
 
-    current_pozo, rollover_count = pozo_state(ordered, draw_date)
-    mean_prizes = mean_tier_prizes(ordered)
+    # No peeking: every input is computed only from data preceding the target.
+    prior_draws = [d for d in ordered if d.draw_date < draw_date]
+    current_pozo, rollover_count = pozo_state(prior_draws, draw_date)
+    mean_prizes = mean_tier_prizes(prior_draws)
 
     stake = resolve_stake(config)
     assessment = ev_assess(current_pozo, rollover_count, mean_prizes, stake)
+    if stake > CHEAPEST_SIMPLE_PLAY and not stake_above_default_allowed(
+        current_pozo, assessment["break_even_pozo"]
+    ):
+        # FR-011: a stake larger than the default is justified only when the
+        # current pozo exceeds the break-even pozo level — fall back otherwise.
+        stake = CHEAPEST_SIMPLE_PLAY
+        assessment = ev_assess(current_pozo, rollover_count, mean_prizes, stake)
     count, count_source = recommendation_count(config, explicit_plays)
 
-    if stop_loss_reached(config, cumulative_staked=config.weekly_budget):
+    if (
+        config.skip_on_low_ev
+        and assessment["ev_flag"] == "skip"
+        and assessment["annotation"] is None
+    ):
+        # EV-driven skip (FR-018): suppress recommendations on a genuine low-EV
+        # verdict. A missing-pozo skip is a data gap (FR-010) — the rest of the
+        # plan is still delivered in that case.
         count = 0
 
     rng, seed_used = make_rng(seed)
@@ -133,7 +154,10 @@ def compose_plan(
     weights = _model_number_weights(models_consulted)
 
     recommendations: list[dict[str, Any]] = []
+    staked = cumulative_staked
     for i, numbers in enumerate(select_plays(rng, count, weights) if count else [], start=1):
+        if stop_loss_reached(config, staked):
+            break  # stop-loss reached on actual cumulative staking (FR-018)
         computed: dict[str, float] = {
             "recommendation_count": count,
             "stake": stake,
@@ -161,6 +185,7 @@ def compose_plan(
                 "traceability": traceability,
             }
         )
+        staked += stake
 
     plan: dict[str, Any] = {
         "plan_id": f"PP-{draw_date.isoformat()}-{seed_used}",
