@@ -8,6 +8,7 @@ carries no plan fields by construction.
 
 from __future__ import annotations
 
+from datetime import date
 from itertools import combinations
 from math import comb
 
@@ -42,9 +43,12 @@ def analyze_multiplay(
     store: Store,
     selection: tuple[int, ...],
     stake: float = 3.0,
+    from_date: date | None = None,
+    to_date: date | None = None,
 ) -> dict:
     """Compare a Multi-Play selection against the best simple-play equivalent
-    over the stored history (report-only; FR-017)."""
+    over the stored history (report-only; FR-017). An optional date window
+    restricts the analyzed draws (002: FR-004)."""
     size = len(selection)
     if not MIN_MULTI_NUMBERS <= size <= MAX_MULTI_NUMBERS:
         raise ValueError(
@@ -59,10 +63,14 @@ def analyze_multiplay(
     multi_return = 0.0
     simple_return = 0.0
     simple_cost = 0.0
-    draws = sorted(store.list_draws(), key=lambda d: d.draw_number)
+    draws = sorted(
+        store.list_draws(from_date=from_date, to_date=to_date), key=lambda d: d.draw_number
+    )
+    draws_analyzed = 0
     for draw in draws:
         if not draw.prize_tiers:
-            continue
+            continue  # unscoreable draw: skipped in the math and in the count (T021)
+        draws_analyzed += 1
         drawn = set(draw.numbers)
         # Multi-Play: every 6-subset is a simple play; sum realized prizes.
         for combo in combinations(sorted(selection), 6):
@@ -84,5 +92,5 @@ def analyze_multiplay(
         "simple_play_return_best": round(simple_return, 2),
         "simple_play_cost": round(simple_cost, 2),
         "comparison_vs_simple": round(multi_return - simple_return - (cost - simple_cost), 2),
-        "draws_analyzed": len(draws),
+        "draws_analyzed": draws_analyzed,
     }

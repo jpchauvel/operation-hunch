@@ -6,6 +6,8 @@ from typing import Any
 
 from hunch.store.store import POOL_SIZE, Draw
 
+DEFAULT_SELECTION_COUNT = 7
+
 
 class HunchModel:
     """Interface every Hunch Model candidate implements (research.md R-7).
@@ -23,6 +25,19 @@ class HunchModel:
     def number_probabilities(self, as_of: Any = None) -> list[float]:
         """Probability for each pool number (index 0 = number 1)."""
         raise NotImplementedError
+
+    def propose_selection(
+        self, draws: list[Draw], rng: Any, count: int = DEFAULT_SELECTION_COUNT
+    ) -> list[int]:
+        """Propose a Multi-Play selection of `count` distinct pool numbers.
+
+        Optional hook (002 FR-006): used by `hunch multiplay --model ID` for an
+        advisory analysis only — never by Play Plan composition. The default
+        proposal is a uniform seeded sample from the pool.
+        """
+        from hunch.rng import sample_numbers
+
+        return sample_numbers(rng, POOL_SIZE, count)
 
 
 class RandomModel(HunchModel):

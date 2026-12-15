@@ -11,18 +11,20 @@ import json
 import os
 import sys
 from collections.abc import Sequence
+from datetime import date
 
-from hunch.errors import HunchError, PreconditionError
+from hunch.errors import HunchError, PreconditionError, UsageError
 from hunch.ingest import ingest_source
+from hunch.models import known_model_ids
 from hunch.store.store import Store
+from hunch.strategy.selection import known_strategy_ids
 
 EXIT_OK = 0
 EXIT_RUNTIME = 1
+EXIT_USAGE = 2
 EXIT_PRECONDITION = 3
 
-__all__ = ["HunchError", "PreconditionError", "main"]
-
-__all__ = ["HunchError", "PreconditionError", "main"]
+__all__ = ["HunchError", "PreconditionError", "UsageError", "main"]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -107,7 +109,193 @@ def build_parser() -> argparse.ArgumentParser:
     p_metrics.add_argument("--json", action="store_true", default=True)
     p_metrics.set_defaults(func=cmd_metrics)
 
+    p_multi = sub.add_parser(
+        "multiplay", help="Multi-Play cost/coverage analysis for a 7-15 number selection"
+    )
+    p_multi.add_argument(
+        "--numbers",
+        default=None,
+        metavar="N,N,...",
+        help="user-supplied selection: 7-15 comma-separated distinct pool numbers",
+    )
+    p_multi.add_argument(
+        "--strategy",
+        default=None,
+        choices=known_strategy_ids(),
+        help="built-in selection strategy proposing the selection",
+    )
+    p_multi.add_argument(
+        "--model",
+        default=None,
+        choices=known_model_ids(),
+        help="registered Hunch Model proposing the selection (Gate verdict shown)",
+    )
+    p_multi.add_argument("--from", dest="from_date", default=None, metavar="DATE")
+    p_multi.add_argument("--to", dest="to_date", default=None, metavar="DATE")
+    p_multi.add_argument("--stake", type=float, default=None, metavar="MONEY")
+    p_multi.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        metavar="INT",
+        help="reproducibility seed; valid only for stochastic strategies/models",
+    )
+    p_multi.add_argument("--format", choices=["md", "json"], default="md")
+    p_multi.add_argument("--json", action="store_true", help="shorthand for --format json")
+    p_multi.set_defaults(func=cmd_multiplay)
+
     return parser
+
+
+# -- Subcommand handlers --------------------------------------------------------
+
+
+ADVISORY_NOTICE = "This analysis never alters Play Plan recommendations."
+
+
+def _multiplay_window(args: argparse.Namespace) -> tuple[date | None, date | None]:
+    def _parse(flag: str, raw: str | None) -> date | None:
+        if not raw:
+            return None
+        try:
+            return date.fromisoformat(raw)
+        except ValueError as exc:
+            raise UsageError(f"invalid {flag} date '{raw}' (expected YYYY-MM-DD)") from exc
+
+    return _parse("--from", args.from_date), _parse("--to", args.to_date)
+
+
+def _windowed_draws(store: Store, args: argparse.Namespace) -> list:
+    from_date, to_date = _multiplay_window(args)
+    draws = store.list_draws(from_date=from_date, to_date=to_date)
+    if not any(d.prize_tiers for d in draws):
+        raise PreconditionError("store has no draws with prize tiers for the requested window")
+    return draws
+
+
+def _render_multiplay_markdown(payload: dict) -> str:
+    sel = payload["selection"]
+    source = sel["source"]
+    if source == "user":
+        origin = "source: user"
+    elif source == "strategy":
+        origin = f"source: strategy '{sel['strategy_id']}'"
+    else:
+        origin = f"source: model '{sel['model_id']}'"
+    if sel["seed"] is not None:  # FR-002/FR-007: the human form records the seed too
+        origin += f", seed {sel['seed']}"
+    lines = [
+        "# Multi-Play Analysis",
+        "",
+        f"Selection {sel['numbers']} ({origin}) over {payload['draws_analyzed']} draws.",
+        "",
+        f"- Cost: S/ {payload['cost']:.2f} ({payload['size']} numbers = "
+        f"{payload['size']} six-number plays x S/ {payload['cost'] / payload['size']:.2f})",
+        f"- Realized return: S/ {payload['multi_play_return']:.2f}",
+        f"- Best simple-play return: S/ {payload['simple_play_return_best']:.2f} "
+        f"(simple-play cost S/ {payload['simple_play_cost']:.2f})",
+        f"- Comparison vs simple play: S/ {payload['comparison_vs_simple']:+.2f}",
+        "",
+    ]
+    if source == "model":  # FR-008: the verdict (or its absence) is always shown
+        verdict = payload.get("gate_verdict") or "never evaluated"
+        lines.append(f"Model '{sel['model_id']}' — latest Gate verdict: {verdict}.")
+        lines.append(payload["noise_disclaimer"])
+        lines.append("")
+    lines.append(f"{ADVISORY_NOTICE}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def cmd_multiplay(args: argparse.Namespace) -> int:
+
+    from hunch import models as models_pkg
+    from hunch.errors import UsageError
+    from hunch.gate.verdict import NOISE_DISCLAIMER
+    from hunch.metrics.multiplay import analyze_multiplay
+    from hunch.rng import make_rng
+    from hunch.strategy import selection as sel_mod
+    from hunch.strategy.selection import MultiPlaySelection
+
+    store = _open_store()
+    if not store.list_draws():
+        raise PreconditionError("store has no Draws — run `hunch ingest` first")
+
+    sources = [bool(args.numbers), bool(args.strategy), bool(args.model)]
+    if sum(sources) != 1:
+        raise UsageError("provide exactly one of --numbers, --strategy, --model")
+    if args.numbers is not None and args.seed is not None:
+        raise UsageError("--seed requires a stochastic strategy or model source")
+
+    if args.strategy is not None:
+        strategy = sel_mod.get(args.strategy)
+        if strategy is None:
+            raise UsageError(
+                f"unknown strategy '{args.strategy}' "
+                f"(available: {', '.join(sel_mod.known_strategy_ids())})"
+            )
+        if args.seed is not None and not strategy.stochastic:
+            raise UsageError(
+                f"--seed is not valid for strategy '{args.strategy}' (no randomness involved)"
+            )
+        selection = strategy.make_selection(_windowed_draws(store, args), seed=args.seed)
+    elif args.model is not None:
+        model = models_pkg.get(args.model)
+        if model is None:
+            raise UsageError(
+                f"unknown model '{args.model}' (available: {', '.join(models_pkg.known_model_ids())})"
+            )
+        rng, seed_used = make_rng(args.seed)
+        numbers = model.propose_selection(_windowed_draws(store, args), rng)
+        selection = MultiPlaySelection(
+            numbers=tuple(numbers), source="model", model_id=model.model_id, seed=seed_used
+        )
+    else:
+        try:
+            selection = MultiPlaySelection(
+                numbers=tuple(int(x) for x in args.numbers.split(",")), source="user"
+            )
+        except ValueError as exc:
+            raise UsageError(str(exc)) from exc
+
+    from_date, to_date = _multiplay_window(args)
+    analysis = analyze_multiplay(
+        store,
+        tuple(selection.numbers),
+        stake=args.stake if args.stake is not None else 3.0,
+        from_date=from_date,
+        to_date=to_date,
+    )
+    payload = {
+        "selection": {
+            "numbers": list(selection.numbers),
+            "source": selection.source,
+            "strategy_id": selection.strategy_id,
+            "model_id": selection.model_id,
+            "seed": selection.seed,
+        },
+        "size": analysis["size"],
+        "cost": analysis["cost"],
+        "multi_play_return": analysis["multi_play_return"],
+        "simple_play_return_best": analysis["simple_play_return_best"],
+        "simple_play_cost": analysis["simple_play_cost"],
+        "comparison_vs_simple": analysis["comparison_vs_simple"],
+        "draws_analyzed": analysis["draws_analyzed"],
+        "window": {"from": args.from_date, "to": args.to_date},
+        "gate_verdict": None,
+        "noise_disclaimer": None,
+        "advisory_notice": ADVISORY_NOTICE,
+    }
+    if selection.source == "model" and selection.model_id:
+        evaluation = store.latest_gate_evaluation(selection.model_id)
+        payload["gate_verdict"] = evaluation["verdict"] if evaluation else None
+        payload["noise_disclaimer"] = NOISE_DISCLAIMER
+
+    if args.json or args.format == "json":
+        print(json.dumps(payload, indent=2, sort_keys=True))
+    else:
+        print(_render_multiplay_markdown(payload))
+    return EXIT_OK
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -121,6 +309,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except PreconditionError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_PRECONDITION
+    except UsageError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_USAGE
     except HunchError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_RUNTIME
