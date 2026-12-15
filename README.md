@@ -17,14 +17,14 @@ Instead of starting with hand-written rules and statistics, this harness puts AI
 ## Status
 
 ✅ **The harness is fully implemented.** All seven CLI commands, the walk-forward Gate, the
-Play Log, and the Multi-Play analysis are in place and covered by 186 tests (unit,
+Play Log, and the Multi-Play analysis are in place and covered by 193 tests (unit,
 integration, system, and pytest-bdd), and ingestion is verified against the live results
 archive. The LLM rationale layer is fully coded but only activates when `KILO_API_KEY` is
 set — it needs live validation.
 
 ## Usage
 
-The harness ships one CLI, `hunch`, with six commands:
+The harness ships one CLI, `hunch`, with seven commands:
 
 ```bash
 uv run hunch ingest --source-url <results-page-url>   # US1: scrape & store draw history
@@ -86,7 +86,9 @@ ungrounded claims trigger one regeneration and then a hard error.
 - **Constitution**: [`.specify/memory/constitution.md`](.specify/memory/constitution.md) — the
   principles this project enforces (advisory-only, Gate-gated models, deterministic core, …).
 - **Active feature artifacts**: [`specs/001-hunch-operation/`](specs/001-hunch-operation) —
-  spec, plan, tasks, CLI/data-model contracts, quickstart, and recorded validation results.
+  spec, plan, tasks, CLI/data-model contracts, quickstart, and recorded validation results —
+  and [`specs/002-cli-multi-play/`](specs/002-cli-multi-play) — the `hunch multiplay`
+  command (user selections, strategies/models, `--seed` reproducibility).
 - **Decisions**: [`docs/adr/`](docs/adr) — architecture decision records (Gated Hunch Models,
   advisory-only harness).
 - **Legacy specs**: [`docs/specs/`](docs/specs) — pre-Spec-Kit material; superseded by the

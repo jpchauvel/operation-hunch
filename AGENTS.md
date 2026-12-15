@@ -19,12 +19,14 @@ Suggested order: format → lint → mypy → test.
 
 ## Where things live
 
-- Package: `src/hunch/` — `cli.py` wires six subcommands (`ingest`, `report`, `metrics`,
-  `plan`, `backtest`, `log`) onto `store/` (SQLite), `ingest/`, `metrics/`, `strategy/`,
-  `plan/`, `gate/`, `playlog/`, `models/`, `llm/`.
+- Package: `src/hunch/` — `cli.py` wires seven subcommands (`ingest`, `report`, `metrics`,
+  `plan`, `backtest`, `log`, `multiplay`) onto `store/` (SQLite), `ingest/`, `metrics/`,
+  `strategy/`, `plan/`, `gate/`, `playlog/`, `models/`, `llm/`.
 - Active feature artifacts: `specs/001-hunch-operation/` (spec.md, plan.md, tasks.md,
-  contracts/cli.md, data-model.md, research.md, quickstart.md). `docs/specs/` and `docs/adr/`
-  are older material. Governing constraints: `.specify/memory/constitution.md`.
+  contracts/cli.md, data-model.md, research.md, quickstart.md) and
+  `specs/002-cli-multi-play/` (adds the `hunch multiplay` command: contracts/cli.md,
+  research decisions D1–D6, tasks with two Convergence phases). `docs/specs/` and
+  `docs/adr/` are older material. Governing constraints: `.specify/memory/constitution.md`.
 - BDD (pytest-bdd): `tests/bdd/features/*.feature` + `tests/bdd/steps/`.
 
 ## Hard rules (from the constitution — violations are revert-worthy)
@@ -38,8 +40,10 @@ Suggested order: format → lint → mypy → test.
   RNG.
 - **No peeking**: retrospective plans and walk-forward training may only consume draws
   strictly preceding the target date. Regimes bound backtest training windows.
-- **Exit codes**: `0` ok, `1` runtime, `2` usage, `3` unmet precondition
-  (`PreconditionError`), e.g. settling before the official result is ingested.
+- **Exit codes**: `0` ok, `1` runtime (`HunchError`), `2` usage (`UsageError` in
+  `src/hunch/errors.py` — invalid selections, unknown ids, seed on a deterministic
+  strategy, malformed `--from/--to` dates), `3` unmet precondition (`PreconditionError`),
+  e.g. settling before the official result is ingested or analyzing an empty store.
 
 ## Gotchas
 
@@ -63,9 +67,18 @@ Suggested order: format → lint → mypy → test.
   S/ 3.00 is applied only when the pozo exceeds `break_even_pozo`; `skip_on_low_ev`
   suppresses recommendations only on a *genuine* low-EV verdict — a missing-pozo skip
   (FR-010) still delivers the rest of the plan.
-- **CLI contracts** are pinned in `specs/001-hunch-operation/contracts/cli.md`; e.g.
-  `backtest --strategy` accepts only `default` (exit 2 otherwise). Model ids: `random`,
-  `random_forest` (auto-registered).
+- **CLI contracts** are pinned in `specs/001-hunch-operation/contracts/cli.md` and
+  `specs/002-cli-multi-play/contracts/cli.md`; e.g. `backtest --strategy` accepts only
+  `default` (exit 2 otherwise). Model ids: `random`, `random_forest` (auto-registered).
+  Selection strategies live in `src/hunch/strategy/selection.py` (`frequency` deterministic,
+  `random` stochastic); unknown `--strategy`/`--model` ids are rejected by argparse
+  `choices` (exit 2) before the handler's own UsageError branch ever runs.
+- **`hunch multiplay` is read-only**: it never writes the store, Play Log, or any plan
+  surface — tests assert this; keep it that way (FR-009 advisory boundary). Its
+  `draws_analyzed` counts only draws carrying prize tiers (fixture store: 59 draws, 56
+  scored). `hunch report` has no `--seed` by design — statistics-only code takes no RNG.
+- **Inserting Draws directly in tests**: `draws.regime_id` is NOT NULL — copy `regime_id`
+  from an existing fixture draw or validation fails.
 - **Secrets**: `KILO_API_KEY` is read from the environment only and must never be committed
   or logged. A gitignored local `.env` trips `gitleaks --no-git` — expected; git mode is
   clean.
