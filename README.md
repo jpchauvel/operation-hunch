@@ -16,8 +16,8 @@ Instead of starting with hand-written rules and statistics, this harness puts AI
 
 ## Status
 
-✅ **The harness is fully implemented.** All six CLI commands, the walk-forward Gate, the
-Play Log, and the Multi-Play analysis are in place and covered by 153 tests (unit,
+✅ **The harness is fully implemented.** All seven CLI commands, the walk-forward Gate, the
+Play Log, and the Multi-Play analysis are in place and covered by 186 tests (unit,
 integration, system, and pytest-bdd), and ingestion is verified against the live results
 archive. The LLM rationale layer is fully coded but only activates when `KILO_API_KEY` is
 set — it needs live validation.
@@ -33,6 +33,7 @@ uv run hunch metrics --kind frequency                 # US2: ad-hoc metrics (mac
 uv run hunch plan --draw YYYY-MM-DD --seed 42         # US3: Play Plan (EV-Timing + split-risk)
 uv run hunch backtest --model ID | --strategy default # US4: walk-forward Backtest + Gate
 uv run hunch log add|list|settle|performance          # US5: Play Log (records purchases you already made)
+uv run hunch multiplay --numbers N,N,...              # US6: Multi-Play cost/coverage analysis
 ```
 
 Exit codes: `0` success, `1` runtime/validation error, `2` usage error, `3` unmet precondition.
@@ -47,38 +48,23 @@ uv run hunch ingest --source-url https://www.tinkaresultados.com/sorteos-histori
 
 ### Multi-Play analysis
 
-There is **no separate Multi-Play command** — the analysis ships as a section of
-`hunch report` (US6). For every report run, the harness takes the **7 most frequent
-numbers** over the analyzed window and simulates how a 7-number Multi-Play would have
-performed against the same history, compared to the best simple-play equivalent:
+Analyse any 7–15 number Multi-Play directly — either numbers you choose, or a selection
+proposed by a built-in strategy or a registered Hunch Model:
 
 ```bash
-uv run hunch report                          # markdown: "## Multi-Play (report-only)" section
-uv run hunch report --json                   # JSON: "multiplay" key
-uv run hunch report --from 2026-06-01        # narrow the window the selection is drawn from
+uv run hunch multiplay --numbers 2,17,21,23,25,44,49          # your own selection
+uv run hunch multiplay --strategy frequency                   # top-frequency numbers (deterministic)
+uv run hunch multiplay --strategy random --seed 42            # reproducible random selection
+uv run hunch multiplay --model random --seed 7 --json         # a Hunch Model proposes (Gate verdict shown)
 ```
 
-Example output:
-
-```
-## Multi-Play (report-only)
-
-Multi-Play analysis is informative only and never alters Play Plan recommendations (FR-017).
-Selection [2, 17, 21, 23, 25, 44, 49]: cost S/ 21.00, realized return S/ 1151.72 vs best
-simple-play return S/ 287.93 over 59 draws (comparison vs simple: S/ +1010.79).
-```
-
-How it is priced and interpreted:
-
-- A Multi-Play of `n` numbers (7–15) is priced by the operator as **C(n, 6) simple
-  plays** — e.g. 7 numbers cost 7 × the single-play stake, 15 numbers cost 5,005 ×.
-- The report compares the Multi-Play's *realized* return (every 6-subset scored against
-  each historical draw) against the best simple-play return over the same draws.
-- It is **report-only by design (FR-017)**: the analysis payload carries no plan fields
-  and never alters Play Plan recommendations — it exists to show whether buying extra
-  coverage would historically have paid for itself, `comparison_vs_simple` being the
-  Multi-Play return minus the best simple-play return minus the extra cost, over the
-  analyzed draws.
+Each run reports the cost (an n-number Multi-Play is priced as C(n, 6) simple plays),
+the realized return over the stored history, the best simple-play return, and the net
+comparison versus simple play — in markdown or `--json`. `--from/--to` restrict the
+window. A seed is only valid for stochastic strategies/models; identical inputs and
+seed reproduce byte-identical output, and the seed is recorded. The analysis is
+advisory-only: it never alters Play Plan recommendations. (The zero-configuration view
+remains in `hunch report`'s "Multi-Play (report-only)" section.)
 
 ### LLM rationale layer (optional)
 

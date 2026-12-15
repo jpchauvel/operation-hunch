@@ -30,11 +30,11 @@ Single-package CLI harness (unchanged from 001): code in `src/hunch/`, tests in
 
 ## Phase 1: Setup
 
-- [ ] T001 [P] Add `UsageError(HunchError)` to `src/hunch/errors.py` and map it to exit
+- [X] T001 [P] Add `UsageError(HunchError)` to `src/hunch/errors.py` and map it to exit
   code 2 in the CLI dispatcher in `src/hunch/cli.py` (currently every `HunchError` maps
   to exit 1; `PreconditionError` keeps exit 3) per `contracts/cli.md` and
   `research.md` D5
-- [ ] T002 [P] Create the selection value objects in `src/hunch/strategy/selection.py`:
+- [X] T002 [P] Create the selection value objects in `src/hunch/strategy/selection.py`:
   `MultiPlaySelection` dataclass with `numbers` (sorted), `source`
   (`user|strategy|model`), `strategy_id`, `model_id`, `seed` exactly as constrained in
   `data-model.md` `MultiPlaySelection.numbers/.source/.strategy_id/.model_id/.seed`;
@@ -44,7 +44,7 @@ Single-package CLI harness (unchanged from 001): code in `src/hunch/`, tests in
 
 ## Phase 2: Foundational
 
-- [ ] T003 Create the selection-strategy registry in `src/hunch/strategy/selection.py`
+- [X] T003 Create the selection-strategy registry in `src/hunch/strategy/selection.py`
   (`register`/`get`/`known_strategy_ids` mirroring `src/hunch/models/registry.py`) with
   the `SelectionStrategy` shape from `data-model.md SelectionStrategy` — including the
   `stochastic` flag that gates `--seed` acceptance — registering no strategies yet
@@ -66,30 +66,30 @@ selection and get the full analysis in md/json without running `hunch report`.
 
 ### Tests (red first)
 
-- [ ] T004 [US1] Write failing unit tests in `tests/unit/test_multiplay_cli.py`:
+- [X] T004 [US1] Write failing unit tests in `tests/unit/test_multiplay_cli.py`:
   selection validation classes (duplicate, out-of-pool per `data-model.md`
   `MultiPlaySelection.numbers`, size <7 and >15 → `ValueError` from the value object);
   analysis figures equal `metrics.multiplay.analyze_multiplay` output for the same
   selection over the fixture store
-- [ ] T005 [US1] Write failing integration tests in
+- [X] T005 [US1] Write failing integration tests in
   `tests/integration/test_multiplay_cli.py`: happy path exit 0 with cost/return/
   comparison/draws_analyzed in stdout (markdown), JSON form carrying every human figure
   (FR-002), `--from/--to` window restricting `draws_analyzed` (FR-004), empty-store run
   exits 3 with the store message, each invalid selection exits 2 with the FR-003
   message wording from `contracts/cli.md`
-- [ ] T006 [US1] Write failing BDD feature `tests/bdd/features/multiplay.feature` +
+- [X] T006 [US1] Write failing BDD feature `tests/bdd/features/multiplay.feature` +
   steps in `tests/bdd/steps/` covering the US1 acceptance scenarios (analyze valid
   selection → figures shown; invalid selection → usage error, nothing produced)
 
 ### Implementation
 
-- [ ] T007 [US1] Wire the `multiplay` subcommand into `src/hunch/cli.py`: parser with
+- [X] T007 [US1] Wire the `multiplay` subcommand into `src/hunch/cli.py`: parser with
   `--numbers`, `--from/--to`, `--stake`, `--format md|json`, `--json` per
   `contracts/cli.md`; parse `--numbers` into `MultiPlaySelection(source="user")`
   (converting its `ValueError`s to `UsageError`), load draws from the store over the
   window, exit 3 via `PreconditionError` when no draws or no prize tiers (FR-005),
   compute via the existing `hunch.metrics.multiplay.analyze_multiplay`
-- [ ] T008 [US1] Render US1 output in the handler per `contracts/cli.md` stdout shapes:
+- [X] T008 [US1] Render US1 output in the handler per `contracts/cli.md` stdout shapes:
   markdown block and JSON object carrying `selection` provenance
   (`data-model.md MultiPlaySelection.source`) and the literal `advisory_notice`
   line (`data-model.md MultiPlayAnalysis.advisory_notice`); verify the green run of
@@ -110,19 +110,19 @@ verdict; advisory boundary intact.
 
 ### Tests (red first)
 
-- [ ] T009 [US2] Write failing unit tests in
+- [X] T009 [US2] Write failing unit tests in
   `tests/unit/test_multiplay_selection.py`: `frequency` selection equals the report's
   top-N most-frequent numbers with ties broken by smaller number and is byte-stable
   across runs; `random` strategy with the same seed returns the same selection and
   records it (`data-model.md MultiPlaySelection.seed`); seedless random strategy
   generates and records a fresh seed
-- [ ] T010 [US2] Write failing CLI tests: `--seed` with `--strategy frequency` → exit 2
+- [X] T010 [US2] Write failing CLI tests: `--seed` with `--strategy frequency` → exit 2
   naming the strategy (FR-007); unknown `--strategy`/`--model` id → exit 2 listing
   valid options (SC-004); `--numbers` together with `--strategy`/`--model` → exit 2
   (`data-model.md MultiPlaySelection.source` mutual exclusion); `--help` output lists
   strategies and models (FR-006, SC-004); same seed byte-identical stdout across runs
   (FR-010)
-- [ ] T011 [US2] Write failing integration tests for model-proposed selections
+- [X] T011 [US2] Write failing integration tests for model-proposed selections
   (`tests/integration/test_multiplay_cli.py`): output shows the model id and its latest
   Gate verdict from the store accessor (`data-model.md MultiPlayAnalysis.gate_verdict`)
   plus the noise disclaimer (`constitution II`); plan-boundary test — `hunch plan`
@@ -130,15 +130,15 @@ verdict; advisory boundary intact.
 
 ### Implementation
 
-- [ ] T012 [US2] Implement `frequency` (deterministic; top-N by frequency in the analyzed
+- [X] T012 [US2] Implement `frequency` (deterministic; top-N by frequency in the analyzed
   window, ties → smaller number, mirroring the report's selection) and `random`
   (uniform seeded draw via `hunch.rng.make_rng`) strategies in
   `src/hunch/strategy/selection.py` against the Phase-2 registry; make T009's tests green
-- [ ] T013 [US2] Add the optional `propose_selection(store, rng, count=7)` hook to
+- [X] T013 [US2] Add the optional `propose_selection(store, rng, count=7)` hook to
   `HunchModel` in `src/hunch/models/base.py` (default: seeded uniform sample) so any
   registered model can propose a selection; implement `RandomModel.propose_selection`
   using `hunch.rng.sample_numbers`
-- [ ] T014 [US2] Extend the `multiplay` parser in `src/hunch/cli.py` with `--strategy`,
+- [X] T014 [US2] Extend the `multiplay` parser in `src/hunch/cli.py` with `--strategy`,
   `--model`, `--seed` and the ambiguity rules from `research.md` D3/D5 (exactly one
   source; seed only for stochastic proposers); resolve Gate verdicts via the store's
   latest-evaluation accessor and attach `gate_verdict` + `noise_disclaimer` to the
@@ -152,15 +152,15 @@ discoverable, Gate verdicts displayed.
 
 ## Phase 4: Polish & Cross-Cutting Concerns
 
-- [ ] T015 [P] Document `hunch multiplay` in `README.md` (usage block entry + short
+- [X] T015 [P] Document `hunch multiplay` in `README.md` (usage block entry + short
   subsection covering selection vs strategy/model sources, `--seed` semantics, and the
   advisory-only notice), consistent with `contracts/cli.md`
-- [ ] T016 Run every quickstart scenario in `specs/002-cli-multi-play/quickstart.md`
+- [X] T016 Run every quickstart scenario in `specs/002-cli-multi-play/quickstart.md`
   end-to-end against the fixture store and record results in
   `specs/002-cli-multi-play/quickstart-results.md`; then run the full gate suite:
   `uv run ruff format .`, `uv run ruff check .`, `uv run mypy`, `uv run pytest -q`,
   `python3 scripts/check_docs_links.py`
-- [ ] T017 Verify the advisory boundary mechanically: add an integration assertion that a
+- [X] T017 Verify the advisory boundary mechanically: add an integration assertion that a
   full `hunch multiplay` run over the fixture store produces a `git`-clean store
   (read-only invariant) and does not appear anywhere in `hunch plan` output; mark
   spec SC-001..SC-005 satisfied in the run notes

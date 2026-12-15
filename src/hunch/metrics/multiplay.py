@@ -8,6 +8,7 @@ carries no plan fields by construction.
 
 from __future__ import annotations
 
+from datetime import date
 from itertools import combinations
 from math import comb
 
@@ -42,9 +43,12 @@ def analyze_multiplay(
     store: Store,
     selection: tuple[int, ...],
     stake: float = 3.0,
+    from_date: date | None = None,
+    to_date: date | None = None,
 ) -> dict:
     """Compare a Multi-Play selection against the best simple-play equivalent
-    over the stored history (report-only; FR-017)."""
+    over the stored history (report-only; FR-017). An optional date window
+    restricts the analyzed draws (002: FR-004)."""
     size = len(selection)
     if not MIN_MULTI_NUMBERS <= size <= MAX_MULTI_NUMBERS:
         raise ValueError(
@@ -59,7 +63,9 @@ def analyze_multiplay(
     multi_return = 0.0
     simple_return = 0.0
     simple_cost = 0.0
-    draws = sorted(store.list_draws(), key=lambda d: d.draw_number)
+    draws = sorted(
+        store.list_draws(from_date=from_date, to_date=to_date), key=lambda d: d.draw_number
+    )
     for draw in draws:
         if not draw.prize_tiers:
             continue
