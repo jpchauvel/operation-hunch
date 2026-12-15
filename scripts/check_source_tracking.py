@@ -32,9 +32,7 @@ def ignored_source_files(root: Path) -> list[Path]:
         text=True,
         timeout=120,
     )
-    return [
-        root / line.strip() for line in proc.stdout.splitlines() if line.strip()
-    ]
+    return [root / line.strip() for line in proc.stdout.splitlines() if line.strip()]
 
 
 def main() -> int:

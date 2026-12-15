@@ -39,7 +39,8 @@ def build_report(
     # Multi-Play analysis is report-only (FR-017): computed on the 7 most
     # frequent numbers of the window and never fed into Play Plan composition.
     top7 = tuple(
-        int(n) for n, _ in sorted(frequencies["full"].items(), key=lambda kv: (-kv[1], int(kv[0])))[:7]
+        int(n)
+        for n, _ in sorted(frequencies["full"].items(), key=lambda kv: (-kv[1], int(kv[0])))[:7]
     )
     multiplay = analyze_multiplay(store, selection=top7)
 
@@ -89,14 +90,18 @@ def render_markdown(report: dict[str, Any]) -> str:
 
     lines += ["## Spreads", ""]
     spreads = report["spreads"]
-    lines.append(f"Sum: min {spreads['sums']['min']}, max {spreads['sums']['max']}, mean {spreads['sums']['mean']}")
+    lines.append(
+        f"Sum: min {spreads['sums']['min']}, max {spreads['sums']['max']}, mean {spreads['sums']['mean']}"
+    )
     lines.append(f"Odd-even distribution: {spreads['odd_even']}")
     lines.append(f"Low-high distribution (low = 1-26): {spreads['low_high']}")
     lines.append("")
 
     lines += ["## Rollover & Pozo Millonario growth", ""]
     rollover = report["rollover"]
-    lines.append(f"{len(rollover['history'])} draws with published pozo; {rollover['excluded_draws']} excluded (data absent)")
+    lines.append(
+        f"{len(rollover['history'])} draws with published pozo; {rollover['excluded_draws']} excluded (data absent)"
+    )
     lines.append("")
     lines.append("| Draw | Date | Pozo (S/) | Change |")
     lines.append("|------|------|-----------|--------|")
@@ -110,7 +115,9 @@ def render_markdown(report: dict[str, Any]) -> str:
 
     lines += ["## Implied payout ratio per draw (House Edge)", ""]
     payout = report["payout"]
-    lines.append(f"{len(payout['per_draw'])} draws with complete prize data; {payout['excluded_draws']} excluded (data absent)")
+    lines.append(
+        f"{len(payout['per_draw'])} draws with complete prize data; {payout['excluded_draws']} excluded (data absent)"
+    )
     lines.append("")
     lines.append("| Draw | Total prizes (S/) | Pozo (S/) | Payout ratio | House edge |")
     lines.append("|------|-------------------|-----------|--------------|------------|")
@@ -137,8 +144,8 @@ def render_markdown(report: dict[str, Any]) -> str:
     mp = report["multiplay"]
     lines += ["## Multi-Play (report-only)", ""]
     lines.append(
-        f"Multi-Play analysis is informative only and never alters Play Plan "
-        f"recommendations (FR-017)."
+        "Multi-Play analysis is informative only and never alters Play Plan "
+        "recommendations (FR-017)."
     )
     lines.append(
         f"Selection {mp['numbers']}: cost S/ {mp['cost']:.2f}, realized return "
