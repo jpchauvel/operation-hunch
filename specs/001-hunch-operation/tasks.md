@@ -126,17 +126,17 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Tests for User Story 4 (write FIRST, ensure they FAIL)
 
-- [ ] T037 [P] [US4] BDD feature `tests/bdd/features/gate.feature`: good synthetic model passes, useless fails, failed model excluded from `models_consulted`, noise disclaimer present in every result (`data-model.md` `GateEvaluation.verdict`, `GateEvaluation.noise_disclaimer_included`)
-- [ ] T038 [P] [US4] Unit tests in `tests/unit/test_backtest.py`: walk-forward no-peeking invariant; bootstrap 95% significance verdict (Clarifications 2026-12-15); low-confidence flag on limited data (`data-model.md` `GateEvaluation.low_confidence`)
-- [ ] T039 [P] [US4] Integration test in `tests/integration/test_backtest.py`: full-history Backtest paired with uniform-random baseline in < 5 minutes (SC-004)
+- [X] T037 [P] [US4] BDD feature `tests/bdd/features/gate.feature`: good synthetic model passes, useless fails, failed model excluded from `models_consulted`, noise disclaimer present in every result (`data-model.md` `GateEvaluation.verdict`, `GateEvaluation.noise_disclaimer_included`)
+- [X] T038 [P] [US4] Unit tests in `tests/unit/test_backtest.py`: walk-forward no-peeking invariant; bootstrap 95% significance verdict (Clarifications 2026-12-15); low-confidence flag on limited data (`data-model.md` `GateEvaluation.low_confidence`)
+- [X] T039 [P] [US4] Integration test in `tests/integration/test_backtest.py`: full-history Backtest paired with uniform-random baseline in < 5 minutes (SC-004)
 
 ### Implementation for User Story 4
 
-- [ ] T040 [P] [US4] Implement Hunch Model interface + Random Forest candidate in `src/hunch/models/`: `base.py` (interface), `rf.py` (scikit-learn), `features.py` (date parts, frequency, recency, prize impact per research.md R-7)
-- [ ] T041 [US4] Implement walk-forward Backtest engine in `src/hunch/gate/engine.py`: training strictly precedes each simulated draw, regime boundaries never crossed, baseline pairing per `data-model.md` `BacktestRun.baseline_run` and outcome distribution per `BacktestRun.outcomes` (uniform random 6-of-53, same stake, recorded seed)
-- [ ] T042 [US4] Implement Gate verdict writer in `src/hunch/gate/verdict.py`: mean returns and margin per `data-model.md` `GateEvaluation.mean_model_return`, `GateEvaluation.mean_baseline_return`, `GateEvaluation.margin`, bootstrap significance, verdict per `data-model.md` `GateEvaluation.verdict`, low-confidence flag, mandatory noise disclaimer (FR-009); sole writer of Gate status
-- [ ] T043 [US4] Wire `hunch backtest` subcommand in `src/hunch/cli.py`: `--model ID | --strategy default`, `--from`, `--seed`, `--json` per `specs/001-hunch-operation/contracts/cli.md`
-- [ ] T044 [US4] Integrate exclusion in `src/hunch/plan/compose.py`: failed/never-passed models never contribute to Play Plans (completes FR-008 loop opened by T034)
+- [X] T040 [P] [US4] Implement Hunch Model interface + Random Forest candidate in `src/hunch/models/`: `base.py` (interface), `rf.py` (scikit-learn), `features.py` (date parts, frequency, recency, prize impact per research.md R-7)
+- [X] T041 [US4] Implement walk-forward Backtest engine in `src/hunch/gate/engine.py`: training strictly precedes each simulated draw, regime boundaries never crossed, baseline pairing per `data-model.md` `BacktestRun.baseline_run` and outcome distribution per `BacktestRun.outcomes` (uniform random 6-of-53, same stake, recorded seed)
+- [X] T042 [US4] Implement Gate verdict writer in `src/hunch/gate/verdict.py`: mean returns and margin per `data-model.md` `GateEvaluation.mean_model_return`, `GateEvaluation.mean_baseline_return`, `GateEvaluation.margin`, bootstrap significance, verdict per `data-model.md` `GateEvaluation.verdict`, low-confidence flag, mandatory noise disclaimer (FR-009); sole writer of Gate status
+- [X] T043 [US4] Wire `hunch backtest` subcommand in `src/hunch/cli.py`: `--model ID | --strategy default`, `--from`, `--seed`, `--json` per `specs/001-hunch-operation/contracts/cli.md`
+- [X] T044 [US4] Integrate exclusion in `src/hunch/plan/compose.py`: failed/never-passed models never contribute to Play Plans (completes FR-008 loop opened by T034)
 
 **Checkpoint**: quickstart.md Scenario 4 passes — Gate enforced end to end.
 

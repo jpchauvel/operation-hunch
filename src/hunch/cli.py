@@ -236,7 +236,48 @@ def cmd_plan(args: argparse.Namespace) -> int:
 
 
 def cmd_backtest(args: argparse.Namespace) -> int:
-    raise HunchError("backtest is not implemented yet")
+    from datetime import date as _date
+
+    from hunch.gate import run_gate
+    from hunch.models import registry
+    from hunch.models.rf import RandomForestModel
+
+    store = _open_store()
+    if args.model:
+        if args.model not in registry.known_model_ids():
+            raise HunchError(
+                f"unknown model: {args.model!r} (known: {', '.join(registry.known_model_ids())})"
+            )
+        model = registry.get(args.model)
+        subject_id = args.model
+    else:
+        # `--strategy default`: the advisory strategy itself (split-risk-compliant
+        # uniform selection) evaluated against the raw uniform-random baseline.
+        from hunch.models.base import RandomModel
+
+        model = RandomModel()
+        subject_id = "default"
+
+    from_date = _date.fromisoformat(args.from_date) if args.from_date else None
+    result = run_gate(store, model=model, from_date=from_date, seed=args.seed, subject_id=subject_id)
+
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print(f"Backtest: {result['subject']}/{result['subject_id']} (seed {result['seed']})")
+        print(f"  mean model return:    S/ {result['mean_model_return']}")
+        print(f"  mean baseline return: S/ {result['mean_baseline_return']}")
+        print(f"  margin: S/ {result['margin']}")
+        sig = result["significance"]
+        print(
+            f"  significance: {sig['method']} @ {sig['level']:.0%} → {sig['verdict']} "
+            f"(CI [{sig['ci_lower']}, {sig['ci_upper']}])"
+        )
+        print(f"  verdict: {result['overall'].upper()}")
+        print(f"  low confidence: {result['low_confidence']}")
+        print(f"  simulated: {result['simulated_draws']} draws ({result['duration_seconds']}s)")
+        print(f"  noise disclaimer: {result['noise_disclaimer']}")
+    return EXIT_OK
 
 
 def cmd_log_add(args: argparse.Namespace) -> int:
