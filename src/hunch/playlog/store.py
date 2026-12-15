@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import uuid
 from datetime import date
+from typing import Any
 
 from hunch.errors import HunchError, PreconditionError
 from hunch.playlog.performance import matches_to_tier, prize_for_matches
@@ -100,7 +101,7 @@ class PlayLogStore:
         return settled
 
     @staticmethod
-    def _row_to_entry(row) -> dict:
+    def _row_to_entry(row: Any) -> dict:
         realized = None
         if row["realized_json"] is not None:
             realized = json.loads(str(row["realized_json"]))

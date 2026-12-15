@@ -16,7 +16,11 @@ LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 def iter_markdown(roots: list[Path]) -> list[Path]:
     if roots:
         return [p for root in roots for p in ([root] if root.is_file() else sorted(root.rglob("*.md")))]
-    return sorted(p for p in Path().rglob("*.md") if ".venv" not in p.parts and "node_modules" not in p.parts)
+    return sorted(
+        p
+        for p in Path().rglob("*.md")
+        if not {".venv", "node_modules", ".agents"}.intersection(p.parts)
+    )
 
 
 def main() -> int:

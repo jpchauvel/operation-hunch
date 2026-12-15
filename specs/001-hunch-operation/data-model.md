@@ -1,7 +1,7 @@
 # Data Model: Hunch Operation
 
 **Feature**: 001-hunch-operation | **Date**: 2026-12-15
-Glossary terms are bolded; definitions live in [GLOSSARY.md](../../../GLOSSARY.md). Physical storage (SQLite) is named where contracts depend on persistence, per plan.md.
+Glossary terms are bolded; definitions live in [GLOSSARY.md](../../GLOSSARY.md). Physical storage (SQLite) is named where contracts depend on persistence, per plan.md.
 
 ## Entities
 

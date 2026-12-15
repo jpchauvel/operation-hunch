@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 import numpy as np
@@ -33,21 +34,25 @@ def run_gate(
     store: Store,
     model: HunchModel | None = None,
     model_id: str | None = None,
-    from_date=None,
+    from_date: date | None = None,
     seed: int | None = None,
     stake: float = 3.0,
     subject_id: str | None = None,
 ) -> dict[str, Any]:
     """Run the walk-forward Backtest for a model (or default strategy) and
     write the Gate verdict (FR-008/FR-009)."""
+    resolved_id: str
     if model is None:
-        resolved_id = model_id
-        model = registry.get(model_id) if model_id else None
+        if not model_id:
+            raise HunchError("run_gate requires a model or model_id")
+        model = registry.get(model_id)
         if model is None:
             raise HunchError(f"unknown model: {model_id!r}")
+        resolved_id = model_id
     else:
         resolved_id = model.model_id
-    resolved_id = subject_id or resolved_id
+    if subject_id:
+        resolved_id = subject_id
 
     result = run_walk_forward(
         store, model=model, from_date=from_date, stake=stake, seed=seed,

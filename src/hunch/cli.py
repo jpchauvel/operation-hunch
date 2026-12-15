@@ -352,7 +352,7 @@ def cmd_log_performance(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def _draw_number_for_date(store, draw_date: str) -> int:
+def _draw_number_for_date(store: Store, draw_date: str) -> int:
     """Resolve a draw date to its stored draw number (exit 3 when absent)."""
     from datetime import date as _date
 
@@ -367,7 +367,7 @@ def _draw_number_for_date(store, draw_date: str) -> int:
     )
 
 
-def resolve_draw_number(store, draw_date: str) -> int:
+def resolve_draw_number(store: Store, draw_date: str) -> int:
     """Resolve a draw date to its stored draw number; next-number fallback for
     a draw whose official result is not ingested yet (log add precedes settle)."""
     from datetime import date as _date

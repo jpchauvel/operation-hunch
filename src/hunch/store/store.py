@@ -397,6 +397,3 @@ class Store:
             "settled_at": row["settled_at"],
         }
 
-
-def _parse_date(value: str) -> date:
-    return date.fromisoformat(value)

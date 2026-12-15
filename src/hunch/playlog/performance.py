@@ -6,7 +6,7 @@ variance versus the theoretical EV reference line.
 
 from __future__ import annotations
 
-from hunch.store.store import PrizeTier
+from hunch.store.store import PrizeTier, Store
 
 TIER_MATCHES = {"Sena": 6, "Cinco": 5, "Cuatro": 4, "Tres": 3}
 
@@ -60,7 +60,7 @@ def variance_vs_theoretical_ev(
     }
 
 
-def performance_summary(store, theoretical_ev: float | None = None) -> dict:
+def performance_summary(store: Store, theoretical_ev: float | None = None) -> dict:
     """Cumulative staked, realized returns, variance vs plan and theoretical EV."""
     from hunch.playlog.store import PlayLogStore
 

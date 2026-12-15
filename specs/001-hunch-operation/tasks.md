@@ -184,11 +184,11 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T053 [P] Update `README.md` usage section (six commands, LLM env vars, constitution pointer); verify docs-link check passes
-- [ ] T054 [P] Run full `specs/001-hunch-operation/quickstart.md` validation (all scenarios + four suites) and record results in the feature directory
-- [ ] T055 Security pass: `gitleaks` clean, no operator credentials or purchase code paths anywhere in `src/` (audit against Principle III), `KILO_API_KEY` only via environment
-- [ ] T056 Performance verification: report < 1 min, plan < 1 min, full-history backtest < 5 min (SC-002/SC-003/SC-004)
-- [ ] T057 Cross-cutting cleanup: ruff/mypy zero findings; seed recorded in all outputs audit (Principle VI); commit history organized per story checkpoints
+- [X] T053 [P] Update `README.md` usage section (six commands, LLM env vars, constitution pointer); verify docs-link check passes
+- [X] T054 [P] Run full `specs/001-hunch-operation/quickstart.md` validation (all scenarios + four suites) and record results in the feature directory
+- [X] T055 Security pass: `gitleaks` clean, no operator credentials or purchase code paths anywhere in `src/` (audit against Principle III), `KILO_API_KEY` only via environment
+- [X] T056 Performance verification: report < 1 min, plan < 1 min, full-history backtest < 5 min (SC-002/SC-003/SC-004)
+- [X] T057 Cross-cutting cleanup: ruff/mypy zero findings; seed recorded in all outputs audit (Principle VI); commit history organized per story checkpoints
 
 ---
 

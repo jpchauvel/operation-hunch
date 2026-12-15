@@ -61,7 +61,9 @@ def pozo_state(draws: list[Draw], before_date: date) -> tuple[float | None, int]
     return current_pozo, rollover_count
 
 
-def select_plays(rng, count: int, number_weights: list[float] | None = None) -> list[tuple[int, ...]]:
+def select_plays(
+    rng: Any, count: int, number_weights: list[float] | None = None
+) -> list[tuple[int, ...]]:
     """Seeded selection of split-risk-compliant, distinct plays.
 
     Optional per-number weights come from Gate-passed Hunch Models only.

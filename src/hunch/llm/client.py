@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from typing import Any
 
 from hunch.errors import HunchError
 
@@ -71,19 +72,19 @@ def generate_rationale(computed_values: dict[str, float], computed_json: dict) -
         }
     ]
     last_offenders: list[str] = []
+    typed_messages: list[Any] = list(messages)
     for _attempt in range(2):  # one regeneration (FR-013)
         response = client.chat.completions.create(
             model=model,
             temperature=0,
-            messages=messages,
+            messages=typed_messages,
         )
         text = (response.choices[0].message.content or "").strip()
         last_offenders = ungrounded_numeric_claims(text, computed_values)
         if not last_offenders:
             return text
-        messages.append({"role": "assistant", "content": text})
-        messages.append(
-            {
+        typed_messages.append({"role": "assistant", "content": text})
+        typed_messages.append(            {
                 "role": "user",
                 "content": "Your rationale cited numbers not present in the computed values: "
                 f"{last_offenders}. Rewrite it citing only values from the JSON.",

@@ -13,6 +13,7 @@ from datetime import date
 
 import numpy as np
 
+from hunch.errors import HunchError
 from hunch.models.base import HunchModel
 from hunch.rng import make_rng, sample_numbers
 from hunch.store.store import Draw, Store
@@ -80,6 +81,8 @@ def run_walk_forward(
     excluded = 0
 
     groups = _regime_groups(draws, store)
+    if model is None:
+        raise HunchError("run_walk_forward requires a model")
     for regime_id in sorted(groups):
         group = sorted(groups[regime_id], key=lambda d: d.draw_number)
         for i, draw in enumerate(group):
@@ -103,7 +106,7 @@ def run_walk_forward(
 
     return BacktestResult(
         subject=subject,
-        subject_id=subject_id or getattr(model, "model_id", "unknown"),
+        subject_id=subject_id or str(getattr(model, "model_id", "unknown")),
         model_returns=model_returns,
         baseline_returns=baseline_returns,
         simulated=simulated,

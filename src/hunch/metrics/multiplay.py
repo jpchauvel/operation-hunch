@@ -11,7 +11,7 @@ from __future__ import annotations
 from itertools import combinations
 from math import comb
 
-from hunch.store.store import POOL_SIZE, Store
+from hunch.store.store import POOL_SIZE, PrizeTier, Store
 
 MIN_MULTI_NUMBERS = 7
 MAX_MULTI_NUMBERS = 15
@@ -30,7 +30,7 @@ def multi_play_cost(size: int, stake: float = 3.0) -> float:
     return float(comb(size, 6) * stake)
 
 
-def _realized(matches: int, prize_tiers) -> float:
+def _realized(matches: int, prize_tiers: tuple[PrizeTier, ...] | None) -> float:
     tier_name = {6: "Sena", 5: "Cinco", 4: "Cuatro", 3: "Tres"}.get(matches)
     for tier in prize_tiers or ():
         if tier.tier_name == tier_name:
