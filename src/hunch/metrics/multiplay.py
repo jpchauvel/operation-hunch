@@ -69,7 +69,8 @@ def analyze_multiplay(
             multi_return += _realized(len(set(combo) & drawn), draw.prize_tiers)
         # Simple baseline: the 6-number subset with the best realized return.
         best_simple = max(
-            _realized(len(set(combo) & drawn), draw.prize_tiers) for combo in combinations(selection, 6)
+            _realized(len(set(combo) & drawn), draw.prize_tiers)
+            for combo in combinations(selection, 6)
         )
         simple_return += best_simple
         simple_cost += stake

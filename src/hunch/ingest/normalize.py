@@ -50,18 +50,20 @@ def parse_prize_tiers(raw: str) -> tuple:
             continue
         name, _, rest = part.partition(":")
         winners_raw, _, prize_raw = rest.partition("x")
-        tiers.append(
-            (name.strip(), _optional_int(winners_raw), _optional_money(prize_raw))
-        )
+        tiers.append((name.strip(), _optional_int(winners_raw), _optional_money(prize_raw)))
     return tuple(tiers)
 
 
-def normalize_draw(raw: dict[str, str], regime_id: int | None = None, pool_size: int = POOL_SIZE) -> Draw:
+def normalize_draw(
+    raw: dict[str, str], regime_id: int | None = None, pool_size: int = POOL_SIZE
+) -> Draw:
     """Normalize one raw row; raises PartialDrawError for incomplete/invalid draws."""
     try:
         draw_number = int(_clean(raw["draw_number"]))
     except (KeyError, ValueError) as exc:
-        raise PartialDrawError(f"missing or invalid draw number: {raw.get('draw_number')!r}") from exc
+        raise PartialDrawError(
+            f"missing or invalid draw number: {raw.get('draw_number')!r}"
+        ) from exc
     try:
         draw_date = date.fromisoformat(_clean(raw["draw_date"]))
     except (KeyError, ValueError) as exc:
@@ -69,7 +71,9 @@ def normalize_draw(raw: dict[str, str], regime_id: int | None = None, pool_size:
 
     raw_numbers = _clean(raw.get("numbers", ""))
     if _is_absent(raw_numbers):
-        raise PartialDrawError(f"draw {draw_number}: winning numbers not published (partial scrape)")
+        raise PartialDrawError(
+            f"draw {draw_number}: winning numbers not published (partial scrape)"
+        )
     try:
         numbers = tuple(int(n) for n in raw_numbers.split(","))
     except ValueError as exc:

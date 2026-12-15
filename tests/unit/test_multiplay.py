@@ -44,20 +44,34 @@ class TestAnalysis:
         s.upsert_regime("classic", 53, 2, date(2024, 1, 3))
         # draw where an 8-number multi-play would cover 6 of the drawn numbers
         s.insert_draw(
-            Draw(draw_number=6000, draw_date=date(2024, 1, 3), numbers=(1, 2, 3, 4, 5, 6),
-                 pozo_amount=10_000_000.0, prize_tiers=TIERS, regime_id=1)
+            Draw(
+                draw_number=6000,
+                draw_date=date(2024, 1, 3),
+                numbers=(1, 2, 3, 4, 5, 6),
+                pozo_amount=10_000_000.0,
+                prize_tiers=TIERS,
+                regime_id=1,
+            )
         )
         day = date(2024, 1, 6)
         rng_numbers = (10, 20, 30, 40, 50, 53)
         for i in range(9):
             s.insert_draw(
-                Draw(draw_number=5002 + i, draw_date=day, numbers=rng_numbers,
-                     pozo_amount=10_000_000.0, prize_tiers=TIERS, regime_id=1)
+                Draw(
+                    draw_number=5002 + i,
+                    draw_date=day,
+                    numbers=rng_numbers,
+                    pozo_amount=10_000_000.0,
+                    prize_tiers=TIERS,
+                    regime_id=1,
+                )
             )
             day += timedelta(days=3)
         return s
 
-    def test_multi_play_beats_simple_when_drawn_numbers_inside_selection(self, store: Store) -> None:
+    def test_multi_play_beats_simple_when_drawn_numbers_inside_selection(
+        self, store: Store
+    ) -> None:
         result = analyze_multiplay(store, selection=(1, 2, 3, 4, 5, 6, 7, 8), stake=3.0)
         assert result["kind"] == "multi"
         assert 7 <= len(result["numbers"]) <= 15

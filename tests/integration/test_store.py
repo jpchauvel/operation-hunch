@@ -34,13 +34,22 @@ def _draw(draw_number: int, regime_id: int = 1, **overrides: object) -> Draw:
 class TestRegimes:
     def test_regime_round_trip(self, store: Store) -> None:
         regime_id = store.upsert_regime(
-            name="classic", pool_size=53, draws_per_week=1,
-            effective_from=date(2024, 1, 3), effective_to=date(2024, 2, 21),
+            name="classic",
+            pool_size=53,
+            draws_per_week=1,
+            effective_from=date(2024, 1, 3),
+            effective_to=date(2024, 2, 21),
         )
         regimes = store.regimes()
         assert regimes == [
-            Regime(regime_id=regime_id, name="classic", pool_size=53, draws_per_week=1,
-                   effective_from=date(2024, 1, 3), effective_to=date(2024, 2, 21))
+            Regime(
+                regime_id=regime_id,
+                name="classic",
+                pool_size=53,
+                draws_per_week=1,
+                effective_from=date(2024, 1, 3),
+                effective_to=date(2024, 2, 21),
+            )
         ]
 
 
@@ -99,7 +108,10 @@ class TestDrawRoundTrip:
         for n, day in ((1, date(2024, 1, 3)), (2, date(2024, 1, 10)), (3, date(2024, 1, 17))):
             store.insert_draw(_draw(1000 + n, regime_id, draw_date=day))
         assert [d.draw_number for d in store.list_draws()] == [1001, 1002, 1003]
-        assert [d.draw_number for d in store.list_draws(from_date=date(2024, 1, 10))] == [1002, 1003]
+        assert [d.draw_number for d in store.list_draws(from_date=date(2024, 1, 10))] == [
+            1002,
+            1003,
+        ]
         assert [d.draw_number for d in store.list_draws(to_date=date(2024, 1, 10))] == [1001, 1002]
         assert [d.draw_number for d in store.list_draws(regime_id=regime_id)] == [1001, 1002, 1003]
         assert store.list_draws(regime_id=9999) == []

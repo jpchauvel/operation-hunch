@@ -35,7 +35,9 @@ class TestEVComponents:
         lower = lower_tier_expected_return(MEAN_PRIZES)
         break_even = (STAKE - lower) / match_probability(6)
         assert result["break_even_pozo"] == round(max(0.0, break_even), 2)
-        assert result["pozo_distance_to_break_even"] == round(60_000_000.0 - result["break_even_pozo"], 2)
+        assert result["pozo_distance_to_break_even"] == round(
+            60_000_000.0 - result["break_even_pozo"], 2
+        )
 
     def test_lower_tier_return_excludes_jackpot_mean(self) -> None:
         # Only tiers 3-5 contribute to the lower-tier return; the jackpot rides on the pozo.
@@ -52,7 +54,11 @@ class TestAbsentPozo:
         """FR-010: absent pozo → skip, annotated, rest of assessment still computed."""
         result = ev_assess(None, rollover_count=0, mean_prizes=MEAN_PRIZES, stake=STAKE)
         assert result["ev_flag"] == "skip"
-        assert result["annotation"] == POZO_UNAVAILABLE_ANNOTATION == "Pozo Millonario data unavailable"
+        assert (
+            result["annotation"]
+            == POZO_UNAVAILABLE_ANNOTATION
+            == "Pozo Millonario data unavailable"
+        )
         assert result["expected_value"] is None
         assert result["break_even_pozo"] > 0  # break-even still computable
 

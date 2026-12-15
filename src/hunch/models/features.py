@@ -33,7 +33,14 @@ def draw_features(prior_draws: list[Draw]) -> list[list[float]]:
     weekday = last.draw_date.weekday() if last else 0
     month = last.draw_date.month if last else 0
     return [
-        [float(freq_30[n]), float(freq_all[n]), float(recency[n]), float(weekday), float(month), float(prize_draws[n])]
+        [
+            float(freq_30[n]),
+            float(freq_all[n]),
+            float(recency[n]),
+            float(weekday),
+            float(month),
+            float(prize_draws[n]),
+        ]
         for n in range(1, POOL_SIZE + 1)
     ]
 

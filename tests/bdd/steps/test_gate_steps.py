@@ -67,7 +67,9 @@ def _make_planted_store(tmp_path: Path, n_draws: int = 80) -> Store:
         if rng.random() < 0.5:
             numbers = PLANTED
         else:
-            numbers = tuple(sorted(int(x) for x in rng.choice(np.arange(1, 54), size=6, replace=False)))
+            numbers = tuple(
+                sorted(int(x) for x in rng.choice(np.arange(1, 54), size=6, replace=False))
+            )
         store.insert_draw(
             Draw(
                 draw_number=3000 + i,

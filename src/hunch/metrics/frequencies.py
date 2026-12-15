@@ -11,7 +11,9 @@ from hunch.store.store import POOL_SIZE, Draw
 DEFAULT_WINDOWS: tuple[int, ...] = (30, 90)
 
 
-def number_frequencies(draws: list[Draw], windows: Sequence[int] = DEFAULT_WINDOWS) -> dict[str, Any]:
+def number_frequencies(
+    draws: list[Draw], windows: Sequence[int] = DEFAULT_WINDOWS
+) -> dict[str, Any]:
     ordered = sorted(draws, key=lambda d: d.draw_number)
     full: Counter[int] = Counter()
     for draw in ordered:

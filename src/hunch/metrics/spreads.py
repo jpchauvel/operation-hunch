@@ -13,8 +13,12 @@ LOW_HIGH_CUTOFF = 26  # Pool 1-53: 1-26 low, 27-53 high
 def spread_distributions(draws: list[Draw]) -> dict[str, Any]:
     ordered = sorted(draws, key=lambda d: d.draw_number)
     sums = [sum(draw.numbers) for draw in ordered]
-    odd_counts: Counter[int] = Counter(sum(1 for x in draw.numbers if x % 2 == 1) for draw in ordered)
-    low_counts: Counter[int] = Counter(sum(1 for x in draw.numbers if x <= LOW_HIGH_CUTOFF) for draw in ordered)
+    odd_counts: Counter[int] = Counter(
+        sum(1 for x in draw.numbers if x % 2 == 1) for draw in ordered
+    )
+    low_counts: Counter[int] = Counter(
+        sum(1 for x in draw.numbers if x <= LOW_HIGH_CUTOFF) for draw in ordered
+    )
 
     mean = sum(sums) / len(sums) if sums else 0.0
     return {

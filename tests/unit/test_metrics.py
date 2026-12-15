@@ -14,8 +14,9 @@ from hunch.metrics.spreads import spread_distributions
 from hunch.store.store import Draw, PrizeTier
 
 
-def _draw(n: int, day: int, numbers: tuple[int, ...], pozo: float | None = 1_000_000.0,
-          tiers: tuple = ()) -> Draw:
+def _draw(
+    n: int, day: int, numbers: tuple[int, ...], pozo: float | None = 1_000_000.0, tiers: tuple = ()
+) -> Draw:
     return Draw(
         draw_number=n,
         draw_date=date(2024, 1, 1) + timedelta(days=day),
@@ -93,7 +94,12 @@ class TestRollover:
         rollover = rollover_history(DRAWS)
         history = rollover["history"]
         assert len(history) == 4  # draw 4 excluded (pozo absent), disclosed
-        assert history[0] == {"draw_number": 1, "draw_date": "2024-01-01", "pozo_amount": 1_000_000.0, "change": None}
+        assert history[0] == {
+            "draw_number": 1,
+            "draw_date": "2024-01-01",
+            "pozo_amount": 1_000_000.0,
+            "change": None,
+        }
         assert history[2]["draw_number"] == 3
         assert history[2]["change"] == 0.0
         assert rollover["excluded_draws"] == 1

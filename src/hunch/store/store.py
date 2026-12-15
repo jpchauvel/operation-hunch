@@ -116,7 +116,14 @@ class Store:
             "ON CONFLICT(name) DO UPDATE SET pool_size=excluded.pool_size, "
             "draws_per_week=excluded.draws_per_week, effective_from=excluded.effective_from, "
             "effective_to=excluded.effective_to",
-            (name, pool_size, draws_per_week, _iso(effective_from), _iso(effective_to) if effective_to else None, utcnow()),
+            (
+                name,
+                pool_size,
+                draws_per_week,
+                _iso(effective_from),
+                _iso(effective_to) if effective_to else None,
+                utcnow(),
+            ),
         )
         self.commit()
         row = self._conn.execute("SELECT regime_id FROM regimes WHERE name = ?", (name,)).fetchone()
@@ -182,7 +189,9 @@ class Store:
         return int(row["pool_size"]) if row else POOL_SIZE
 
     def get_draw(self, draw_number: int) -> Draw | None:
-        row = self._conn.execute("SELECT * FROM draws WHERE draw_number = ?", (draw_number,)).fetchone()
+        row = self._conn.execute(
+            "SELECT * FROM draws WHERE draw_number = ?", (draw_number,)
+        ).fetchone()
         if row is None:
             return None
         return self._draw_from_row(row)
@@ -224,7 +233,11 @@ class Store:
             si_o_si=row["si_o_si"],
             pozo_amount=row["pozo_amount"],
             prize_tiers=tuple(
-                PrizeTier(tier_name=str(t["tier_name"]), winners=t["winners"], prize_amount=t["prize_amount"])
+                PrizeTier(
+                    tier_name=str(t["tier_name"]),
+                    winners=t["winners"],
+                    prize_amount=t["prize_amount"],
+                )
                 for t in tier_rows
             ),
             regime_id=row["regime_id"],
@@ -277,7 +290,8 @@ class Store:
 
     def latest_gate_evaluation(self, model_id: str) -> dict[str, Any] | None:
         row = self._conn.execute(
-            "SELECT * FROM gate_evaluations WHERE model_id = ? ORDER BY id DESC LIMIT 1", (model_id,)
+            "SELECT * FROM gate_evaluations WHERE model_id = ? ORDER BY id DESC LIMIT 1",
+            (model_id,),
         ).fetchone()
         if row is None:
             return None
@@ -328,7 +342,9 @@ class Store:
             )
 
     def get_play_plan(self, plan_id: str) -> dict[str, Any] | None:
-        row = self._conn.execute("SELECT * FROM play_plans WHERE plan_id = ?", (plan_id,)).fetchone()
+        row = self._conn.execute(
+            "SELECT * FROM play_plans WHERE plan_id = ?", (plan_id,)
+        ).fetchone()
         if row is None:
             return None
         return {
@@ -373,7 +389,9 @@ class Store:
         return [self._play_log_from_row(r) for r in self._conn.execute(query, params).fetchall()]
 
     def get_play_log_entry(self, entry_id: str) -> dict[str, Any] | None:
-        row = self._conn.execute("SELECT * FROM play_log WHERE entry_id = ?", (entry_id,)).fetchone()
+        row = self._conn.execute(
+            "SELECT * FROM play_log WHERE entry_id = ?", (entry_id,)
+        ).fetchone()
         return self._play_log_from_row(row) if row else None
 
     def update_play_log_realized(self, entry_id: str, realized: dict[str, Any]) -> None:
@@ -396,4 +414,3 @@ class Store:
             "realized": realized,
             "settled_at": row["settled_at"],
         }
-

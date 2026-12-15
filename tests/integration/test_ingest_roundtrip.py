@@ -82,5 +82,10 @@ class TestIngestRoundTrip:
         with pytest.raises(sqlite3.IntegrityError):
             from hunch.store.store import Draw
 
-            store.insert_draw(Draw(draw_number=1001, draw_date=store.get_draw(1001).draw_date,
-                                   numbers=store.get_draw(1001).numbers))
+            store.insert_draw(
+                Draw(
+                    draw_number=1001,
+                    draw_date=store.get_draw(1001).draw_date,
+                    numbers=store.get_draw(1001).numbers,
+                )
+            )

@@ -28,12 +28,24 @@ def store(tmp_path: Path) -> Store:
     tiers = tuple(PrizeTier(TIER_NAMES[m], 1, TIER_PRIZES[m]) for m in (6, 5, 4, 3))
     # draw 5000: numbers 1-6; draw 5001: numbers 7-12
     s.insert_draw(
-        Draw(draw_number=5000, draw_date=day, numbers=(1, 2, 3, 4, 5, 6),
-             pozo_amount=10_000_000.0, prize_tiers=tiers, regime_id=1)
+        Draw(
+            draw_number=5000,
+            draw_date=day,
+            numbers=(1, 2, 3, 4, 5, 6),
+            pozo_amount=10_000_000.0,
+            prize_tiers=tiers,
+            regime_id=1,
+        )
     )
     s.insert_draw(
-        Draw(draw_number=5001, draw_date=day + timedelta(days=3), numbers=(7, 8, 9, 10, 11, 12),
-             pozo_amount=10_000_000.0, prize_tiers=tiers, regime_id=1)
+        Draw(
+            draw_number=5001,
+            draw_date=day + timedelta(days=3),
+            numbers=(7, 8, 9, 10, 11, 12),
+            pozo_amount=10_000_000.0,
+            prize_tiers=tiers,
+            regime_id=1,
+        )
     )
     return s
 
@@ -131,7 +143,10 @@ def test_performance_reports_variance_vs_plan(store: Store) -> None:
 
 
 def test_cli_performance_human_output_includes_plan_comparison(
-    store: Store, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    store: Store,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """T064 (FR-014): the human-readable `log performance` output also reports
     the comparison versus the Play Plan, not only versus theoretical EV."""

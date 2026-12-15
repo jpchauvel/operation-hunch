@@ -66,15 +66,33 @@ def main() -> None:
         if number in cancelled_numbers:
             number += 1
             continue
-        numbers = sorted(int(n) for n in rng.choice(np.arange(1, POOL_SIZE + 1), size=6, replace=False))
+        numbers = sorted(
+            int(n) for n in rng.choice(np.arange(1, POOL_SIZE + 1), size=6, replace=False)
+        )
         pozo = None if number in no_pozo else round(float(rng.uniform(500_000, 15_000_000)), 2)
         tiers = None
         if number not in no_prizes:
             tiers = [
-                {"tier": "Sena", "winners": int(rng.integers(0, 2)), "prize": round(float(rng.uniform(100_000, 2_000_000)), 2)},
-                {"tier": "Cinco", "winners": int(rng.integers(0, 8)), "prize": round(float(rng.uniform(5_000, 50_000)), 2)},
-                {"tier": "Cuatro", "winners": int(rng.integers(20, 120)), "prize": round(float(rng.uniform(100, 800)), 2)},
-                {"tier": "Tres", "winners": int(rng.integers(500, 3000)), "prize": round(float(rng.uniform(10, 60)), 2)},
+                {
+                    "tier": "Sena",
+                    "winners": int(rng.integers(0, 2)),
+                    "prize": round(float(rng.uniform(100_000, 2_000_000)), 2),
+                },
+                {
+                    "tier": "Cinco",
+                    "winners": int(rng.integers(0, 8)),
+                    "prize": round(float(rng.uniform(5_000, 50_000)), 2),
+                },
+                {
+                    "tier": "Cuatro",
+                    "winners": int(rng.integers(20, 120)),
+                    "prize": round(float(rng.uniform(100, 800)), 2),
+                },
+                {
+                    "tier": "Tres",
+                    "winners": int(rng.integers(500, 3000)),
+                    "prize": round(float(rng.uniform(10, 60)), 2),
+                },
             ]
         draws.append(
             {
@@ -97,7 +115,9 @@ def main() -> None:
     for d in draws:
         tiers = d["prize_tiers"]
         tiers_cell = (
-            "; ".join(f"{t['tier']}: {t['winners']} x {t['prize']:,.2f}" for t in tiers) if tiers else "—"
+            "; ".join(f"{t['tier']}: {t['winners']} x {t['prize']:,.2f}" for t in tiers)
+            if tiers
+            else "—"
         )
         pozo_cell = f"{d['pozo_amount']:,.2f}" if d["pozo_amount"] is not None else "—"
         boliyapa_cell = str(d["boliyapa"]) if d["boliyapa"] is not None else "—"
@@ -114,10 +134,10 @@ def main() -> None:
             "</tr>"
         )
     page = (
-        "<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"utf-8\">"
+        '<!DOCTYPE html>\n<html lang="es">\n<head><meta charset="utf-8">'
         "<title>Tinka - Resultados históricos</title></head>\n<body>\n"
         "<h1>Resultados Tinka</h1>\n"
-        "<table id=\"historico\">\n<thead><tr><th>Sorteo</th><th>Fecha</th><th>Números</th>"
+        '<table id="historico">\n<thead><tr><th>Sorteo</th><th>Fecha</th><th>Números</th>'
         "<th>Boliyapa</th><th>Sí o Sí</th><th>Pozo Millonario (S/)</th><th>Premios</th></tr></thead>\n"
         f"<tbody>\n{'\n'.join(rows)}\n</tbody>\n</table>\n</body>\n</html>\n"
     )

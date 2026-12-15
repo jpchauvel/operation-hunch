@@ -34,8 +34,14 @@ def _build_store(tmp_path: Path) -> Store:
         )
         numbers = tuple(sorted(int(x) for x in rng.choice(np.arange(1, 54), size=6, replace=False)))
         s.insert_draw(
-            Draw(draw_number=9000 + i, draw_date=day, numbers=numbers,
-                 pozo_amount=10.0, prize_tiers=tiers, regime_id=1)
+            Draw(
+                draw_number=9000 + i,
+                draw_date=day,
+                numbers=numbers,
+                pozo_amount=10.0,
+                prize_tiers=tiers,
+                regime_id=1,
+            )
         )
         day += timedelta(days=3)
     return s
@@ -47,14 +53,19 @@ def test_retrospective_plan_uses_only_prior_prize_data(tmp_path: Path) -> None:
     target = draws[19].draw_date  # mid-history draw
 
     plan = compose_plan(
-        store, target,
+        store,
+        target,
         StrategyConfiguration(weekly_budget=30.0, skip_on_low_ev=False),
-        seed=7, allow_retrospective=True,
+        seed=7,
+        allow_retrospective=True,
     )
 
     prior = [d for d in draws if d.draw_date < target]
     expected = ev_assess(10.0, 0, mean_tier_prizes(prior), 3.0)
-    assert plan["ev_assessment"]["lower_tier_expected_return"] == expected["lower_tier_expected_return"]
+    assert (
+        plan["ev_assessment"]["lower_tier_expected_return"]
+        == expected["lower_tier_expected_return"]
+    )
 
     # the full history (including future draws) would produce a different value
     full = ev_assess(10.0, 0, mean_tier_prizes(store.list_draws()), 3.0)

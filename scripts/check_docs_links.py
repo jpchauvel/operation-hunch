@@ -15,7 +15,9 @@ LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 def iter_markdown(roots: list[Path]) -> list[Path]:
     if roots:
-        return [p for root in roots for p in ([root] if root.is_file() else sorted(root.rglob("*.md")))]
+        return [
+            p for root in roots for p in ([root] if root.is_file() else sorted(root.rglob("*.md")))
+        ]
     return sorted(
         p
         for p in Path().rglob("*.md")

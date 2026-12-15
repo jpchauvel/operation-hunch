@@ -43,5 +43,6 @@ def split_risk_note(numbers: tuple[int, ...]) -> str:
             "no low-only or pattern-sequence characteristics found (heuristic, not measured probability)."
         )
     return (
-        f"{HEURISTIC_LABEL.capitalize()} warnings (heuristic, not measured probability): " + "; ".join(violations)
+        f"{HEURISTIC_LABEL.capitalize()} warnings (heuristic, not measured probability): "
+        + "; ".join(violations)
     )

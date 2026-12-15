@@ -29,8 +29,14 @@ def _store_with_draws(tmp_path: Path, n_draws: int = 40, regime_id: int = 1) -> 
     for i in range(n_draws):
         numbers = tuple(sorted(int(x) for x in rng.choice(np.arange(1, 54), size=6, replace=False)))
         store.insert_draw(
-            Draw(draw_number=4000 + i, draw_date=day, numbers=numbers,
-                 pozo_amount=10_000_000.0, prize_tiers=tiers, regime_id=regime_id)
+            Draw(
+                draw_number=4000 + i,
+                draw_date=day,
+                numbers=numbers,
+                pozo_amount=10_000_000.0,
+                prize_tiers=tiers,
+                regime_id=regime_id,
+            )
         )
         day += timedelta(days=3 if i % 2 == 0 else 4)
     return store

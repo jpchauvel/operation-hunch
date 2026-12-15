@@ -8,7 +8,7 @@ Tinka is Peru's classic lottery game, part of the [La Tinka](https://www.latinka
 
 - **Result ingestion** — collect and store historical Tinka draw results.
 - **Analysis** — surface patterns, frequencies, and statistics from previous draws.
-- **Strategy** — use those analyses (and AI reasoning on top of them) to play Tinka games with a deliberate, data-informed strategy.
+- **Strategy** — use those analyses (and AI reasoning on top of them) to play Tinka games with a deliberate, data-informed strategy: per-draw Play Plans (EV-Timing, split-risk picks, budget-derived stake), Gate-verified Hunch Models, and a Multi-Play (7–15 number) cost/coverage analysis.
 
 ## Philosophy: AI front-first
 
@@ -16,7 +16,10 @@ Instead of starting with hand-written rules and statistics, this harness puts AI
 
 ## Status
 
-🚧 This project is in its early stages. Structure, tooling, and documentation are being laid down.
+✅ **The harness is fully implemented.** All six CLI commands, the walk-forward Gate, the
+Play Log, and the Multi-Play analysis are in place and covered by 142 tests (unit,
+integration, system, and pytest-bdd). The LLM rationale layer is fully coded but only
+activates when `KILO_API_KEY` is set — it needs live validation.
 
 ## Usage
 
@@ -50,10 +53,14 @@ ungrounded claims trigger one regeneration and then a hard error.
 
 ### Governance
 
-- **Constitution**: [`.specify/memory/constitution.md`](.specify/memory/constitution.md) — the nine
+- **Constitution**: [`.specify/memory/constitution.md`](.specify/memory/constitution.md) — the
   principles this project enforces (advisory-only, Gate-gated models, deterministic core, …).
-- **Decisions**: [`docs/adr/`](docs/adr) — architecture decision records.
-- **Specs**: [`docs/specs/`](docs/specs) — feature specifications and plans.
+- **Active feature artifacts**: [`specs/001-hunch-operation/`](specs/001-hunch-operation) —
+  spec, plan, tasks, CLI/data-model contracts, quickstart, and recorded validation results.
+- **Decisions**: [`docs/adr/`](docs/adr) — architecture decision records (Gated Hunch Models,
+  advisory-only harness).
+- **Legacy specs**: [`docs/specs/`](docs/specs) — pre-Spec-Kit material; superseded by the
+  artifacts above.
 
 ## License
 

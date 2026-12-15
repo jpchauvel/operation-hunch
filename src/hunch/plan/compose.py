@@ -75,12 +75,19 @@ def select_plays(
     while len(plays) < count and attempts < 10_000:
         attempts += 1
         if number_weights is None:
-            numbers = tuple(sorted(int(n) for n in rng.choice(np.arange(1, POOL_SIZE + 1), size=6, replace=False)))
+            numbers = tuple(
+                sorted(
+                    int(n) for n in rng.choice(np.arange(1, POOL_SIZE + 1), size=6, replace=False)
+                )
+            )
         else:
             total = sum(number_weights)
             probs = [w / total for w in number_weights]
             numbers = tuple(
-                sorted(int(n) for n in rng.choice(np.arange(1, POOL_SIZE + 1), size=6, replace=False, p=probs))
+                sorted(
+                    int(n)
+                    for n in rng.choice(np.arange(1, POOL_SIZE + 1), size=6, replace=False, p=probs)
+                )
             )
         if not is_compliant(numbers):
             continue

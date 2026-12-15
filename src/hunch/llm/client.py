@@ -84,7 +84,8 @@ def generate_rationale(computed_values: dict[str, float], computed_json: dict) -
         if not last_offenders:
             return text
         typed_messages.append({"role": "assistant", "content": text})
-        typed_messages.append(            {
+        typed_messages.append(
+            {
                 "role": "user",
                 "content": "Your rationale cited numbers not present in the computed values: "
                 f"{last_offenders}. Rewrite it citing only values from the JSON.",

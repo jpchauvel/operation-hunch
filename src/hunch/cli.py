@@ -26,12 +26,20 @@ __all__ = ["HunchError", "PreconditionError", "main"]
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="hunch", description="Operation Hunch: La Tinka advisory harness")
+    parser = argparse.ArgumentParser(
+        prog="hunch", description="Operation Hunch: La Tinka advisory harness"
+    )
     sub = parser.add_subparsers(dest="command", metavar="COMMAND")
 
-    p_ingest = sub.add_parser("ingest", help="Update the canonical store from the official results source")
-    p_ingest.add_argument("--from-scratch", action="store_true", help="re-ingest from the beginning")
-    p_ingest.add_argument("--source-url", default=None, help="override the official results source URL")
+    p_ingest = sub.add_parser(
+        "ingest", help="Update the canonical store from the official results source"
+    )
+    p_ingest.add_argument(
+        "--from-scratch", action="store_true", help="re-ingest from the beginning"
+    )
+    p_ingest.add_argument(
+        "--source-url", default=None, help="override the official results source URL"
+    )
     p_ingest.add_argument("--json", action="store_true", help="structured JSON output on stdout")
     p_ingest.set_defaults(func=cmd_ingest)
 
@@ -78,17 +86,23 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.add_argument("--json", action="store_true")
     p_list.set_defaults(func=cmd_log_list)
 
-    p_settle = log_sub.add_parser("settle", help="Settle entries against the ingested official result")
+    p_settle = log_sub.add_parser(
+        "settle", help="Settle entries against the ingested official result"
+    )
     p_settle.add_argument("--draw", required=True, metavar="YYYY-MM-DD")
     p_settle.add_argument("--json", action="store_true")
     p_settle.set_defaults(func=cmd_log_settle)
 
-    p_perf = log_sub.add_parser("performance", help="Cumulative performance vs plan and theoretical EV")
+    p_perf = log_sub.add_parser(
+        "performance", help="Cumulative performance vs plan and theoretical EV"
+    )
     p_perf.add_argument("--json", action="store_true")
     p_perf.set_defaults(func=cmd_log_performance)
 
     p_metrics = sub.add_parser("metrics", help="Emit must-have computed metrics (machine-friendly)")
-    p_metrics.add_argument("--kind", required=True, choices=["frequency", "gaps", "spreads", "rollover", "payout"])
+    p_metrics.add_argument(
+        "--kind", required=True, choices=["frequency", "gaps", "spreads", "rollover", "payout"]
+    )
     p_metrics.add_argument("--window", type=int, default=None, metavar="N")
     p_metrics.add_argument("--json", action="store_true", default=True)
     p_metrics.set_defaults(func=cmd_metrics)
@@ -137,7 +151,10 @@ def cmd_ingest(args: argparse.Namespace) -> int:
             f"{len(result['gaps'])} gaps recorded, "
             f"{result['validation']['matched']}/{result['validation']['sampled']} draws validated (spot-check)"
         )
-    if result["validation"]["sampled"] > 0 and result["validation"]["matched"] < result["validation"]["sampled"]:
+    if (
+        result["validation"]["sampled"] > 0
+        and result["validation"]["matched"] < result["validation"]["sampled"]
+    ):
         print(
             f"error: validation spot-check matched {result['validation']['matched']}"
             f"/{result['validation']['sampled']} — 100% match required (FR-004)",
@@ -258,7 +275,9 @@ def cmd_backtest(args: argparse.Namespace) -> int:
         subject_id = "default"
 
     from_date = _date.fromisoformat(args.from_date) if args.from_date else None
-    result = run_gate(store, model=model, from_date=from_date, seed=args.seed, subject_id=subject_id)
+    result = run_gate(
+        store, model=model, from_date=from_date, seed=args.seed, subject_id=subject_id
+    )
 
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True))

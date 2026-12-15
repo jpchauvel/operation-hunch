@@ -21,7 +21,9 @@ def plan_context() -> dict:
 
 
 @given(parsers.parse("a synthetic store with a pozo of {pozo:g} soles"))
-def synthetic_store(tmp_path_factory: pytest.TempPathFactory, plan_context: dict, pozo: float) -> None:
+def synthetic_store(
+    tmp_path_factory: pytest.TempPathFactory, plan_context: dict, pozo: float
+) -> None:
     store = make_synthetic_store(tmp_path_factory.mktemp("bdd"), pozo=pozo)
     plan_context["store"] = store
     plan_context["latest_date"] = max(d.draw_date for d in store.list_draws())

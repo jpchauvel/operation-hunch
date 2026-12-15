@@ -32,8 +32,14 @@ def store(tmp_path: Path) -> Store:
     for i in range(30):
         numbers = tuple(sorted(int(x) for x in rng.choice(np.arange(1, 54), size=6, replace=False)))
         s.insert_draw(
-            Draw(draw_number=8000 + i, draw_date=day, numbers=numbers,
-                 pozo_amount=10_000_000.0, prize_tiers=tiers, regime_id=1)
+            Draw(
+                draw_number=8000 + i,
+                draw_date=day,
+                numbers=numbers,
+                pozo_amount=10_000_000.0,
+                prize_tiers=tiers,
+                regime_id=1,
+            )
         )
         day += timedelta(days=3)
     return s

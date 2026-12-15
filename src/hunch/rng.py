@@ -22,4 +22,6 @@ def make_rng(seed: int | None = None) -> tuple[np.random.Generator, int]:
 
 def sample_numbers(rng: np.random.Generator, pool_size: int = 53, count: int = 6) -> list[int]:
     """Draw `count` distinct numbers uniformly from the pool 1..pool_size."""
-    return sorted(int(n) for n in rng.choice(np.arange(1, pool_size + 1), size=count, replace=False))
+    return sorted(
+        int(n) for n in rng.choice(np.arange(1, pool_size + 1), size=count, replace=False)
+    )

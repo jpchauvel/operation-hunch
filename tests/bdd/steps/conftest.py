@@ -15,7 +15,9 @@ TIER_PRIZES = {6: 1_000_000.0, 5: 20_000.0, 4: 800.0, 3: 40.0}
 TIER_NAMES = {6: "Sena", 5: "Cinco", 4: "Cuatro", 3: "Tres"}
 
 
-def make_synthetic_store(tmp_path: Path, n_draws: int = 30, pozo: float | None = 60_000_000.0) -> Store:
+def make_synthetic_store(
+    tmp_path: Path, n_draws: int = 30, pozo: float | None = 60_000_000.0
+) -> Store:
     """Deterministic synthetic history: uniform numbers, fixed tier prizes."""
     rng = np.random.Generator(np.random.PCG64(99))
     store = Store(tmp_path / "synthetic.sqlite3")

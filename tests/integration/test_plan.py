@@ -34,7 +34,9 @@ def test_plan_end_to_end_under_a_minute(store: Store) -> None:
     from hunch.strategy.bankroll import StrategyConfiguration
 
     start = time.monotonic()
-    plan = compose_plan(store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42)
+    plan = compose_plan(
+        store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42
+    )
     elapsed = time.monotonic() - start
     assert elapsed < 60  # SC-002
     assert plan["recommendations"]
@@ -59,7 +61,9 @@ def test_missing_pozo_still_delivers_plan(tmp_path: Path) -> None:
     from hunch.strategy.bankroll import StrategyConfiguration
 
     store = make_synthetic_store(tmp_path, pozo=None)
-    plan = compose_plan(store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=1)
+    plan = compose_plan(
+        store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=1
+    )
     assert plan["ev_flag"] == "skip"
     assert plan["ev_assessment"]["annotation"] == "Pozo Millonario data unavailable"
     assert plan["recommendations"]  # rest of the plan still delivered (FR-010)
@@ -69,7 +73,9 @@ def test_recommendations_obey_split_risk(store: Store) -> None:
     from hunch.strategy.bankroll import StrategyConfiguration
     from hunch.strategy.split_risk import evaluate_play as violations
 
-    plan = compose_plan(store, _next_draw_date(store), StrategyConfiguration(weekly_budget=60.0), seed=3)
+    plan = compose_plan(
+        store, _next_draw_date(store), StrategyConfiguration(weekly_budget=60.0), seed=3
+    )
     assert len(plan["recommendations"]) == 20
     for rec in plan["recommendations"]:
         assert violations(rec["numbers"]) == []
@@ -81,7 +87,9 @@ def test_traceability_resolves_all_numeric_claims(store: Store) -> None:
     """SC-005: every rationale numeric claim resolves via the traceability map."""
     from hunch.strategy.bankroll import StrategyConfiguration
 
-    plan = compose_plan(store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42)
+    plan = compose_plan(
+        store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42
+    )
     for rec in plan["recommendations"]:
         assert rec["rationale"] == "llm_unavailable"  # degradation without API key
         for entry in rec["traceability"].values():
@@ -119,7 +127,9 @@ def test_models_consulted_gate_aware(store: Store) -> None:
             "low_confidence": False,
         }
     )
-    plan = compose_plan(store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42)
+    plan = compose_plan(
+        store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0), seed=42
+    )
     assert plan["models_consulted"] == ["good_model"]
 
 
@@ -127,8 +137,11 @@ def test_explicit_plays_override_recorded(store: Store) -> None:
     from hunch.strategy.bankroll import StrategyConfiguration
 
     plan = compose_plan(
-        store, _next_draw_date(store), StrategyConfiguration(weekly_budget=30.0),
-        seed=42, explicit_plays=3,
+        store,
+        _next_draw_date(store),
+        StrategyConfiguration(weekly_budget=30.0),
+        seed=42,
+        explicit_plays=3,
     )
     assert len(plan["recommendations"]) == 3
     assert plan["recommendation_count_source"] == "explicit"

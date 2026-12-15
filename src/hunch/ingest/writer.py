@@ -73,5 +73,10 @@ def record_source_gaps(store: Store, draw_numbers: list[int]) -> list[dict]:
     for number in range(min(present), max(present) + 1):
         if number not in present:
             store.record_gap(number, f"draw number {number} not present in official source")
-            gaps.append({"draw_number": number, "reason": f"draw number {number} not present in official source"})
+            gaps.append(
+                {
+                    "draw_number": number,
+                    "reason": f"draw number {number} not present in official source",
+                }
+            )
     return gaps

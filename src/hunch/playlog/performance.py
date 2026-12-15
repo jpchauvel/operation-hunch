@@ -41,14 +41,14 @@ def cumulative_totals(entries: list[dict]) -> dict:
     }
 
 
-def variance_vs_theoretical_ev(
-    entries: list[dict], theoretical_ev_per_play: float
-) -> dict:
+def variance_vs_theoretical_ev(entries: list[dict], theoretical_ev_per_play: float) -> dict:
     """Actual net per play vs the theoretical EV reference (FR-014)."""
     totals = cumulative_totals(entries)
     settled = [e for e in entries if e["realized"] is not None]
     realized = sum((e["realized"] or {}).get("prize", 0.0) or 0.0 for e in settled)
-    actual_net_per_play = (realized - sum(e["stake"] for e in settled)) / len(settled) if settled else 0.0
+    actual_net_per_play = (
+        (realized - sum(e["stake"] for e in settled)) / len(settled) if settled else 0.0
+    )
     return {
         "cumulative_staked": totals["cumulative_staked"],
         "realized_return": totals["realized_return"],

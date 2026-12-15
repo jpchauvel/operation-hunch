@@ -55,10 +55,17 @@ def run_gate(
         resolved_id = subject_id
 
     result = run_walk_forward(
-        store, model=model, from_date=from_date, stake=stake, seed=seed,
-        subject="hunch_model", subject_id=resolved_id,
+        store,
+        model=model,
+        from_date=from_date,
+        stake=stake,
+        seed=seed,
+        subject="hunch_model",
+        subject_id=resolved_id,
     )
-    evaluation = evaluate(store, resolved_id, result.model_returns, result.baseline_returns, seed=result.seed)
+    evaluation = evaluate(
+        store, resolved_id, result.model_returns, result.baseline_returns, seed=result.seed
+    )
 
     outcomes = _percentiles(result.model_returns)
     return {
