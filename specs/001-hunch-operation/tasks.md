@@ -76,16 +76,16 @@ Single project (per plan.md): `src/hunch/` package, `tests/` at repository root,
 
 ### Tests for User Story 2 (write FIRST, ensure they FAIL)
 
-- [ ] T019 [P] [US2] Unit tests in `tests/unit/test_metrics.py`: frequency (full + trailing windows), last-seen gaps, sum/odd-even/low-high spreads, rollover/pozo growth, implied payout ratio per draw
-- [ ] T020 [P] [US2] Unit tests in `tests/unit/test_uniformity.py`: chi-square verdict `no_significant_deviation` on uniform synthetic data; `deviation_found` with statistical evidence on synthetic biased data (FR-007)
-- [ ] T021 [P] [US2] Integration test in `tests/integration/test_report.py`: full report from store in < 1 minute (SC-003), both md and json formats; re-running on identical inputs yields byte-identical output (SC-006)
+- [X] T019 [P] [US2] Unit tests in `tests/unit/test_metrics.py`: frequency (full + trailing windows), last-seen gaps, sum/odd-even/low-high spreads, rollover/pozo growth, implied payout ratio per draw
+- [X] T020 [P] [US2] Unit tests in `tests/unit/test_uniformity.py`: chi-square verdict `no_significant_deviation` on uniform synthetic data; `deviation_found` with statistical evidence on synthetic biased data (FR-007)
+- [X] T021 [P] [US2] Integration test in `tests/integration/test_report.py`: full report from store in < 1 minute (SC-003), both md and json formats; re-running on identical inputs yields byte-identical output (SC-006)
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Implement metric modules in `src/hunch/metrics/`: `frequency.py`, `gaps.py`, `spreads.py`, `rollover.py`, `payout.py` (trailing windows; regime-aware); payout metrics exclude draws with missing prize data and expose the exclusion count for disclosure (spec edge case, rendered by T024)
-- [ ] T023 [US2] Implement uniformity tests in `src/hunch/stats/uniformity.py`: scipy chi-square per research.md R-5; verdict enum with `no_significant_deviation` as a first-class result
-- [ ] T024 [US2] Implement report renderer in `src/hunch/reports/render.py`: Markdown + JSON outputs, uniformity verdict always present (FR-006/FR-007)
-- [ ] T025 [US2] Wire `hunch report` and `hunch metrics` subcommands in `src/hunch/cli.py` (`--from/--to/--regime`, `--format`, `--json`, `--kind`, `--window`) per `specs/001-hunch-operation/contracts/cli.md`
+- [X] T022 [P] [US2] Implement metric modules in `src/hunch/metrics/`: `frequency.py`, `gaps.py`, `spreads.py`, `rollover.py`, `payout.py` (trailing windows; regime-aware); payout metrics exclude draws with missing prize data and expose the exclusion count for disclosure (spec edge case, rendered by T024)
+- [X] T023 [US2] Implement uniformity tests in `src/hunch/stats/uniformity.py`: scipy chi-square per research.md R-5; verdict enum with `no_significant_deviation` as a first-class result
+- [X] T024 [US2] Implement report renderer in `src/hunch/reports/render.py`: Markdown + JSON outputs, uniformity verdict always present (FR-006/FR-007)
+- [X] T025 [US2] Wire `hunch report` and `hunch metrics` subcommands in `src/hunch/cli.py` (`--from/--to/--regime`, `--format`, `--json`, `--kind`, `--window`) per `specs/001-hunch-operation/contracts/cli.md`
 
 **Checkpoint**: quickstart.md Scenario 2 passes — analytics deliverable works standalone.
 

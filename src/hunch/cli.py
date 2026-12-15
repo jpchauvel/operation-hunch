@@ -12,6 +12,7 @@ import os
 import sys
 from collections.abc import Sequence
 
+from hunch.errors import HunchError, PreconditionError
 from hunch.ingest import ingest_source
 from hunch.store.store import Store
 
@@ -19,13 +20,9 @@ EXIT_OK = 0
 EXIT_RUNTIME = 1
 EXIT_PRECONDITION = 3
 
+__all__ = ["HunchError", "PreconditionError", "main"]
 
-class HunchError(RuntimeError):
-    """Base class for errors reported to the user (exit 1)."""
-
-
-class PreconditionError(HunchError):
-    """Unmet precondition, e.g. store not initialized (exit 3)."""
+__all__ = ["HunchError", "PreconditionError", "main"]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -151,7 +148,47 @@ def cmd_ingest(args: argparse.Namespace) -> int:
 
 
 def cmd_report(args: argparse.Namespace) -> int:
-    raise HunchError("report is not implemented yet")
+    from datetime import date as _date
+
+    from hunch.reports.render import build_report, render_json, render_markdown
+
+    store = _open_store()
+    from_date = _date.fromisoformat(args.from_date) if args.from_date else None
+    to_date = _date.fromisoformat(args.to_date) if args.to_date else None
+    report = build_report(store, from_date=from_date, to_date=to_date, regime_id=args.regime)
+    if args.json or args.format == "json":
+        print(render_json(report))
+    else:
+        print(render_markdown(report))
+    return EXIT_OK
+
+
+def cmd_metrics(args: argparse.Namespace) -> int:
+    from hunch.metrics.frequencies import number_frequencies
+    from hunch.metrics.gaps import last_seen_gaps
+    from hunch.metrics.payout import implied_payout_ratios
+    from hunch.metrics.rollover import rollover_history
+    from hunch.metrics.spreads import spread_distributions
+
+    store = _open_store()
+    draws = store.list_draws()
+    if not draws:
+        raise PreconditionError("store has no Draws — run `hunch ingest` first")
+    if args.window:
+        draws = sorted(draws, key=lambda d: d.draw_number)[-args.window :]
+
+    if args.kind == "frequency":
+        payload = number_frequencies(draws, windows=(args.window,) if args.window else ())
+    elif args.kind == "gaps":
+        payload = last_seen_gaps(draws)
+    elif args.kind == "spreads":
+        payload = spread_distributions(draws)
+    elif args.kind == "rollover":
+        payload = rollover_history(draws)
+    else:
+        payload = implied_payout_ratios(draws)
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return EXIT_OK
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
@@ -176,10 +213,6 @@ def cmd_log_settle(args: argparse.Namespace) -> int:
 
 def cmd_log_performance(args: argparse.Namespace) -> int:
     raise HunchError("log performance is not implemented yet")
-
-
-def cmd_metrics(args: argparse.Namespace) -> int:
-    raise HunchError("metrics is not implemented yet")
 
 
 if __name__ == "__main__":
