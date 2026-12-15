@@ -17,9 +17,10 @@ Instead of starting with hand-written rules and statistics, this harness puts AI
 ## Status
 
 ✅ **The harness is fully implemented.** All six CLI commands, the walk-forward Gate, the
-Play Log, and the Multi-Play analysis are in place and covered by 142 tests (unit,
-integration, system, and pytest-bdd). The LLM rationale layer is fully coded but only
-activates when `KILO_API_KEY` is set — it needs live validation.
+Play Log, and the Multi-Play analysis are in place and covered by 153 tests (unit,
+integration, system, and pytest-bdd), and ingestion is verified against the live results
+archive. The LLM rationale layer is fully coded but only activates when `KILO_API_KEY` is
+set — it needs live validation.
 
 ## Usage
 
@@ -35,6 +36,14 @@ uv run hunch log add|list|settle|performance          # US5: Play Log (records p
 ```
 
 Exit codes: `0` success, `1` runtime/validation error, `2` usage error, `3` unmet precondition.
+
+`hunch ingest` works without `--source-url` (it defaults to the per-draw archive). The source
+URL used for testing — a per-draw results archive carrying draw numbers, dates, winning
+numbers, Boliyapa, Sí o Sí, pozo and prize tiers — is:
+
+```bash
+uv run hunch ingest --source-url https://www.tinkaresultados.com/sorteos-historicos
+```
 
 ### LLM rationale layer (optional)
 
